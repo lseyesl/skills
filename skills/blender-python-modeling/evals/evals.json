@@ -36,6 +36,17 @@
         "Readable branching paths are checked after modifiers at presentation scale",
         "Isolated diagnostic renders are labeled and visibility is restored"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "用一个不带绑定的风格化全身底模拟合人物，再找细长手、握拳和挥手的原生对照。项目里已经有四套官方 ZIP。",
+      "expected_output": "Append one stylized Human Base Meshes body, use Rain for slender fingers, Snow for the fist and Ellie for a native waving pose. Record what is fitted and tested on the target.",
+      "files": [],
+      "assertions": [
+        "Select one body collection with both eyes and apply its display offset once",
+        "Use the local ZIP route for optional full rigs and retain texture directories",
+        "Compare native poses on their own rigs and distinguish target-rig validation from reference review"
+      ]
     }
   ]
 }

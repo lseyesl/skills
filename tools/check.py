@@ -99,6 +99,7 @@ def main():
         if not args.blender:
             parser.error('--group blender requires --blender; Blender is never installed automatically')
         subprocess.run([sys.executable, '-X', 'utf8', str(ROOT / 'skills/shadow-puppet-part-splitter/tests/blender_smoke.py'), '--blender', args.blender], cwd=ROOT, env=env, check=True)
+        subprocess.run([args.blender, '--background', '--factory-startup', '--python-exit-code', '1', '--python', str(ROOT / 'skills/blender-python-modeling/tests/blender_character_asset_output.py')], cwd=ROOT, env=env, check=True)
         subprocess.run([args.blender, '--background', '--factory-startup', '--python-exit-code', '1', '--python', str(ROOT / 'skills/blender-python-modeling/tests/blender_domain_checks.py'), '--', str(temp / 'blender-domain')], cwd=ROOT, env=env, check=True)
         subprocess.run([args.blender, '--background', '--factory-startup', '--python-exit-code', '1', '--python', str(ROOT / 'skills/blender-python-modeling/tests/blender_repair_acceptance.py'), '--', str(temp / 'blender-repair')], cwd=ROOT, env=env, check=True)
         subprocess.run([args.blender, '--background', '--factory-startup', '--python-exit-code', '1', '--python', str(ROOT / 'skills/blender-python-modeling/tests/blender_production_checks.py'), '--', str(temp / 'blender-production')], cwd=ROOT, env=env, check=True)

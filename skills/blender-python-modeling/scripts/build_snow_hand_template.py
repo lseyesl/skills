@@ -14,6 +14,9 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from character_asset_output import new_output_path, save_new_blend
+
 
 SOURCE_SHA256 = "80fd0a81bca90f0efdcdcb98422df0e198ae57f4a1c239e13fb795922779b1fc"
 SOURCE_URL = "https://studio.blender.org/characters/snow/v4/"
@@ -382,9 +385,8 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    source, output = args.source.resolve(), args.output.resolve()
-    if source == output:
-        parser.error("Use a different output path from the source")
+    source = args.source.resolve()
+    output = new_output_path(args.output)
     points, faces, uv, boundary, weights, rest, poses = capture_source(source)
     scene, hand, rig = make_hand(points, faces, uv, weights, rest)
     add_poses(scene, hand, rig, points, boundary, poses)
@@ -395,7 +397,7 @@ def main():
                  f"{SOURCE_URL}\nSource: snow_v4.2.blend / SHA-256 {SOURCE_SHA256}\n"
                  "Changes: isolated and mirrored left hand, leveled open cuff, retained UV and weights, "
                  "standalone FK rig, baked open and fist, derived scissors and sample surface corrections.\n")
-    bpy.ops.wm.save_as_mainfile(filepath=str(output), compress=True)
+    save_new_blend(output)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@
 
 署名为 **Snow Rig (CC) Blender Foundation | studio.blender.org**，授权为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。蓝本的 Blender 文本和资产集合均记载来源与许可。
 
-用 Blender 4.5 LTS 运行 [生成脚本](../../scripts/build_snow_hand_template.py)。输出可先存放到任务目录用于复核。
+用 Blender 4.5 LTS 运行 [生成脚本](../../scripts/build_snow_hand_template.py)。输出路径请使用任务目录中的新文件名。
 
 ```bash
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \

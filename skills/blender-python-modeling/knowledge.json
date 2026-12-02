@@ -34,6 +34,53 @@
       "status": "experimental"
     },
     {
+      "id": "blender.character-references",
+      "title": "人形角色底模、弯指修形与角色姿势参考资产",
+      "entry": "references/procedures/characters/character-references.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "animate"
+      ],
+      "subjects": [
+        "character",
+        "hand"
+      ],
+      "aliases": [
+        "Human Base Meshes",
+        "Snow",
+        "Rain",
+        "Ellie",
+        "人体底模",
+        "角色参考资产",
+        "姿势库"
+      ],
+      "applies_when": [
+        "选择人体基础网格、制作角色手部或在原生骨架上对照姿势和形变"
+      ],
+      "exclude_when": [
+        "仅需生成连贯跑跳动作序列"
+      ],
+      "required_facts": [
+        "intended_use"
+      ],
+      "requires": [],
+      "verification": [
+        "blender.acceptance.blockout",
+        "blender.acceptance.hand-poses",
+        "blender.acceptance.joint-correctives"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/prepare_character_reference.py",
+        "scripts/build_human_base_library.py",
+        "scripts/character_asset_output.py"
+      ]
+    },
+    {
       "id": "blender.hand-construction",
       "title": "静态与可变形人手制作、蓝本风格化与静止堆指修正",
       "entry": "references/procedures/characters/hand-construction.md",

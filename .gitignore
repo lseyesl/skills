@@ -8,6 +8,9 @@ outputs/
 
 # Local evaluation runs and generated artifacts (keep reusable tests/fixtures tracked).
 /evals/runs/
+
+# Rendered shadow-puppet demos are published on Hugging Face.
+/skills/shadow-puppet-animation/examples/**/*.mp4
 # Legacy local symlink to the fox run. Keep a real assets directory trackable.
 /assets
 !/assets/

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "film-directing.script-to-shot",
+      "title": "短剧本改编为可拍可剪的分镜",
+      "entry": "SKILL.md",
+      "kind": "procedure",
+      "tasks": ["produce"],
+      "subjects": ["storyboard", "directing", "shot-planning"],
+      "aliases": ["剧本转分镜", "短剧本改编", "镜头拆解", "镜头表", "机位与调度", "镜头怎么拍", "剪接点", "镜头怎么衔接", "script to storyboard"],
+      "applies_when": ["已有短剧本或场景，需确定叙事节拍、镜头拍法或镜间衔接"],
+      "exclude_when": ["仅制作静态资产、实现渲染后端或办理制作阶段审批"],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.worked-example",
+      "title": "从敲门到次晨纸条的逐镜案例",
+      "entry": "references/worked-example.md",
+      "kind": "knowledge",
+      "tasks": ["produce"],
+      "subjects": ["storyboard", "editing"],
+      "aliases": ["短剧本分镜示例", "切在动作上", "视线剪接", "硬切跳时", "敲门声跨镜"],
+      "applies_when": ["需要参考同场焦点切换、可执行接点或跨场跳时的完整分镜"],
+      "exclude_when": ["需要已拍摄的媒体或正式项目批准记录"],
+      "required_facts": [],
+      "requires": ["film-directing.script-to-shot"],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {}
+}

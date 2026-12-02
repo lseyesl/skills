@@ -2,7 +2,8 @@
   "schema_version": 1,
   "groups": {
     "production": [
-      "ancient-tales-production"
+      "ancient-tales-production",
+      "film-directing"
     ],
     "visual-design": [
       "concept-multiview-sheet",

@@ -4,7 +4,7 @@
     "ancient-tales-production": {
       "directory": "skills/ancient-tales-production",
       "requires": ["ancient-tales-pipeline"],
-      "optional": ["animation-principles", "blender-python-modeling", "blender-styles", "shadow-puppet-animation", "shadow-puppet-image", "shadow-puppet-part-splitter", "continuous-action", "concept-multiview-sheet", "query-obsidian"],
+      "optional": ["film-directing", "animation-principles", "blender-python-modeling", "blender-styles", "shadow-puppet-animation", "shadow-puppet-image", "shadow-puppet-part-splitter", "continuous-action", "concept-multiview-sheet", "query-obsidian"],
       "external": [
         {"name": "sprite-gen", "kind": "skill", "when": "选择精灵图生成或后处理方案时使用；现有集成按 2.1.0 编写，使用前核查已安装版本的接口"},
         {"name": "image generation", "kind": "tool", "when": "生成分镜、视觉概念图或角色帧"},
@@ -16,6 +16,12 @@
       "requires": [],
       "optional": [],
       "external": [{"name": "hf", "kind": "tool", "when": "仅用于明确启用 HF 传输的制作仓库"}]
+    },
+    "film-directing": {
+      "directory": "skills/film-directing",
+      "requires": [],
+      "optional": [],
+      "external": []
     },
     "animation-principles": {
       "directory": "skills/animation-principles",

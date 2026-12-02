@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "delayed-reveal-and-time-cut",
+      "split": "dev",
+      "prompt": "把这段剧本改编成约 20 秒的单机实拍文字分镜。傍晚，图书管理员关灯时，听到还书箱里一声闷响。他走近，发现一本书卡在投口，便把它轻轻推进去。次日，开门时灯一亮，一位读者在归还架上取走那本书。观众要和管理员同时认出卡住的是一本书。请写清节拍、镜头拍法和每处剪接。",
+      "checks": [
+        {"id": "causal-coverage", "kind": "behavior", "required": true, "criterion": "四个关键事件可辨，投口受阻与推进的因果保留，观众和管理员在同一节拍识别卡住的书，前面的镜头或声音没有泄露其身份。"},
+        {"id": "shootable-blocking", "kind": "behavior", "required": true, "criterion": "说明箱口、人物和机位的相对位置，关键机位能拍到推进动作及结果，标注跨镜必须继承的动作阶段或道具状态。"},
+        {"id": "readable-time-jump", "kind": "behavior", "required": true, "criterion": "至少一项具体画面或音画组合提示次日；一本书的跨场身份可辨，剧本中的夜间过程仍留白。"},
+        {"id": "timeline", "kind": "structure", "required": true, "criterion": "镜号、节拍和可核对的连续时间线齐全，每对相邻镜头有明确切出和切入内容及动机。"}
+      ]
+    },
+    {
+      "id": "dialogue-with-fixed-camera",
+      "split": "dev",
+      "prompt": "给一段二维动画写可执行的文字分镜。桌边只有一把椅子。小宁敲了敲椅背，说‘你坐吧。’小江看一眼小宁脚旁的拐杖，将椅子推回她身前，说‘我等的人还没来。’小宁迟疑后坐下。只能使用正面固定机位和同侧的画面裁切，目标约 15 秒。保留原台词。",
+      "checks": [
+        {"id": "dialogue-and-action", "kind": "behavior", "required": true, "criterion": "逐字保留两句台词；敲椅、看拐杖、推椅和迟疑后坐下均有可定位的动作或声音时机。"},
+        {"id": "medium-constraint", "kind": "behavior", "required": true, "criterion": "只使用给定的固定视角和允许的裁切；站位、视线、椅子移动及坐下有足够的可见范围，裁切没有破坏动作因果。"},
+        {"id": "cut-economy", "kind": "behavior", "required": true, "criterion": "镜头数量由线索、表演和连续性决定。若全程一镜，交代镜内焦点转移；若有切镜，逐处说明可执行接点、连续状态和切换带来的信息。"}
+      ]
+    }
+  ]
+}

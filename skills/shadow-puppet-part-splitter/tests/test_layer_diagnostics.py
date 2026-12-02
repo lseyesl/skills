@@ -20,6 +20,31 @@ class LayerDiagnosticsTests(unittest.TestCase):
     def test_valid_order_and_actual_ids(self):
         result=self.run_check();self.assertEqual(result['status'],'pass-sampled')
         with Image.open(self.r/'frame-000000-ids.png') as im:self.assertEqual(list(im.getpixel((6,6))),result['id_colors']['front'])
+    def test_high_density_part_respects_logical_extent_in_id_and_rule_outputs(self):
+        self.data["parts"][0]["crop_origin"] = [8, 5]
+        Image.new("RGBA", (15, 15), "red").save(self.r / "front-3x.png")
+        self.data["parts"][1].update(file="front-3x.png", pixel_size=[15, 15], raster_scale=3)
+        report = self.run_check()
+        self.assertEqual(report["frames"][0]["rules"][0]["overlap_pixels"], 10)
+        with Image.open(self.r / "frame-000000-ids.png") as image:
+            self.assertEqual(list(image.getpixel((9, 6))), report["id_colors"]["front"])
+            self.assertEqual(list(image.getpixel((10, 6))), report["id_colors"]["back"])
+            self.assertEqual(image.getpixel((13, 6)), (0, 0, 0))
+
+    def test_rotated_dense_part_keeps_hole_over_background_part(self):
+        front = self.data["parts"][1]
+        front.update(file="perforated-3x.png", pixel_size=[15, 15], raster_scale=3)
+        im = Image.new("RGBA", (15, 15), "red")
+        im.paste((0, 0, 0, 0), (3, 3, 12, 12))
+        im.save(self.r / front["file"])
+        self.data["parts"][0]["crop_origin"] = [0, 5]
+        self.config["frames"] = [{"frame": 1, "pose": {"angles": {"arm": 90}}}]
+        report = self.run_check()
+        with Image.open(self.r / "frame-000001-ids.png") as image:
+            self.assertEqual(list(image.getpixel((2, 7))), report["id_colors"]["back"])
+            self.assertEqual(list(image.getpixel((4, 5))), report["id_colors"]["front"])
+            self.assertEqual(image.getpixel((6, 6)), (0, 0, 0))
+
     def test_wrong_order_marks_overlap(self):
         self.data['parts'][0]['z_index']=2
         result=self.run_check();self.assertEqual(result['status'],'fail');self.assertEqual(result['frames'][0]['violation_pixels'],25)
@@ -38,6 +63,19 @@ class LayerDiagnosticsTests(unittest.TestCase):
         self.config['occlusion_rules']=[{'front':'front','back':'back','frames':[1,2]},{'front':'back','back':'front','frames':[3,4]}]
         self.config['frames']=[{'frame':1},{'frame':3}]
         result=self.run_check();self.assertEqual(result['occlusion_cycles'],[]);self.assertEqual(result['frames'][1]['violation_pixels'],25)
+    def test_effective_order_and_hidden_rule_in_each_sample(self):
+        self.config['frames'] = [
+            {'frame': 1, 'pose': {'draw_order': ['front', 'back']}},
+            {'frame': 2, 'pose': {'draw_order': ['front']}},
+        ]
+        result = self.run_check()
+        visible, hidden = result['frames']
+        self.assertEqual(visible['violation_pixels'], 25)
+        self.assertIsNone(hidden['rules'][0]['order_correct'])
+        self.assertEqual(hidden['violation_pixels'], 0)
+        with Image.open(self.r / 'frame-000002-ids.png') as ids:
+            self.assertEqual(list(ids.getpixel((6, 6))), result['id_colors']['front'])
+
     def test_active_cycle_detected_without_pixel_overlap(self):
         self.config['occlusion_rules'].append({'front':'back','back':'front'})
         self.data['parts'][0]['crop_origin']=[0,0]

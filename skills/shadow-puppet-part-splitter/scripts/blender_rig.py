@@ -15,6 +15,9 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from puppet_core import logical_size, read_manifest
+
 
 def require(ok, message):
     if not ok:
@@ -37,8 +40,6 @@ def inside(root, name):
 
 
 def inputs(manifest, plan):
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from puppet_core import read_manifest
     data=read_manifest(manifest)
     motion=json.loads(plan.read_text(encoding="utf-8"))
     require(data.get("schema_version")=="1.0" and data.get("coordinate_system")=="image-pixels-y-down", "unsupported manifest")
@@ -79,6 +80,7 @@ def inputs(manifest, plan):
     require(isinstance(motion.get("poses"),list) and motion["poses"],"missing poses")
     seen=set()
     for p in motion["poses"]:
+        require("draw_order" not in p, "Use blender_io.py to animate draw_order")
         key=p.get("id")
         require(isinstance(key,str) and re.fullmatch(r"[A-Za-z0-9_+-]{1,80}",key) and key not in seen,"invalid/duplicate pose id")
         seen.add(key)
@@ -88,7 +90,7 @@ def inputs(manifest, plan):
     return data,motion,nodes
 
 
-def build(data,motion,nodes,manifest,out,trial):
+def build(data,motion,nodes,manifest,out,trial,keep_controller=False):
     identity="SPP_"+hashlib.sha256(str(out).encode()).hexdigest()[:8]
     require(identity not in bpy.data.scenes,"task scene exists; use a fresh process or a different output directory")
     scene=bpy.data.scenes.new(identity)
@@ -132,7 +134,7 @@ def build(data,motion,nodes,manifest,out,trial):
     meshes={}
     depth_order={p["id"]:i for i,p in enumerate(sorted(data["parts"],key=lambda p:p["z_index"]))}
     for p in data["parts"]:
-        ox,oy=p["crop_origin"]; pw,ph=p["pixel_size"]; depth=depth_order[p["id"]]*0.005
+        ox,oy=p["crop_origin"]; pw,ph=logical_size(p); depth=depth_order[p["id"]]*0.005
         verts=[point((ox,oy)),point((ox+pw,oy)),point((ox+pw,oy+ph)),point((ox,oy+ph))]
         mesh=bpy.data.meshes.new(identity+"_"+p["id"]); mesh.from_pydata(verts,[],[(0,3,2,1)]); mesh.update()
         obj=bpy.data.objects.new(mesh.name,mesh); collection.objects.link(obj); obj["owner"]=identity; obj["part_id"]=p["id"]
@@ -173,7 +175,7 @@ def build(data,motion,nodes,manifest,out,trial):
     scene.render.engine="BLENDER_EEVEE_NEXT"
     if hasattr(scene,"eevee") and hasattr(scene.eevee,"taa_render_samples"): scene.eevee.taa_render_samples=32
     scene.render.fps=24
-    if not nodes:
+    if not nodes and not keep_controller:
         bpy.data.objects.remove(rig,do_unlink=True)
         rig=None
     return scene,rig,meshes,point,ranges

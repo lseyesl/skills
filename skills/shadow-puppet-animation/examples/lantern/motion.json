@@ -1,0 +1,32 @@
+{
+  "fps": 24,
+  "angle_convention": "relative-clockwise",
+  "clips": [
+    {
+      "id": "lantern-signal",
+      "frames": [
+        {"frame": 1, "notes": "灯使立定，手中已有灯。", "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 5, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 9, "angles": {"head": -3}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 13, "angles": {"body": 1, "head": -5, "upper": 3, "forearm": 2, "hand": -3}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 17, "angles": {"body": 2, "head": -6, "upper": 7, "forearm": 4, "hand": -7}, "notes": "轻沉灯环，目光已转向门徽。", "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 19, "angles": {"body": 2, "head": -6, "upper": 7, "forearm": 4, "hand": -7}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 23, "angles": {"body": 1.8, "head": -7, "upper": 2, "forearm": 8, "hand": -6}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 27, "angles": {"body": 1.4, "head": -8, "upper": -13, "forearm": 10, "hand": 2}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 31, "angles": {"body": 0.8, "head": -8, "upper": -35, "forearm": 13, "hand": 19}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 35, "angles": {"body": 0.5, "head": -8, "upper": -54, "forearm": 17, "hand": 34}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 39, "angles": {"head": -7, "upper": -63, "forearm": 18, "hand": 43}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 43, "angles": {"head": -6, "upper": -67, "forearm": 18, "hand": 47}, "notes": "灯到最高处，给手与灯环留下净空。", "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 46, "angles": {"head": -6, "upper": -67, "forearm": 18, "hand": 47}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 51, "angles": {"head": -5, "upper": -64, "forearm": 18, "hand": 46}, "scales": {"mark": [0.01, 0.01]}},
+        {"frame": 55, "angles": {"head": -4, "upper": -63, "forearm": 18, "hand": 45}, "scales": {"mark": [0.38, 0.38]}},
+        {"frame": 60, "angles": {"head": -4, "upper": -63, "forearm": 18, "hand": 45}, "notes": "门徽亮起。", "scales": {"mark": [0.92, 0.92]}},
+        {"frame": 64, "angles": {"head": -4, "upper": -63, "forearm": 18, "hand": 45}, "notes": "应灯亮稳。", "scales": {"mark": [1, 1]}},
+        {"frame": 72, "angles": {"head": -4, "upper": -63, "forearm": 18, "hand": 45}, "notes": "保持可读终姿。", "scales": {"mark": [1, 1]}}
+      ],
+      "pins": [
+        {"node": "lamp", "point": [307,196], "target": {"node": "grip", "point": [307,196]}, "frames": [1,72]}
+      ]
+    }
+  ]
+}

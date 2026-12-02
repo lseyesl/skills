@@ -1,0 +1,33 @@
+{
+  "manifest": "manifest-handoff.json",
+  "svg_sources": "svg-sources.json",
+  "motion": "motion-handoff.json",
+  "contacts": "contacts-handoff.json",
+  "clip": "lantern-handoff",
+  "beats": [
+    {
+      "frame": 1,
+      "label": "Signal held"
+    },
+    {
+      "frame": 20,
+      "label": "Keeper enters"
+    },
+    {
+      "frame": 50,
+      "label": "Offer"
+    },
+    {
+      "frame": 64,
+      "label": "Both grasp"
+    },
+    {
+      "frame": 69,
+      "label": "Transfer"
+    },
+    {
+      "frame": 106,
+      "label": "Received"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # 通用工具：直接使用
 
+有分组 SVG 原稿或裁出的描摹图时，可用[已配准的高清分件导出](svg-export.md)生成高密度资产包，复用既有支点和动作。
+
 以下命令从本 Skill 目录执行，`python` 指已安装 `scripts/requirements.txt` 的 Python 3.10+ 环境。图片处理需要 Pillow；Blender 只在 `blender` / `reopen` 操作时需要，MP4 只在请求它时需要 ffmpeg。其余步骤可以独立使用。
 
 ## 从单张角色图开始
@@ -42,9 +44,30 @@ python scripts/toolbox.py animate --manifest manifest.json --motion-plan motion_
 
 配置可写 `formats:["gif","mp4","sheet"]`，MP4 才需要 FFmpeg；编码缺失保留 GIF 并返回 partial。GIF 按累计时间舍入到 10ms，避免逐帧舍入累积误差；精确单帧节拍以原始帧、fps 和 MP4 为准。超过 100fps 时使用 MP4。`max_frames` 默认 2400，超出先选片段或明确提高预算；预览会加载图像序列，长片分段制作。每轮选择新的输出目录（如 preview/v2），不覆盖素材或前一版；已有目录非空会拒绝，可使用 run 的成功缓存复用未变结果。
 
-`enforce_limits:false` 仅用于保留失败目标的试验预览，报告会标明，不能当作已验收范围。当前工具仅支持明确的层级平移／旋转／缩放；不实现换图、换父级、动态 z 或局部网格形变。选用这些方法须在项目脚本／目标运行时实现并连续检查。所有输出 `visual_review` 仍为 pending，不自动宣称美术或表演通过。
+`enforce_limits:false` 仅用于保留失败目标的试验预览，报告会标明，不能当作已验收范围。层级平移、旋转、缩放按键间线性插值。换图与遮挡顺序用下文的离散绘制状态；换父级和网格形变由支持这些能力的后端处理。所有输出 `visual_review` 仍为 pending，不自动宣称美术或表演通过。
 
-同次预览只加载和校验素材一次。每段输出 `poses.json`，保存与渲染一致的逐帧姿态。可在 clip 用 `pins` 让独立道具根节点在指定帧段跟随固定位置或其他节点锚点。例：`"pins":[{"node":"prop","point":[50,60],"target":{"node":"hand","point":[55,65]},"frames":[5,12]}]`。帧区间含首尾，点均为静止画布坐标。挂接只修正根节点平移，区间外使用原关键帧，接触与释放两侧的连续性由动作轨迹决定。其他运行时可使用 `poses.json` 烘焙结果，Blender IO 的原始动作输入仅支持关键帧变换。
+同次预览只加载和校验素材一次。每段输出 `poses.json`，保存与渲染一致的逐帧姿态。可在 clip 用 `pins` 让独立道具根节点在指定帧段跟随固定位置或其他节点锚点。例：`"pins":[{"node":"prop","point":[50,60],"target":{"node":"hand","point":[55,65]},"frames":[5,12]}]`。帧区间含首尾，点均为静止画布坐标。挂接只修正根节点平移，区间外使用原关键帧，接触与释放两侧的连续性由动作轨迹决定。其他运行时可使用 `poses.json` 烘焙结果，Blender IO 可直接读取变换与绘制状态。有 `pins` 的片段先运行 `animate`，将烘焙后的 `poses.json` 内容作为 Blender 片段的 `frames`。
+
+<a id="performance-cels"></a>
+
+### 举碗与烟散换形
+
+《桃园三结义》02:34–02:37 的固定镜头里，三只碗从相聚转为各自送到嘴边，宽袖盖住了手臂的一部分。先按镜头尺寸画出端碗与仰头的两个关键姿态。在手握住的区间让碗心跟随握点，检查袖口、碗缘和脸在靠近时的遮挡。如需握手、张手两版，先把两张手的腕点配准到同一画布位置，两个 PNG 共用腕部控制节点，各自保留裁剪原点。可见的拇指压在碗前、其余掌部在碗后时，用共用腕节点的两片夹住碗层。
+
+《三打白骨精》01:19–01:23 在同一舞台中先有原形，烟遮住轮廓，烟散后留下另一人物，再出现篮子。下例是依据这组状态设计的 **8 fps 原创练习**。制作自己的前形、后形、烟和篮子四张透明 PNG 并按对应 ID 注册到 manifest；舞台另用 `--stage` 加载。给烟准备中间形或平移缩放轨迹，按遮盖程度决定切换点。此例中的帧号用于试制。
+
+```json
+{"fps":8,"clips":[{"id":"smoke-reveal","frames":[
+  {"frame":1,"draw_order":["old_figure"]},
+  {"frame":5,"draw_order":["old_figure","smoke"]},
+  {"frame":7,"draw_order":["new_figure","smoke"]},
+  {"frame":10,"draw_order":["new_figure"]},
+  {"frame":15,"draw_order":["new_figure","basket"]},
+  {"frame":20,"draw_order":["new_figure","basket"]}
+]}]}
+```
+
+`draw_order` 列出该键的**全部可见片**，数组从后到前，省略的片隐藏，空数组清空角色层。相机内始终可见的 manifest 部件要在每个自定义列表中出现。省略整个字段的键恢复 manifest 默认的全部可见片及稳定的 `z_index` 顺序。在两个变换键之间保持前键的绘制状态。检查临界帧是否闪回旧形、露出双手、道具提前出现；用同次生成的 `poses.json` 回放，也可把相应的帧及姿态交给图层诊断查看像素归属。
 
 ## 操作及通用场景
 
@@ -56,9 +79,9 @@ python scripts/toolbox.py animate --manifest manifest.json --motion-plan motion_
 | `extract` | `source, mask, output`，可选 `padding` | 已有遮罩的部件、道具、装饰裁剪；输出 RGBA 与 `.png.json` 原坐标记录；空选区 `skipped` |
 | `masks` | `masks: [路径…], method, output` | 同尺寸灰度遮罩的 `union / intersect / subtract`；不自动选最大连通域 |
 | `register` | `source, anchors, output`，可选 `size: [宽,高]` | 已知对应点的相似变换配准；输出图像和锚点残差 |
-| `patch` | `source, patch, mask, output`，可选 `protect_mask` | 已配准补片按遮罩合成；保护遮罩任何非零像素都逐像素保留原值 |
+| `patch` | `source, patch, mask, output`，可选 `protect_mask` | 按原片和补片的 alpha 混合羽化边缘的可见颜色；保护遮罩的非零像素逐像素保留原值 |
 | `render` | `manifest, output`，可选 `pose, enforce_limits` | 静态层、任意层级已有组件回组，或按明确变换预览 |
-| `preview` | `manifest, output`，可选 `poses, reference, columns, cell_size, font` | 回组、带 ID 拆件表；有节点才画关节，有推测 mask 才高亮，有姿态/参考图才生成对应图 |
+| `preview` | `manifest, output`，可选 `poses, reference, columns, cell_size, font` | 回组、带 ID 拆件表和可选局部证据；参考差分是灰度图，亮度取 alpha 及预乘色差的最大值，便于看出透明度相同的彩纹误改 |
 | `animate` | `manifest, motion_plan, output`，可选 `clip_id, stage, formats, max_frames` | 按明确关键帧逐帧插值，生成每段 GIF／可选 MP4、联系表和预览元数据 |
 | `check` | `manifest`，可选 `poses, radius, alpha_threshold, review, output` | 引用、图像、父子和坐标检查；给定姿态的连接交叠像素与几何越界测量 |
 | `blender` | `manifest, output`，可选 `motion_plan, render, resolution, blender, threads` | 静态平面或刚性骨架导入、贴图打包、给定轨迹写入 Action、顶点检查和保存 |

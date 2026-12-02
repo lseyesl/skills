@@ -78,6 +78,51 @@ class PuppetTests(unittest.TestCase):
         result = puppet.render(self.path)
         self.assertEqual(result.tobytes(), self.source.tobytes())
 
+    def test_dense_texture_zoom_recovers_native_cutwork_and_uses_logical_pivot(self):
+        # Four native texels per logical pixel. At rest each stripe is 25% area;
+        # a 4x closeup must recover each individual hole, not enlarge gray pixels.
+        texture = Image.new('RGBA', (16, 12))
+        for x in range(0, texture.width, 4):
+            ImageDraw.Draw(texture).line((x, 0, x, 11), fill='white')
+        texture.save(self.path.parent / 'woven.png')
+        manifest = dict(schema_version='1.0', coordinate_system='image-pixels-y-down',
+                        source_size=[32, 24], nodes=[dict(id='cuff', pivot_global=[4, 3])],
+                        parts=[dict(id='lace', node='cuff', file='woven.png', pixel_size=[16, 12],
+                                    crop_origin=[4, 3], pivot_local=[0, 0], raster_scale=4)])
+        self.save(manifest)
+        at_rest = puppet.render(self.path)
+        self.assertEqual(at_rest.getbbox(), (4, 3, 8, 6))
+        self.assertEqual(at_rest.getpixel((5, 4))[3], 64)
+        zoomed = puppet.render(self.path, pose={'scales': {'cuff': [4, 4]}})
+        self.assertEqual(zoomed.getpixel((4, 3)), (255, 255, 255, 255))
+        self.assertEqual(zoomed.getpixel((5, 3))[3], 0)
+        self.assertEqual(zoomed.getpixel((8, 3)), (255, 255, 255, 255))
+        self.assertEqual(zoomed.getpixel((3, 3))[3], 0)
+
+    def test_dense_texture_fractional_extent_and_clipping(self):
+        texture = Image.new('RGBA', (7, 5), 'green')
+        part = {'id': 'leaf', 'pixel_size': [7, 5], 'crop_origin': [-1, 0], 'raster_scale': 2}
+        layer = puppet.transform_part(texture, part, puppet.IDENTITY, (10, 5))
+        self.assertEqual(layer.size, (10, 5))
+        self.assertEqual(layer.getbbox(), (0, 0, 3, 3))
+        self.assertEqual(layer.getpixel((2, 1))[3], 128)
+        self.assertEqual(layer.getpixel((2, 2))[3], 64)
+        outside = puppet.transform_part(texture, part, (1, 0, 100, 0, 1, 0), (10, 5))
+        self.assertIsNone(outside.getbbox())
+
+    def test_density_requires_positive_integer_and_native_dimensions(self):
+        self.data['parts'][0]['raster_scale'] = 2
+        for invalid in (0, -1, 2.5, True, '2', None):
+            self.data['parts'][0]['raster_scale'] = invalid
+            self.save(self.data)
+            with self.assertRaisesRegex(ValueError, 'raster_scale'):
+                puppet.load_manifest(self.path)
+        self.data['parts'][0]['raster_scale'] = 2
+        self.data['parts'][0]['pixel_size'] = [1, 1]
+        self.save(self.data)
+        with self.assertRaisesRegex(ValueError, 'pixel_size mismatch'):
+            puppet.load_manifest(self.path)
+
     def test_holes_and_empty_background_survive(self):
         result = puppet.render(self.path)
         self.assertEqual(result.getpixel((23, 23))[3], 0)

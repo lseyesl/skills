@@ -84,6 +84,41 @@ class ToolboxTests(unittest.TestCase):
             self.assertEqual(fixed.crop((0, 0, 11, 11)).tobytes(), im.crop((0, 0, 11, 11)).tobytes())
             self.assertEqual(fixed.getpixel((20, 20)), (0, 0, 255, 255))
 
+    def test_translucent_repair_keeps_dye_color_and_protected_holes(self):
+        source = Image.new('RGBA', (4, 1))
+        source.putdata([(0, 0, 255, 0), (0, 0, 255, 0), (0, 0, 255, 128), (80, 100, 50, 12)])
+        source.save(self.path('source.png'))
+        donor = Image.new('RGBA', source.size, (255, 0, 0, 255))
+        donor.putpixel((3, 0), (54, 43, 190, 28))
+        donor.save(self.path('donor.png'))
+        mask = Image.new('L', source.size)
+        mask.putdata([128, 255, 128, 255])
+        mask.save(self.path('coverage.png'))
+        protected = Image.new('L', source.size)
+        protected.putpixel((1, 0), 1)
+        protected.save(self.path('protect.png'))
+        t.patch(dict(source=self.path('source.png'), patch=self.path('donor.png'), mask=self.path('coverage.png'),
+                     protect_mask=self.path('protect.png'), output=self.path('fixed.png')))
+        with Image.open(self.path('fixed.png')) as out:
+            self.assertEqual(out.getpixel((0, 0)), (255, 0, 0, 128))
+            self.assertEqual(out.getpixel((1, 0)), source.getpixel((1, 0)))
+            self.assertEqual(out.getpixel((2, 0)), (170, 0, 85, 192))
+            self.assertEqual(out.getpixel((3, 0)), donor.getpixel((3, 0)))
+
+    def test_art_diff_shows_pigment_changes_and_ignores_invisible_rgb(self):
+        manifest = self.static()
+        art = Image.new('RGBA', (20, 12), (14, 77, 211, 0))
+        art.putpixel((0, 0), (255, 255, 255, 255))
+        art.save(self.path('prop.png'))
+        ref = Image.new('RGBA', (40, 30), (95, 12, 33, 0))
+        ref.putpixel((4, 5), (255, 0, 0, 255))
+        ref.save(self.path('reference.png'))
+        t.preview(dict(manifest=manifest, reference=self.path('reference.png'), output=self.path('review')))
+        with Image.open(self.path('review/difference.png')) as diff:
+            self.assertEqual(diff.mode, 'L')
+            self.assertEqual(diff.getbbox(), (4, 5, 5, 6))
+            self.assertEqual(diff.getpixel((4, 5)), 255)
+
     def test_media_only_no_manifest_and_unavailable_encoder(self):
         frames = self.root/'frames'; frames.mkdir()
         for i, size in enumerate(((21, 23), (23, 21), (21, 23))):
@@ -219,6 +254,9 @@ class ToolboxTests(unittest.TestCase):
             dict(frames=[dict(frame=1, angles={'root': 31})]),
             dict(frames=[dict(frame=1, translations={'unknown': [0, 0]})]),
             dict(frames=[dict(frame=True)]),
+            dict(frames=[dict(frame=1, draw_order=['missing'])]),
+            dict(frames=[dict(frame=1, draw_order=['prop', 'prop'])]),
+            dict(frames=[dict(frame=1, draw_order=None)]),
             dict(frames=[dict(frame=1, visibility={'prop': False})]),
         ):
             motion = copy.deepcopy(original)
@@ -248,6 +286,23 @@ class ToolboxTests(unittest.TestCase):
             translations={'root': [2, 3]}, scales={'root': [1.5, 1]}))
         with Image.open(self.path('take-1/clip-000/frames/00000002.png')) as actual:
             self.assertEqual(actual.tobytes(), expected.tobytes())
+
+    def test_cels_change_on_exact_key_and_baked_frames_replay(self):
+        c = self.moving()
+        manifest = t.read(c['manifest'])
+        Image.new('RGBA', (20, 12), 'blue').save(self.path('bowl.png'))
+        manifest['parts'].append(dict(manifest['parts'][0], id='bowl', file='bowl.png'))
+        t.write(c['manifest'], manifest)
+        keys = [{'frame': 10, 'draw_order': ['bowl', 'prop']},
+                {'frame': 12, 'draw_order': []}, {'frame': 13}]
+        self.put('motion.json', {'clips': [{'id': 'lift', 'frames': keys}]})
+        result = t.animate(c)
+        poses = t.read(result['clips'][0]['poses'])
+        expected = [(255, 0, 0, 255)] * 2 + [(0, 0, 0, 0), (0, 0, 255, 255)]
+        for i, (pose, rgba) in enumerate(zip(poses, expected, strict=True)):
+            with Image.open(self.path(f'take-1/clip-000/frames/{i:08d}.png')) as im:
+                self.assertEqual(im.getpixel((5, 6)), rgba)
+                self.assertEqual(im.tobytes(), render(c['manifest'], pose=pose).tobytes())
 
     def test_animation_revision_keeps_source_and_previous_preview(self):
         c = self.moving()

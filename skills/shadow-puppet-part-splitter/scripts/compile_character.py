@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
 from puppet_core import require, pair, normalize
-from puppet import render, load_manifest
+from puppet import render, load_manifest, visible_diff
 
 
 def read(path):
@@ -49,19 +49,6 @@ def region(spec, size, base):
 
 def count(im):
     return sum(im.histogram()[1:])
-
-
-def visible_diff(a, b):
-    # Ignore RGB under zero alpha, but compare both alpha and premultiplied RGB.
-    channels=[]
-    for im in (a,b):
-        alpha=im.getchannel("A")
-        channels.append(Image.merge("RGBA", tuple(ImageChops.multiply(im.getchannel(c), alpha) for c in "RGB")+(alpha,)))
-    d=ImageChops.difference(*channels)
-    changed=Image.new("L", a.size)
-    for channel in d.split():
-        changed=ImageChops.lighter(changed, channel)
-    return changed
 
 
 def sha256(path):

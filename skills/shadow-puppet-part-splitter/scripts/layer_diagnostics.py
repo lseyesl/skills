@@ -1,7 +1,7 @@
 """Declared draw-order and motion-parent diagnostics; no semantic inference."""
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
-from puppet_core import read_manifest, normalize, pose_transforms, require
+from puppet_core import read_manifest, normalize, draw_parts, pose_transforms, require
 
 
 def active(rule, frame):
@@ -38,7 +38,9 @@ def layers(manifest, config, output):
     data=normalize(data);rules=data['occlusion_rules'];expected=data['expected_parents']
     require(rules or expected,'no declared layer or parent rules to validate')
     parts={p['id']:p for p in data['parts']};nodes={n['id']:n for n in data['nodes']}
-    order=sorted(parts,key=lambda key:parts[key]['z_index']);rank={key:i for i,key in enumerate(order)}
+    default_order=[p['id'] for p in draw_parts(data,{})]
+    colors={key:i+1 for i,key in enumerate(default_order)}
+    require(len(colors)<16777215,'too many draw parts for RGB ID image')
     events={0}
     for rule in rules:
         if 'frames' in rule:events.update((rule['frames'][0],rule['frames'][1]+1))
@@ -57,18 +59,25 @@ def layers(manifest, config, output):
     rows=[];count=lambda im:sum(im.histogram()[1:]);base=Path(manifest).resolve().parent
     for sample in sorted(frames,key=lambda s:s['frame']):
         frame=sample['frame'];pose=sample.get('pose',{});mats=pose_transforms(data,pose,enforce_limits=False)
-        # Include every part for actual visible top-ID ownership, including third-party occluders.
-        alphas={key:alpha_layer(data,p,base,mats) for key,p in parts.items()}
+        order=[p['id'] for p in draw_parts(data,pose)]
+        rank={key:i for i,key in enumerate(order)}
+        # Include every visible part for actual visible top-ID ownership, including third-party occluders.
+        alphas={key:alpha_layer(data,parts[key],base,mats) for key in order}
         supports={key:im.point(lambda v:255 if v>=threshold else 0) for key,im in alphas.items()}
-        owner=Image.new('RGB',tuple(data['source_size']));colors={key:(i+1) for i,key in enumerate(order)}
-        require(len(order)<16777215,'too many draw parts for RGB ID image')
+        owner=Image.new('RGB',tuple(data['source_size']))
         for key in order:
             n=colors[key];owner.paste((n&255,(n>>8)&255,(n>>16)&255),(0,0),supports[key])
         owner.save(output/f'frame-{frame:06d}-ids.png')
         violations=Image.new('L',owner.size);cases=[]
         for i,rule in enumerate(rules):
             if not active(rule,frame):continue
-            front,back=rule['front'],rule['back'];overlap=ImageChops.multiply(supports[front],supports[back])
+            front,back=rule['front'],rule['back']
+            if front not in rank or back not in rank:
+                cases.append(dict(rule=i, front=front, back=back, order_correct=None,
+                                  reason='part hidden in sampled pose', overlap_pixels=0,
+                                  visible_violation_pixels=0, hidden_wrong_order_pixels=0))
+                continue
+            overlap=ImageChops.multiply(supports[front],supports[back])
             if 'region' in rule:
                 roi=Image.new('L',owner.size);x0,y0,x1,y1=rule['region']
                 ImageDraw.Draw(roi).rectangle((x0,y0,x1-1,y1-1),fill=255);overlap=ImageChops.multiply(overlap,roi)
@@ -83,12 +92,12 @@ def layers(manifest, config, output):
                               hidden_wrong_order_pixels=count(ImageChops.subtract(overlap,visible)) if not correct else 0))
         image=render(manifest,pose=pose,enforce_limits=False,diagnostic=True)
         tint=Image.new('RGBA',image.size,'red');tint.putalpha(violations.point(lambda v:190 if v else 0));Image.alpha_composite(image,tint).save(output/f'frame-{frame:06d}-violations.png')
-        rows.append(dict(frame=frame,rules=cases,violation_pixels=count(violations)))
+        rows.append(dict(frame=frame,draw_order=order,rules=cases,violation_pixels=count(violations)))
     unsampled=[i for i,r in enumerate(rules) if not any(active(r,f) for f in frame_ids)]
     failed=bool(cycles or parent_errors or any(row['violation_pixels'] for row in rows))
     warnings=bool(unsampled or any(not c['order_correct'] for row in rows for c in row['rules']))
     return dict(status='fail' if failed else 'warning' if warnings else 'pass-sampled',
-                draw_order=order,id_colors={k:[v&255,(v>>8)&255,(v>>16)&255] for k,v in colors.items()} if rows else {},
+                draw_order=default_order,id_colors={k:[v&255,(v>>8)&255,(v>>16)&255] for k,v in colors.items()} if rows else {},
                 parent_errors=parent_errors,occlusion_cycles=cycles,frames=rows,unsampled_rules=unsampled,
                 alpha_threshold=threshold,coverage='explicit samples only; no motion interpolation or continuous approval',
-                limitations='RGB IDs show top alpha-support ownership, not physical material opacity. Transparent overlap and fixed z-order cannot prove anatomy or implement animated layer switching.')
+                limitations='RGB IDs show top alpha-support ownership, not physical material opacity. The order is taken from the evaluated pose. A hidden part gives no overlap evidence.')

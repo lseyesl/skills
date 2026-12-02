@@ -65,12 +65,17 @@
       "kind": "knowledge",
       "tasks": [
         "create",
-        "animate"
+        "animate",
+        "repair"
       ],
       "subjects": [],
       "aliases": [
         "皮影服装",
-        "皮影场景道具"
+        "皮影场景道具",
+        "皮影美术返修",
+        "衣片透光",
+        "裸露轴点",
+        "皮影侧脸刻线"
       ],
       "applies_when": [
         "任务与正文适用条件、所需输入及所选后端一致"
@@ -149,12 +154,14 @@
       "entry": "references/quality-review.md",
       "kind": "acceptance",
       "tasks": [
-        "inspect"
+        "inspect",
+        "repair"
       ],
       "subjects": [],
       "aliases": [
         "皮影质量验收",
-        "原速审阅"
+        "原速审阅",
+        "同帧美术复核"
       ],
       "applies_when": [
         "任务与正文适用条件、所需输入及所选后端一致"
@@ -166,20 +173,32 @@
       "requires": [],
       "verification": [],
       "conditions": {},
-      "status": "experimental"
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/compare_art.py"
+      ]
     },
     {
       "id": "shadow-puppet-animation.shot-record",
-      "title": "记录与示例",
+      "title": "可执行皮影镜头与事件记录",
       "entry": "references/shot-record.md",
-      "kind": "knowledge",
+      "kind": "procedure",
       "tasks": [
         "animate",
         "inspect"
       ],
       "subjects": [],
       "aliases": [
-        "皮影镜头记录"
+        "皮影镜头记录",
+        "原创皮影样片",
+        "可编辑镜头",
+        "城门应灯",
+        "皮影排演",
+        "交灯",
+        "皮影特写",
+        "镜头推近",
+        "SVG 镜头放大倍率",
+        "高密度分件"
       ],
       "applies_when": [
         "任务与正文适用条件、所需输入及所选后端一致"
@@ -191,7 +210,11 @@
       "requires": [],
       "verification": [],
       "conditions": {},
-      "status": "experimental"
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/rehearse_shot.py",
+        "scripts/audit_contacts.py"
+      ]
     }
   ],
   "excluded_paths": {}

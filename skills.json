@@ -70,6 +70,8 @@
       "external": [
         {"name": "image generation", "kind": "tool", "when": "生成或编辑角色、场景、道具及不同状态的概念图"},
         {"name": "FFmpeg", "kind": "tool", "when": "提取参考帧，检查媒体或进行编码"},
+        {"name": "Pillow", "kind": "python-package", "when": "运行固定二维镜头排演与事件对照图输出"},
+        {"name": "Inkscape", "kind": "tool", "when": "镜头指定 SVG 母版，按上屏倍率导出分件时"},
         {"name": "animation backend", "kind": "tool", "when": "实际组装场景、制作接触动作或渲染时，使用项目选定的后端"},
         {"name": "video/audio playback", "kind": "tool", "when": "按原速连续审看画面和试听音频"}
       ]
@@ -78,7 +80,13 @@
       "directory": "skills/shadow-puppet-image",
       "requires": [],
       "optional": ["shadow-puppet-part-splitter"],
-      "external": [{"name": "image generation", "kind": "tool", "when": "生成或编辑角色概念图"}]
+      "external": [
+        {"name": "image generation", "kind": "tool", "when": "生成或编辑角色概念图"},
+        {"name": "Pillow", "kind": "python-package", "when": "合成舞台预览，或读取参考图并复核矢量母版"},
+        {"name": "NumPy", "kind": "python-package", "when": "将参考图分区、分色描摹为 SVG 底稿"},
+        {"name": "contourpy", "kind": "python-package", "when": "提取 SVG 底稿的颜色和透明度边界"},
+        {"name": "Inkscape", "kind": "tool", "when": "渲染矢量稿，与原帧和深浅幕色复核"}
+      ]
     },
     "shadow-puppet-part-splitter": {
       "directory": "skills/shadow-puppet-part-splitter",
@@ -86,6 +94,7 @@
       "optional": ["shadow-puppet-image", "blender-python-modeling"],
       "external": [
         {"name": "Pillow", "kind": "python-package", "when": "执行可复现的图像处理"},
+        {"name": "Inkscape", "kind": "tool", "when": "从已注册的 SVG 组导出指定纹理密度的角色或幕景分件"},
         {"name": "Blender", "kind": "tool", "when": "选用可编辑绑定或目标引擎验证时；二维连续预览使用 Pillow"},
         {"name": "FFmpeg", "kind": "tool", "when": "选择 MP4 预览时；连续 GIF 预览使用 Pillow"},
         {"name": "image generation", "kind": "tool", "when": "仅在缺失素材或姿态图需要生成式修复时"}

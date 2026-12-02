@@ -14,8 +14,8 @@ import time
 import zipfile
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
-from puppet import load_manifest, prepare_renderer, render
-from puppet_core import asset, apply, pair, pose_transforms, require
+from puppet import load_manifest, prepare_renderer, render, visible_diff, transform_part
+from puppet_core import asset, apply, draw_parts, logical_size, pair, pose_transforms, require, IDENTITY
 
 
 def read(path):
@@ -161,6 +161,24 @@ def register(c):
     return result([out], anchor_rms=math.sqrt(sum(abs(a*z+b-w)**2 for z, w in zip(src, dst))/len(src)))
 
 
+def masked_replacement(source, donor, selection):
+    """Replace by coverage; hidden RGB must not tint a translucent replacement."""
+    if not any(selection.histogram()[1:255]):
+        return Image.composite(donor, source, selection)
+    src_alpha, donor_alpha = source.getchannel('A'), donor.getchannel('A')
+    weights = bytearray(selection.tobytes())
+    for i, (coverage, old, new) in enumerate(zip(weights, src_alpha.tobytes(), donor_alpha.tobytes())):
+        if 0 < coverage < 255 and old != new:
+            # Normalize each color contribution by the alpha of the mixture.
+            added = new * coverage
+            total = added + old * (255 - coverage)
+            weights[i] = (255 * added + total // 2) // total
+    color_mask = Image.frombytes('L', source.size, bytes(weights))
+    mixed = Image.composite(donor, source, color_mask)
+    mixed.putalpha(Image.composite(donor_alpha, src_alpha, selection))
+    return mixed
+
+
 def patch(c):
     with Image.open(c['source']) as im:
         im = im.convert('RGBA')
@@ -173,7 +191,7 @@ def patch(c):
         protect = mask(c['protect_mask'], im.size).point(lambda v: 255 if v else 0)
         selected = ImageChops.subtract(selected, protect)
     out = safe_output(c)
-    save(Image.composite(donor, im, selected), out)
+    save(masked_replacement(im, donor, selected), out)
     return result([out])
 
 
@@ -221,7 +239,10 @@ def preview(c):
     tiles, labels = [], []
     for part in data['parts']:
         with Image.open(asset(Path(c['manifest']).parent, part['file'])) as im:
-            tiles.append(im.convert('RGBA'))
+            tile = im.convert('RGBA')
+            if part.get('raster_scale', 1) > 1:
+                tile.thumbnail(tuple(math.ceil(v) for v in logical_size(part)), Image.Resampling.LANCZOS)
+            tiles.append(tile)
         labels.append(part['id'])
     sheet(tiles, labels, out/'parts.png', c.get('columns', 4), caption_font=font(c))
     artifacts.append(out/'parts.png')
@@ -232,7 +253,7 @@ def preview(c):
             with Image.open(asset(Path(c['manifest']).parent, p['inferred_region_mask'])) as m:
                 tint = Image.new('RGBA', m.size, (255, 0, 200, 0))
                 tint.putalpha(m.convert('L').point(lambda v: min(v, 160)))
-                overlay.alpha_composite(tint, tuple(p['crop_origin']))
+                overlay.alpha_composite(transform_part(tint, p, IDENTITY, overlay.size))
     if overlay.getbbox():
         artifacts.append(save(Image.alpha_composite(inferred, overlay), out/'inferred.png'))
     if c.get('poses'):
@@ -246,7 +267,7 @@ def preview(c):
     if c.get('reference'):
         with Image.open(c['reference']) as ref:
             require(ref.size == base.size, 'reference dimensions mismatch')
-            artifacts.append(save(ImageChops.difference(ref.convert('RGBA'), base), out/'difference.png'))
+            artifacts.append(save(visible_diff(ref.convert('RGBA'), base), out/'difference.png'))
     return result(artifacts, visual_review='pending')
 
 
@@ -259,26 +280,26 @@ def check(c):
     require(isinstance(radius, int) and radius > 0 and 0 <= threshold <= 255, 'invalid measurement window/threshold')
     for pose in poses:
         matrices = pose_transforms(data, pose)
-        for p in data['parts']:
-            ox, oy = p['crop_origin']; w, h = p['pixel_size']
+        visible = draw_parts(data, pose)
+        for p in visible:
+            ox, oy = p['crop_origin']
+            w, h = logical_size(p)
             points = [apply(matrices[p['node']], xy) for xy in ((ox, oy), (ox+w, oy), (ox+w, oy+h), (ox, oy+h))]
             box = [min(q[0] for q in points), min(q[1] for q in points), max(q[0] for q in points), max(q[1] for q in points)]
             bounds.append(dict(pose=pose.get('id'), part=p['id'], geometry_bounds=box,
                                outside_canvas=box[0] < 0 or box[1] < 0 or box[2] > data['source_size'][0] or box[3] > data['source_size'][1]))
         grouped = {}
         for n in data['nodes']:
-            subset = dict(data, parts=[p for p in data['parts'] if p['node'] == n['id']])
-            if not subset['parts']:
+            subset = [p for p in visible if p['node'] == n['id']]
+            if not subset:
                 continue
             # Reuse validated renderer by compositing each transformed cropped layer.
             layer = Image.new('RGBA', tuple(data['source_size']))
-            from puppet_core import inverse, IDENTITY
-            for p in sorted(subset['parts'], key=lambda p: p['z_index']):
+            for p in subset:
                 with Image.open(asset(Path(c['manifest']).parent, p['file'])) as im:
                     im = im.convert('RGBA')
-                inv = list(inverse(matrices[n['id']]))
-                inv[2] -= p['crop_origin'][0]; inv[5] -= p['crop_origin'][1]
-                layer.alpha_composite(im.transform(layer.size, Image.Transform.AFFINE, inv))
+                sampling = Image.Resampling.NEAREST if p.get('raster_scale', 1) == 1 else Image.Resampling.BILINEAR
+                layer.alpha_composite(transform_part(im, p, matrices[n['id']], layer.size, sampling))
             grouped[n['id']] = layer.getchannel('A').point(lambda v: 255 if v >= threshold else 0)
         for n in data['nodes']:
             parent = n['parent']
@@ -301,16 +322,13 @@ def natural(path):
     return [int(v) if v.isdigit() else v.lower() for v in re.split(r'(\d+)', str(path))]
 
 
-def animate(c):
-    """Sample explicit keys at every frame; keep the source motion unchanged for revision."""
-    data, draw = prepare_renderer(c['manifest'])
+def motion_clips(data, motion, clip_id=None, enforce_limits=True, max_frames=2400):
+    """Validate the selected clips before allocating frames or rendering."""
     nodes = {node['id']: node for node in data['nodes']}
-    motion = read(c['motion_plan'])
     require(isinstance(motion, dict), 'motion_plan must be an object')
     require(motion.get('angle_convention', 'relative-clockwise') == 'relative-clockwise', 'unsupported angles')
     fps = motion.get('fps', 24)
     require(isinstance(fps, int) and not isinstance(fps, bool) and fps > 0, 'motion fps must be positive integer')
-    require('fps' not in c or c['fps'] == fps, 'preview fps must match motion fps')
     clips = motion.get('clips')
     require(isinstance(clips, list) and clips, 'motion needs clips with explicit frames')
     ids = set()
@@ -321,7 +339,7 @@ def animate(c):
         key = clip.get('id')
         require(isinstance(key, str) and key and key not in ids, 'invalid/duplicate clip id')
         ids.add(key)
-        if c.get('clip_id') is not None and c['clip_id'] != key:
+        if clip_id is not None and clip_id != key:
             continue
         keys = clip.get('frames')
         require(isinstance(keys, list) and keys, 'clip has no frames')
@@ -329,12 +347,14 @@ def animate(c):
         for pose in keys:
             require(isinstance(pose, dict), 'frame must be an object')
             require('root_offset' not in pose, 'convert root_offset to translations')
-            require(set(pose) <= {'id', 'frame', 'angles', 'translations', 'scales', 'notes'},
-                    'unsupported frame fields: animate only applies angles, translations and scales')
+            require(set(pose) <= {'id', 'frame', 'angles', 'translations', 'scales', 'draw_order', 'notes'},
+                    'unsupported frame fields: animate supports transforms and draw_order')
             frame = pose.get('frame')
             require(isinstance(frame, int) and not isinstance(frame, bool) and frame not in seen, 'invalid/duplicate frame')
             seen.add(frame)
-            pose_transforms(data, pose, c.get('enforce_limits', True))
+            if 'draw_order' in pose:
+                draw_parts(data, pose)
+            pose_transforms(data, pose, enforce_limits)
         keys = sorted(keys, key=lambda p: p['frame'])
         pins = clip.get('pins', [])
         require(isinstance(pins, list), 'pins must be an array')
@@ -362,9 +382,46 @@ def animate(c):
         selected.append((key, keys, pins))
         total += keys[-1]['frame'] - keys[0]['frame'] + 1
     require(selected, 'unknown clip_id')
-    budget = c.get('max_frames', 2400)
-    require(isinstance(budget, int) and not isinstance(budget, bool) and budget > 0, 'max_frames must be positive integer')
-    require(total <= budget, 'preview exceeds max_frames; select a clip or explicitly raise the budget')
+    require(isinstance(max_frames, int) and not isinstance(max_frames, bool) and max_frames > 0, 'max_frames must be positive integer')
+    require(total <= max_frames, 'preview exceeds max_frames; select a clip or explicitly raise the budget')
+    return fps, selected, total
+
+
+def evaluated_poses(data, keys, pins, enforce_limits=True):
+    """Yield the exact poses used for the clip, including held cels and active pins."""
+    segment = 0
+    for frame in range(keys[0]['frame'], keys[-1]['frame'] + 1):
+        while segment + 1 < len(keys) and frame > keys[segment + 1]['frame']:
+            segment += 1
+        a, b = keys[segment], keys[min(segment + 1, len(keys) - 1)]
+        u = (frame - a['frame']) / (b['frame'] - a['frame']) if b['frame'] != a['frame'] else 0
+        # A key's cel/occlusion state starts exactly at its frame and holds.
+        active_key = b if frame == b['frame'] else a
+        pose = {'draw_order': active_key['draw_order']} if 'draw_order' in active_key else {}
+        for channel, default in (('angles', 0), ('translations', [0, 0]), ('scales', [1, 1])):
+            pose[channel] = {}
+            for node in set(a.get(channel, {})) | set(b.get(channel, {})):
+                x, y = a.get(channel, {}).get(node, default), b.get(channel, {}).get(node, default)
+                pose[channel][node] = [v + (w-v)*u for v, w in zip(x, y)] if isinstance(default, list) else x + (y-x)*u
+        active = [pin for pin in pins if pin['frames'][0] <= frame <= pin['frames'][1]]
+        if active:
+            matrices = pose_transforms(data, pose, enforce_limits)
+            for pin in active:
+                node, target = pin['node'], pin['target']
+                current = apply(matrices[node], pin['point'])
+                desired = apply(matrices[target.get('node')], target['point'])
+                offset = pose['translations'].get(node, [0, 0])
+                pose['translations'][node] = [value + (end - start)
+                                              for value, start, end in zip(offset, current, desired)]
+        yield dict(pose, frame=frame)
+
+
+def animate(c):
+    """Sample explicit keys at every frame; keep the source motion unchanged for revision."""
+    data, draw = prepare_renderer(c['manifest'])
+    fps, selected, total = motion_clips(data, read(c['motion_plan']), c.get('clip_id'),
+                                        c.get('enforce_limits', True), c.get('max_frames', 2400))
+    require('fps' not in c or c['fps'] == fps, 'preview fps must match motion fps')
     formats = c.get('formats', ['gif', 'sheet'])
     require(isinstance(formats, list) and set(formats) <= {'gif', 'mp4', 'sheet'}
             and bool(set(formats) & {'gif', 'mp4'}), 'animate needs gif or mp4 for continuous playback')
@@ -381,30 +438,9 @@ def animate(c):
         folder = out / f'clip-{ci:03d}'
         frames = folder / 'frames'
         frames.mkdir(parents=True)
-        segment = 0
         evaluated = []
-        for index, frame in enumerate(range(keys[0]['frame'], keys[-1]['frame'] + 1)):
-            while segment + 1 < len(keys) and frame > keys[segment + 1]['frame']:
-                segment += 1
-            a, b = keys[segment], keys[min(segment + 1, len(keys) - 1)]
-            u = (frame - a['frame']) / (b['frame'] - a['frame']) if b['frame'] != a['frame'] else 0
-            pose = {}
-            for channel, default in (('angles', 0), ('translations', [0, 0]), ('scales', [1, 1])):
-                pose[channel] = {}
-                for node in set(a.get(channel, {})) | set(b.get(channel, {})):
-                    x, y = a.get(channel, {}).get(node, default), b.get(channel, {}).get(node, default)
-                    pose[channel][node] = [v + (w-v)*u for v, w in zip(x, y)] if isinstance(default, list) else x + (y-x)*u
-            active = [pin for pin in pins if pin['frames'][0] <= frame <= pin['frames'][1]]
-            if active:
-                matrices = pose_transforms(data, pose, c.get('enforce_limits', True))
-                for pin in active:
-                    node, target = pin['node'], pin['target']
-                    current = apply(matrices[node], pin['point'])
-                    desired = apply(matrices[target.get('node')], target['point'])
-                    offset = pose['translations'].get(node, [0, 0])
-                    pose['translations'][node] = [value + (end - start)
-                                                  for value, start, end in zip(offset, current, desired)]
-            evaluated.append(dict(pose, frame=frame))
+        for index, pose in enumerate(evaluated_poses(data, keys, pins, c.get('enforce_limits', True))):
+            evaluated.append(pose)
             image = draw(pose, enforce_limits=c.get('enforce_limits', True))
             if stage is not None:
                 image = Image.alpha_composite(stage, image)
@@ -420,13 +456,56 @@ def animate(c):
                             status=encoded['status'], poses=str(folder/'poses.json'), media=encoded['artifacts']))
     r = result(artifacts, issues, clips=records, fps=fps, frame_count=total,
                visual_review='pending', preview_scope='2d-explicit-transforms',
-               interpolation='linear', limits_enforced=c.get('enforce_limits', True))
+               interpolation='linear', draw_order_interpolation='hold', limits_enforced=c.get('enforce_limits', True))
     if any(record['status'] != 'ok' for record in records):
         r['status'] = 'partial'
     report = out/'preview.json'
     write(report, r)
     r['artifacts'].append(str(report.resolve()))
     return r
+
+
+def rgba_frames(paths):
+    for path in paths:
+        with Image.open(path) as source:
+            yield source.convert('RGBA')
+
+
+def padded_rgb(images, size, background):
+    for image in images:
+        canvas = Image.new('RGB', size, background)
+        canvas.paste(image, (0, 0), image)
+        yield canvas
+
+
+def encode_mp4(frames, size, fps, path, executable):
+    import tempfile
+    threads = str(max(1, (os.cpu_count() or 1) // 2))
+    nice = shutil.which('nice') if os.name == 'posix' else None
+    priority = [nice, '-n', '10'] if nice else []
+    flags = {'creationflags': subprocess.BELOW_NORMAL_PRIORITY_CLASS} if os.name == 'nt' else {}
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix='.encode-') as temp:
+        output = Path(temp)/'video.mp4'
+        command = [*priority, executable, '-y', '-v', 'error', '-filter_threads', threads,
+                   '-filter_complex_threads', threads, '-f', 'rawvideo', '-pixel_format', 'rgb24',
+                   '-video_size', f'{size[0]}x{size[1]}', '-framerate', str(fps), '-i', 'pipe:0',
+                   '-c:v', 'libx264', '-threads', threads, '-pix_fmt', 'yuv420p', str(output)]
+        # stderr can fill a pipe while the parent is writing a large frame to stdin.
+        with tempfile.TemporaryFile() as errors, subprocess.Popen(
+                command, stdin=subprocess.PIPE, stderr=errors, **flags) as proc:
+            closed_early = False
+            try:
+                with proc.stdin:
+                    for frame in frames:
+                        proc.stdin.write(frame.tobytes())
+            except BrokenPipeError:
+                closed_early = True
+            if proc.wait() or closed_early or not output.is_file():
+                errors.seek(max(0, errors.tell() - 4096))
+                reason = errors.read().decode(errors='replace')[-1000:] or 'encoder did not finish the requested frames'
+                return 'MP4 failed: '+reason
+        output.replace(path)
+    return None
 
 
 def media(c):
@@ -437,33 +516,32 @@ def media(c):
     out = safe_output(c); out.mkdir(parents=True, exist_ok=True)
     formats = c.get('formats', ['gif', 'mp4', 'sheet'])
     require(set(formats) <= {'gif', 'mp4', 'sheet'}, 'unknown media format')
-    images = []
-    for p in frames:
-        with Image.open(p) as im:
-            images.append(im.convert('RGBA'))
-    w, h = max(i.width for i in images), max(i.height for i in images)
+    sizes = set()
+    for path in frames:
+        with Image.open(path) as image:
+            sizes.add(image.size)
+    w, h = max(w for w, _ in sizes), max(h for _, h in sizes)
+    size = (w + w % 2, h + h % 2)
     issues, artifacts = [], []
-    if len({i.size for i in images}) > 1:
+    if len(sizes) > 1:
         issues.append('mixed frame sizes padded at top-left')
-    rgb = []
-    for im in images:
-        canvas = Image.new('RGB', (w+(w % 2), h+(h % 2)), c.get('background', '#e7dfce'))
-        canvas.paste(im, (0, 0), im)
-        rgb.append(canvas)
+    rgb = padded_rgb(rgba_frames(frames), size, c.get('background', '#e7dfce'))
     if 'gif' in formats:
         path = out/'animation.gif'
         if fps > 100:
             issues.append('GIF cannot represent more than 100 fps; use MP4')
         else:
+            rgb = list(rgb)
             # Quantize cumulative timestamps to centiseconds so rounding does not drift.
             durations = [10 * (round((i + 1) * 100 / fps) - round(i * 100 / fps))
                          for i in range(len(rgb))]
             rgb[0].save(path, save_all=True, append_images=rgb[1:], duration=durations, loop=0)
             artifacts.append(path)
     if 'sheet' in formats:
-        stride = max(1, math.ceil(len(images)/c.get('sheet_max_frames', 24)))
+        stride = max(1, math.ceil(len(frames)/c.get('sheet_max_frames', 24)))
+        selected = frames[::stride]
         path = out/'contact-sheet.png'
-        sheet(images[::stride], [p.stem for p in frames[::stride]], path,
+        sheet(list(rgba_frames(selected)), [p.stem for p in selected], path,
               c.get('columns', 4), c.get('cell_size', [256, 256]), font(c))
         artifacts.append(path)
     if 'mp4' in formats:
@@ -471,24 +549,12 @@ def media(c):
         if executable is None:
             issues.append('ffmpeg unavailable: MP4 not produced')
         else:
-            import tempfile
-            with tempfile.TemporaryDirectory(prefix='puppet-media-') as temp:
-                for i, im in enumerate(rgb):
-                    im.save(Path(temp)/f'{i:08d}.png')
-                path = out/'animation.mp4'
-                threads = str(max(1, (os.cpu_count() or 1) // 2))
-                nice = shutil.which('nice') if os.name == 'posix' else None
-                priority = [nice, '-n', '10'] if nice else []
-                proc = subprocess.run([*priority, executable, '-y', '-v', 'error',
-                                       '-filter_threads', threads, '-filter_complex_threads', threads,
-                                       '-threads', threads, '-framerate', str(fps), '-i', str(Path(temp)/'%08d.png'),
-                                       '-c:v', 'libx264', '-threads', threads, '-pix_fmt', 'yuv420p', str(path)],
-                                      capture_output=True, text=True,
-                                      **({'creationflags': subprocess.BELOW_NORMAL_PRIORITY_CLASS} if os.name == 'nt' else {}))
-                if proc.returncode:
-                    issues.append('MP4 failed: '+proc.stderr[-1000:])
-                else:
-                    artifacts.append(path)
+            path = out/'animation.mp4'
+            error = encode_mp4(rgb, size, fps, path, executable)
+            if error:
+                issues.append(error)
+            else:
+                artifacts.append(path)
     r = result(artifacts, issues, frame_count=len(frames), visual_review='pending')
     if any(out/name not in artifacts for fmt, name in (('mp4', 'animation.mp4'), ('gif', 'animation.gif')) if fmt in formats):
         r['status'] = 'partial'

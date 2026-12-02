@@ -2,6 +2,34 @@
 
 复用项目已有记录结构；下列是最小信息契约，不是新增渲染器 API，也不要求重复生产总控。拆件仍保留 splitter 的原生 manifest；由项目适配层关联这些记录。
 
+<a id="rehearse"></a>
+
+## 从原生分件生成镜头
+
+固定二维舞台的排练可以直接使用 [rehearse_shot.py](../scripts/rehearse_shot.py)。它调用拆件工具的 `animate`，用同一次渲染实际求出的姿态检查接触。以下命令在仓库根目录运行；安装到其他位置时，使用对应脚本和镜头文件的实际路径。需要 Pillow、FFmpeg，以及同级的 `shadow-puppet-part-splitter`。单独安装的拆件工具可用 `--splitter-scripts` 指向其 scripts 目录。
+
+```bash
+python skills/shadow-puppet-animation/scripts/rehearse_shot.py \
+  --shot skills/shadow-puppet-animation/examples/lantern/shot.json \
+  --output ./lantern-take-01
+```
+
+复制[可编辑示例](../examples/lantern/README.md)后修改 `shot.json`。其中 `manifest`、`motion`、可选的 `stage` 和 `contacts` 均相对该 JSON 所在目录。只需选一个 `clip` 并在 `beats` 中按先后列出要回看的帧号和标签。帧号沿用动作自身的起始编号。画面里需要读清的接触，在 contacts 文件中写成「谁的哪个点，在什么区间，靠在哪里」；纯空镜可省略该文件。中文事件标签可用 `--font` 指定本机中文字库。
+
+输出目录使用新名字，每次保存独立版本。先看 `shot.mp4` 确认动作和结果，再用 `beats.jpg` 看关键姿势，用 `contacts.json` 定位超差帧，回到 `preview/clip-000/frames/` 查手指穿插、衣袖缝隙和道具前后关系。退出码 1 表示声明的接触超差，此时可保留影片用于返修；输入或渲染错误返回 2。片中需要台词、声音或摄影机运动时，继续交由项目后端制作。
+
+<a id="svg-closeups"></a>
+
+## 推近时从 SVG 母版出图
+
+录入参考图时先校正可见轮廓、眼线与刻口，并给要单独活动的片指定组名。单张截图看不到袖后和手后的位置时，可用同一动作的相邻帧补证。参考、静态分组母版和经过试动的分件各自保留。[从参考画面取得可编辑 SVG](../../shadow-puppet-image/references/vector-from-reference.md)
+
+在已有镜头 JSON 中添加 `"svg_sources": "svg-sources.json"`，沿用上面的排演命令。来源表将现有 manifest 中的绘制片映射到一个或多个 SVG 的组。角色和幕景可以来自不同文件；导出需要本机 Inkscape。没有矢量源的片沿用自身的位图密度。来源表可参考[交灯分件映射](../examples/lantern/svg-sources.json)和[分件导出说明](../../shadow-puppet-part-splitter/references/svg-export.md)。
+
+排演用实际播放的每一帧检查绘制层和进入画幅的部件包围框，计入父级缩放、转动和镜像。取伸长最大方向的倍率，向上选取能保持所有已绑定部件逻辑尺寸的最小整数密度，再统一导出。原片宽 7 个纹理像素、密度为 2 倍，它在画布上占 3.5 个逻辑像素，导出倍率应为偶数。例如交灯镜头把人物放到原设计的 1.8 倍，导出 2 倍纹理，仍交付 640 × 360。分件按原逻辑位置合成，避免先把它缩回 1 倍再放大。输出的 `assets/` 可直接供其他镜头复用。仅有 PNG 的镜头继续使用原 manifest。
+
+查看 `density.json` 中每片的 `peak_scale`、首次达到峰值的 `frame` 和实际纹理密度 `raster_scale`。`undersampled_parts` 列出已上屏而源像素不足的片。该量测针对排演器的最终画布；后期另裁切放大或更改交付分辨率时，按新的上屏尺寸重新导出。审片时固定姿态、背景和输出尺寸，对比鼻尖、眼线、衣纹细桥和握灯手，复核接触报告。稿中未画的细节需补画；屈肘时袖片被拉长需修正拆件或关节。
+
 ## 最小记录
 
 | 记录 | 内容 |

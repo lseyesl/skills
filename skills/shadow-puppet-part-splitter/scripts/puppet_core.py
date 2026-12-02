@@ -69,6 +69,8 @@ def normalize(data):
         part.setdefault('inferred', False)
         require(pair(part['crop_origin'], True), f'{key}: invalid crop_origin')
         require(pair(part.get('pixel_size'), True) and min(part['pixel_size']) > 0, f'{key}: invalid pixel_size')
+        density = part.get('raster_scale', 1)
+        require(type(density) is int and density > 0, f'{key}: raster_scale must be a positive integer')
         require(number(part['z_index']), f'{key}: invalid z_index')
         require(isinstance(part['inferred'], bool), f'{key}: invalid inferred boolean')
         if node is not None:
@@ -95,6 +97,24 @@ def normalize(data):
     require(all(key in nodes and (parent is None or isinstance(parent,str) and parent in nodes)
                 for key,parent in parents.items()), 'expected_parents references unknown node')
     return data
+
+
+def logical_size(part):
+    """Size of the cropped image in rest-canvas coordinates."""
+    scale = part.get('raster_scale', 1)
+    return part['pixel_size'][0] / scale, part['pixel_size'][1] / scale
+
+
+def draw_parts(data, pose):
+    """Effective visible parts, back to front, for a complete evaluated pose."""
+    if 'draw_order' not in pose:
+        return sorted(data['parts'], key=lambda part: part['z_index'])
+    order = pose['draw_order']
+    parts = {part['id']: part for part in data['parts']}
+    require(isinstance(order, list) and all(isinstance(key, str) and key in parts for key in order),
+            'draw_order must list known part IDs')
+    require(len(set(order)) == len(order), 'duplicate part in draw_order')
+    return [parts[key] for key in order]
 
 
 def read_manifest(path, allow_unverified=False):

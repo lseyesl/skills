@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy
 from mathutils import Vector
-from puppet_core import read_manifest, require, asset, pose_transforms, apply
+from puppet_core import read_manifest, require, asset, pose_transforms, apply, draw_parts, logical_size
 from blender_rig import build
 
 
@@ -39,6 +39,7 @@ def prepare(manifest, motion=None):
             require(isinstance(case.get('frame'), int) and not isinstance(case['frame'], bool) and case['frame'] not in frames, 'invalid/duplicate frame')
             frames.add(case['frame'])
             pose_transforms(data, case)
+            draw_parts(data, case)
     fps = motion.get('fps', 24)
     require(isinstance(fps, int) and not isinstance(fps, bool) and fps > 0, 'fps must be positive integer')
     return data, clips, fps
@@ -56,14 +57,42 @@ def set_pose(rig, nodes, pose):
         pb.scale = (sx, sy, 1)
 
 
+def install_draw_controls(rig, meshes):
+    # Keep one action per clip: object visibility and depth follow keys on the rig.
+    controls = {}
+    for i, (part_id, obj) in enumerate(meshes.items()):
+        prop = f'draw_rank_{i}'
+        rig[prop] = 0
+        controls[part_id] = prop
+        for channel, axis, expression in (('location', 2, 'rank * 0.005'),
+                                          ('hide_render', -1, 'rank < 0'),
+                                          ('hide_viewport', -1, 'rank < 0')):
+            driver = obj.driver_add(channel, axis).driver
+            variable = driver.variables.new()
+            variable.name = 'rank'
+            variable.targets[0].id = rig
+            variable.targets[0].data_path = f'["{prop}"]'
+            driver.expression = expression
+    return controls
+
+
 def measure(data, pose, meshes, point):
     matrices = pose_transforms(data, pose)
     bpy.context.view_layer.update()
     deps = bpy.context.evaluated_depsgraph_get()
+    ranks = {p['id']: i for i, p in enumerate(draw_parts(data, pose))}
     error = 0.0
     for p in data['parts']:
-        obj = meshes[p['id']]; evaluated = obj.evaluated_get(deps)
-        ox, oy = p['crop_origin']; w, h = p['pixel_size']
+        obj = meshes[p['id']]
+        rank = ranks.get(p['id'])
+        hidden = rank is None
+        require(obj.hide_render == hidden and obj.hide_viewport == hidden,
+                f"{p['id']}: visibility mismatch at {pose.get('frame', 'rest')}")
+        if hidden:
+            continue
+        require(abs(obj.location.z - rank * .005) < 1e-6, f"{p['id']}: invalid layer depth")
+        evaluated = obj.evaluated_get(deps)
+        ox, oy = p['crop_origin']; w, h = logical_size(p)
         for i, xy in enumerate(((ox, oy), (ox+w, oy), (ox+w, oy+h), (ox, oy+h))):
             expected = point(apply(matrices[p['node']], xy))
             error = max(error, (evaluated.data.vertices[i].co-expected).length)
@@ -76,6 +105,8 @@ def samples(clip):
     result = list(keys)
     for a, b in zip(keys, keys[1:]):
         middle = {'frame': (a['frame']+b['frame'])/2}
+        if 'draw_order' in a:
+            middle['draw_order'] = a['draw_order']
         for channel, default in (('angles', 0), ('translations', [0, 0]), ('scales', [1, 1])):
             middle[channel] = {}
             for key in set(a.get(channel, {})) | set(b.get(channel, {})):
@@ -101,8 +132,6 @@ def reopen(report, out):
             for v in obj.data.vertices:
                 require(len(v.groups) == 1 and abs(v.groups[0].weight-1) < 1e-6 and
                         obj.vertex_groups[v.groups[0].group].name == bone_name(p['node']), 'invalid rigid weights')
-        rank = sorted(data['parts'], key=lambda p: p['z_index']).index(p)
-        require(abs(obj.location.z-rank*.005) < 1e-6, 'invalid layer depth')
     for clip in r['clips']:
         require(rig is not None, 'animation requires nodes')
         rig.animation_data.action = bpy.data.actions[r['actions'][clip['id']]]
@@ -112,11 +141,17 @@ def reopen(report, out):
     if not r['clips']:
         errors.append(measure(data, {}, meshes, point))
     count = 0
-    for obj in meshes.values():
+    for part in data['parts']:
+        obj = meshes[part['id']]
+        uvs = obj.data.uv_layers.active.data
+        corners = ((0, 1), (1, 1), (1, 0), (0, 0))
+        for loop in obj.data.loops:
+            require(tuple(uvs[loop.index].uv) == corners[loop.vertex_index], 'source UV mismatch')
         for material in obj.data.materials:
             for node in material.node_tree.nodes:
                 if node.type == 'TEX_IMAGE':
                     require(node.image is not None and node.image.packed_file is not None, 'unpacked/missing texture')
+                    require(list(node.image.size) == part['pixel_size'], 'packed source resolution mismatch')
                     count += 1
     require(count == len(data['parts']), 'texture reference count mismatch')
     result = dict(status='ok', max_vertex_error_world=max(errors, default=0), checked_samples=len(errors), packed_textures=count, visual_review='pending')
@@ -153,7 +188,10 @@ def main():
     internal_nodes = {n['id']: n for n in internal['nodes']}
     motion = {'target_ranges': {k: n['rotation_range'] for k, n in internal_nodes.items() if n.get('rotation_range') is not None}}
     out.mkdir(parents=True, exist_ok=True)
-    scene, rig, meshes, point, ranges = build(internal, motion, internal_nodes, manifest, out, False)
+    animate_draw = any('draw_order' in frame for clip in clips for frame in clip['frames'])
+    scene, rig, meshes, point, ranges = build(internal, motion, internal_nodes, manifest, out, False,
+                                              keep_controller=animate_draw)
+    controls = install_draw_controls(rig, meshes) if animate_draw else {}
     scene.render.fps = fps
     if args.resolution:
         require(min(args.resolution) > 0, 'resolution must be positive')
@@ -174,9 +212,18 @@ def main():
         rig.animation_data_create(); rig.animation_data.action = None
         for case in sorted(clip['frames'], key=lambda c: c['frame']):
             scene.frame_set(case['frame']); set_pose(rig, nodes, case)
+            if controls:
+                ranks = {p['id']: i for i, p in enumerate(draw_parts(data, case))}
+                for part_id, prop in controls.items():
+                    rig[prop] = ranks.get(part_id, -1)
+                    rig.keyframe_insert(data_path=f'["{prop}"]', frame=case['frame'])
             for pb in rig.pose.bones:
                 for channel in ('rotation_euler', 'location', 'scale'):
                     pb.keyframe_insert(data_path=channel, frame=case['frame'])
+            if controls:
+                # Static decals can have a controller with no pose bones to tag
+                # its update. Evaluate the freshly written keys for their drivers.
+                scene.frame_set(case['frame'])
             errors.append(measure(data, case, meshes, point))
             if args.render:
                 scene.render.filepath = str(out/'preview'/f'clip-{ci:03d}-frame-{case["frame"]:08d}.png')
@@ -187,7 +234,7 @@ def main():
         # Linear between supplied keys; no procedural action design or IK assumptions.
         for curve in action.fcurves:
             for key in curve.keyframe_points:
-                key.interpolation = 'LINEAR'
+                key.interpolation = 'CONSTANT' if curve.data_path.startswith('["draw_rank_') else 'LINEAR'
         actions[clip['id']] = action.name
     if not clips:
         errors.append(measure(data, {}, meshes, point))

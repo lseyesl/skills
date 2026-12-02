@@ -40,9 +40,17 @@
 
 `T(node) = T(parent) × Translate(pivot_global + translation) × Rotate(angle_delta) × Scale(scale) × Translate(-pivot_global)`。
 
-根父矩阵为单位矩阵。绘制片参考位置 `crop_origin + local_pixel` 经其节点矩阵变换。参考姿态已烘焙在 PNG 中，因此所有 angle_delta 为 0；不要把原图肢段倾斜角再次当作旋转输入。
+根父矩阵为单位矩阵。绘制片参考位置 `crop_origin + native_pixel / raster_scale` 经其节点矩阵变换。参考姿态已烘焙在 PNG 中，因此所有 angle_delta 为 0；不要把原图肢段倾斜角再次当作旋转输入。
 
-姿态可指定 translations/scales，见 [通用工具](tools.md)；素材导出前额外旋转或重采样需要同步更新坐标，不能隐式套用；输出 2x 必须同步变换所有坐标、尺寸及 source_size。运动图用双线性采样，边缘可能出现抗锯齿差异；零角度回组使用整数像素位置，无需重采样。
+姿态可指定 translations/scales，见 [通用工具](tools.md)。
+
+### 逻辑画布与原生纹理密度
+
+每个 part 可选 `raster_scale`，正整数，缺省为 1。它表示每个逻辑像素对应几颗原生纹素。比如一个裁后 `pixel_size: [192, 96]`、`raster_scale: 4` 的袖片占 48×24 个逻辑像素。`pixel_size` 与 PNG 文件的真实宽高必须相同；非整倍数裁边可以产生分数逻辑宽高。推测修补 mask 与该部件 PNG 同分辨率。
+
+`source_size`、`crop_origin`、节点与接触点、`pivot_local`、平移和遮挡规则的 region 始终按逻辑画布填写。一张 manifest 可以混用 1× 舞台和 4× 镂空衣袖。整张画布尺寸改变时同步调整画布坐标；单纯替换更高密度的纹理时沿用原坐标。例如从 4× PNG 上量到腕点距离左边 16 纹素，`pivot_local` 的 X 应为 4。
+
+Pillow 按目标姿态从原生纹理取样。静止且对齐网格的整倍数片件可以直接按目标像素面积合并。旋转或缩放的高密度片在可见范围内做一次仿射取样，再在每个输出像素内合并最多 4×4 个子样本。Blender 将原生 PNG 打包并按逻辑宽高建片。单帧显示效果仍取决于纹样尺度、最终画幅和实际后端的抗锯齿。1× 源图与整数原点静止回组仍逐像素对齐。
 
 `rotation_range` 可省略，提供时是有序有限角度区间；静止参考偏移为 0，需显示静止姿态时应让区间包含 0。它是允许输入的角度范围，尚未视觉验证时须在 QA 中注明“暂定”。元数据合法不代表范围已通过视觉验收。全画布裁剪、半透明皮革叠加效果及运动遮挡切换须另行审查。
 
@@ -58,4 +66,4 @@
 
 ## 可选层级意图
 
-`occlusion_rules` 声明绘制片 `front/back`，可附闭区间 `frames` 与半开画布矩形 `region`；`expected_parents` 声明控制节点到期望父级的映射，根用 null。编译标注同名字段保留到 manifest。引用与范围由 normalize 检查，按实际姿态校验用 [层级诊断](assembly-diagnostics.md)。运动父子循环本身仍由原有 manifest 校验拒绝。帧段声明不表示后端已实现动态换层。
+`occlusion_rules` 声明绘制片 `front/back`，可附闭区间 `frames` 与半开画布矩形 `region`；`expected_parents` 声明控制节点到期望父级的映射，根用 null。编译标注同名字段保留到 manifest。引用与范围由 normalize 检查，按实际姿态校验用 [层级诊断](assembly-diagnostics.md)。运动父子循环本身仍由原有 manifest 校验拒绝。帧段规则属于验收意图；动作在关键帧用 `draw_order` 明确指定实际可见片及从后向前的顺序。详见[绘制状态](tools.md#performance-cels)。

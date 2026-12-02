@@ -37,19 +37,64 @@ def main():
         (out/'edge.json').write_text(json.dumps(dict(schema_version='1.0',
             coordinate_system='image-pixels-y-down', source_size=[128,128],
             parts=[dict(id='edge', file='edge.png', crop_origin=[32,32], pixel_size=[64,64])])) )
+        # Same overlapping blue flap / red panel. Swap order, expose the empty
+        # stage, then switch to another action whose keys use the normal stack.
+        (out/'swaps.json').write_text(json.dumps(dict(fps=24, clips=[
+            dict(id='swap', frames=[dict(frame=1), dict(frame=3, draw_order=['flap', 'panel']),
+                                    dict(frame=5, draw_order=[])]),
+            dict(id='reset', frames=[dict(frame=1), dict(frame=3)])
+        ])))
+        decals = json.loads((out/'manifest.json').read_text())
+        decals.pop('nodes')
+        for part in decals['parts']:
+            part.pop('node')
+        (out/'decals.json').write_text(json.dumps(decals))
+        # Non-divisible native crop: the last three texels cover 0.75 logical
+        # pixel. The opaque white paint and carved hole must stay on the hand.
+        high = Image.new('RGBA', (191, 97), '#9e2211')
+        pattern = ImageDraw.Draw(high)
+        pattern.ellipse((40, 15, 70, 60), fill=(0, 0, 0, 0))
+        pattern.rectangle((120, 15, 160, 55), fill='white')
+        high.save(out/'high.png')
+        (out/'high.json').write_text(json.dumps(dict(schema_version='1.0',
+            coordinate_system='image-pixels-y-down', source_size=[128, 100],
+            nodes=[dict(id='wrist', pivot_global=[36, 53])],
+            parts=[dict(id='panel', node='wrist', file='high.png', crop_origin=[30, 40],
+                        pivot_local=[6, 13], pixel_size=[191, 97], raster_scale=4)])))
+        (out/'turn.json').write_text(json.dumps(dict(fps=24, clips=[dict(id='turn',
+            frames=[dict(frame=1), dict(frame=5, angles={'wrist': 90})])])))
         reports = {}
-        for label, manifest, motion in [('static', 'static.json', None), ('hierarchy', 'manifest.json', 'motion.json'), ('edge', 'edge.json', None)]:
+        for label, manifest, motion in [('static', 'static.json', None), ('hierarchy', 'manifest.json', 'motion.json'), ('edge', 'edge.json', None), ('swaps', 'decals.json', 'swaps.json'), ('hires', 'high.json', 'turn.json')]:
             target = out/label
             cmd = ['--factory-startup', '-t', '2', '--python-exit-code', '1', '--python', str(ROOT/'scripts/blender_io.py'),
                    '--', '--manifest', str(out/manifest), '--out', str(target), '--render']
             if motion:
                 cmd += ['--motion-plan', str(out/motion)]
+            if label == 'hires':
+                cmd += ['--resolution', '128', '100']
             run(cmd)
+            if label == 'hires':
+                with Image.open(target/'preview/clip-000-frame-00000001.png') as image:
+                    assert image.getpixel((43, 49))[3] < 3
+                    assert min(image.getpixel((65, 48))) > 249
+                    assert image.getpixel((79, 50))[3] < 3
+                with Image.open(target/'preview/clip-000-frame-00000005.png') as image:
+                    assert image.getpixel((40, 60))[3] < 3
+                    assert min(image.getpixel((41, 82))) > 249
+                    assert image.getpixel((36, 98))[3] < 3
             if label == 'edge':
                 with Image.open(target/'preview/rest.png') as rendered:
                     alpha = rendered.getchannel('A')
                     assert alpha.crop((40,40,48,48)).getextrema()[1] <= 1, 'texture wraps into transparent corner'
                     assert alpha.crop((19,19,24,24)).getextrema()[0] > 240, 'opaque triangle missing'
+            if label == 'swaps':
+                for clip, frame, expected in ((0, 1, 'blue'), (0, 3, 'red'), (0, 5, 'empty'), (1, 1, 'blue')):
+                    with Image.open(target/'preview'/f'clip-{clip:03d}-frame-{frame:08d}.png') as image:
+                        red, green, blue, alpha = image.getpixel((38, 30))
+                        if expected == 'empty':
+                            assert image.getchannel('A').getbbox() is None
+                        else:
+                            assert alpha > 240 and (red > blue) == (expected == 'red')
             report = json.loads((target/'io-report.json').read_text())
             assert report['visual_review'] == 'pending'
             assert bool(report['rig_name']) == bool(motion)

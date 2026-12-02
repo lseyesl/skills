@@ -30,19 +30,29 @@
     },
     {
       "id": "shadow-puppet-image.reference.dd9d4ab08d31",
-      "title": "平面影人结构约束与检查",
+      "title": "平面影人结构、侧影刻线与造型返修",
       "entry": "references/structure.md",
       "kind": "knowledge",
       "tasks": [
-        "create"
+        "create",
+        "repair"
       ],
       "subjects": [],
       "aliases": [
         "平面影人结构约束与检查",
-        "structure"
+        "structure",
+        "双片角色造型",
+        "茶碗托掌",
+        "目标幕布合成",
+        "目标镜头尺寸",
+        "普通古装插画",
+        "侧影刻线",
+        "分区染革",
+        "留空透底",
+        "工程轴标"
       ],
       "applies_when": [
-        "当实际资产符合指南描述的任务和前提条件时，查阅本指南。"
+        "角色概念生成或修正时，需要按参考诊断外形、染色、穿孔、关节标记或分片搭接"
       ],
       "exclude_when": [
         "检索词命中后，仍须核实指南是否支持所需操作。"
@@ -51,7 +61,44 @@
       "requires": [],
       "verification": [],
       "conditions": {},
-      "status": "experimental"
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/preview_on_stage.py"
+      ]
+    },
+    {
+      "id": "shadow-puppet-image.reference.vector-tracing",
+      "title": "从参考画面分色描摹、修线并验证可编辑 SVG",
+      "entry": "references/vector-from-reference.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "参考图转SVG",
+        "分色描摹",
+        "分组矢量",
+        "修眼线鼻尖",
+        "透明换底",
+        "关羽侧脸描摹"
+      ],
+      "applies_when": [
+        "已取得可用的角色设计、截图或局部图，目标为可编辑的可见轮廓与色块"
+      ],
+      "exclude_when": [
+        "要求静态截图自动恢复隐藏部件或后方形体"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/trace_reference.py",
+        "scripts/review_vector.py"
+      ]
     }
   ],
   "excluded_paths": {}

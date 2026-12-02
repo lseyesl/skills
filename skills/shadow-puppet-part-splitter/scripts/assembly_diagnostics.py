@@ -5,8 +5,8 @@ import json
 import math
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
-from compile_character import visible_diff
-from puppet_core import read_manifest, pose_transforms, apply, inverse, require, asset, pair
+from puppet import transform_part, visible_diff
+from puppet_core import read_manifest, pose_transforms, apply, require, asset, pair
 from toolbox import sheet
 
 
@@ -52,10 +52,11 @@ def axes(reference, candidate, output, pose=None, tolerance=1):
                 reference_assumption='Caller supplies a reviewed reference; matching two wrong rigs proves nothing.')
 
 
-def alpha_layer(data,part,base,matrices):
-    with Image.open(asset(base,part['file'])) as im: alpha=im.convert('RGBA').getchannel('A')
-    inv=list(inverse(matrices[part['node']]));inv[2]-=part['crop_origin'][0];inv[5]-=part['crop_origin'][1]
-    return alpha.transform(tuple(data['source_size']),Image.Transform.AFFINE,inv,resample=Image.Resampling.BILINEAR)
+def alpha_layer(data, part, base, matrices):
+    with Image.open(asset(base, part['file'])) as image:
+        require(list(image.size) == part['pixel_size'], f"{part['id']}: pixel_size mismatch")
+        alpha = image.convert('RGBA').getchannel('A')
+    return transform_part(alpha, part, matrices[part['node']], tuple(data['source_size']))
 
 
 def sweep(manifest,config,output):

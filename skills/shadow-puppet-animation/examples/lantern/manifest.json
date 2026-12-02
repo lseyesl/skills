@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "coordinate_system": "image-pixels-y-down",
+  "source_size": [
+    640,
+    360
+  ],
+  "nodes": [
+    {
+      "id": "stage",
+      "pivot_global": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "root",
+      "pivot_global": [
+        231,
+        298
+      ]
+    },
+    {
+      "id": "body",
+      "pivot_global": [
+        229,
+        225
+      ],
+      "parent": "root"
+    },
+    {
+      "id": "head",
+      "pivot_global": [
+        235,
+        144
+      ],
+      "parent": "body"
+    },
+    {
+      "id": "upper",
+      "pivot_global": [
+        235,
+        162
+      ],
+      "parent": "body"
+    },
+    {
+      "id": "forearm",
+      "pivot_global": [
+        263,
+        205
+      ],
+      "parent": "upper"
+    },
+    {
+      "id": "hand",
+      "pivot_global": [
+        298,
+        200
+      ],
+      "parent": "forearm"
+    },
+    {
+      "id": "grip",
+      "pivot_global": [
+        307,
+        196
+      ],
+      "parent": "hand"
+    },
+    {
+      "id": "lamp",
+      "pivot_global": [
+        307,
+        196
+      ]
+    },
+    {
+      "id": "mark",
+      "pivot_global": [
+        519,
+        186
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "stage",
+      "node": "stage",
+      "file": "parts/stage.png",
+      "crop_origin": [
+        0,
+        0
+      ],
+      "pixel_size": [
+        640,
+        360
+      ]
+    },
+    {
+      "id": "legs",
+      "node": "root",
+      "file": "parts/legs.png",
+      "crop_origin": [
+        178,
+        218
+      ],
+      "pixel_size": [
+        98,
+        81
+      ]
+    },
+    {
+      "id": "rear-arm",
+      "node": "body",
+      "file": "parts/rear-arm.png",
+      "crop_origin": [
+        182,
+        154
+      ],
+      "pixel_size": [
+        36,
+        73
+      ]
+    },
+    {
+      "id": "robe-skirt",
+      "node": "root",
+      "file": "parts/robe-skirt.png",
+      "crop_origin": [
+        183,
+        207
+      ],
+      "pixel_size": [
+        80,
+        67
+      ]
+    },
+    {
+      "id": "bodice",
+      "node": "body",
+      "file": "parts/bodice.png",
+      "crop_origin": [
+        193,
+        141
+      ],
+      "pixel_size": [
+        57,
+        100
+      ]
+    },
+    {
+      "id": "profile",
+      "node": "head",
+      "file": "parts/profile.png",
+      "crop_origin": [
+        186,
+        70
+      ],
+      "pixel_size": [
+        73,
+        86
+      ]
+    },
+    {
+      "id": "upper-sleeve",
+      "node": "upper",
+      "file": "parts/upper-sleeve.png",
+      "crop_origin": [
+        223,
+        148
+      ],
+      "pixel_size": [
+        49,
+        64
+      ]
+    },
+    {
+      "id": "lower-sleeve",
+      "node": "forearm",
+      "file": "parts/lower-sleeve.png",
+      "crop_origin": [
+        253,
+        188
+      ],
+      "pixel_size": [
+        50,
+        30
+      ]
+    },
+    {
+      "id": "lantern",
+      "node": "lamp",
+      "file": "parts/lantern.png",
+      "crop_origin": [
+        287,
+        195
+      ],
+      "pixel_size": [
+        40,
+        78
+      ]
+    },
+    {
+      "id": "near-hand",
+      "node": "hand",
+      "file": "parts/near-hand.png",
+      "crop_origin": [
+        295,
+        185
+      ],
+      "pixel_size": [
+        20,
+        20
+      ]
+    },
+    {
+      "id": "door-light",
+      "node": "mark",
+      "file": "parts/door-light.png",
+      "crop_origin": [
+        472,
+        139
+      ],
+      "pixel_size": [
+        94,
+        94
+      ]
+    }
+  ]
+}

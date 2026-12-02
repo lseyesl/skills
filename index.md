@@ -17,15 +17,15 @@
 
 | 技能 | 适用场景与交付 |
 |---|---|
-| [shadow-puppet-animation](skills/shadow-puppet-animation/SKILL.md) | 基于双参考的皮影镜头制作与审阅：角色、服装、场景道具、可动性、接触与运动逻辑、表演、镜头叙事和品质对照；复用概念图／拆件技能，不替代后端或影片批准。 |
+| [shadow-puppet-animation](skills/shadow-puppet-animation/SKILL.md) | 结合两部参考片制作皮影镜头，可从[举灯与交灯](skills/shadow-puppet-animation/examples/lantern/README.md)重演或换资产，按镜头最大上屏倍率从 SVG 出分件，输出 MP4、事件帧和接触量测，支持[同帧美术返修](skills/shadow-puppet-animation/references/quality-review.md#art-retake)。 |
 
 ### 概念设计与二维资产
 
 | 技能 | 适用场景与交付 |
 |---|---|
 | [concept-multiview-sheet](skills/concept-multiview-sheet/SKILL.md) | 从参考图生成同一对象的建模多视图；固定姿势成品沿用指定姿势，可复用类人主体默认采用 A pose，遮挡结构的配件可拆分出图，建模中可单独补局部多视图。分别检查原图忠实度与跨视图一致性，标注隐藏面的推定。 |
-| [shadow-puppet-image](skills/shadow-puppet-image/SKILL.md) | 生成或修正皮影角色概念图，约束平面分件、搭接与遮挡；交付静态参考，不替代独立组件制作、绑定或活动验证。 |
-| [shadow-puppet-part-splitter](skills/shadow-puppet-part-splitter/SKILL.md) | 从参考图经局部标注／编译制作镜头所需的最少二维素材，装配动作和单点道具挂接、逐帧连续预览并局部返修；支持装配诊断和已有素材确定性处理，按需绑定与补全。 |
+| [shadow-puppet-image](skills/shadow-puppet-image/SKILL.md) | 生成或修正皮影概念图，将参考帧分色描摹并按部位修成可编辑的分组 SVG，在交付景别核对侧脸、透光和持物手势。 |
+| [shadow-puppet-part-splitter](skills/shadow-puppet-part-splitter/SKILL.md) | 从标注和分组 SVG 制作镜头所需的二维分件，支持按比例导出并保留支点和裁切位置。装配动作、道具挂接、手型和遮挡层序，输出连续预览与装配诊断。 |
 
 ### 三维建模与风格
 

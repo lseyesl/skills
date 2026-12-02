@@ -70,7 +70,11 @@
       "subjects": [],
       "aliases": [
         "数据约定 v1.0",
-        "manifest"
+        "manifest",
+        "raster_scale",
+        "逻辑画布",
+        "高密度原生纹理",
+        "高分辨率雕孔"
       ],
       "applies_when": [
         "当实际资产符合指南描述的任务和前提条件时，查阅本指南。"
@@ -86,7 +90,7 @@
     },
     {
       "id": "shadow-puppet-part-splitter.reference.f4583c332045",
-      "title": "隐藏连接修补",
+      "title": "皮影透雕、半透明染色与关节搭接返修",
       "entry": "references/repair.md",
       "kind": "knowledge",
       "tasks": [
@@ -96,10 +100,15 @@
       "subjects": [],
       "aliases": [
         "隐藏连接修补",
-        "repair"
+        "repair",
+        "镂空误填",
+        "皮料取色",
+        "透明边缘染色",
+        "铰接搭舌",
+        "白纹与透雕"
       ],
       "applies_when": [
-        "当实际资产符合指南描述的任务和前提条件时，查阅本指南。"
+        "修补近景关节漏幕、薄染皮革色边，或需要判断亮纹、透雕与遮挡后层"
       ],
       "exclude_when": [
         "检索词命中后，仍须核实指南是否支持所需操作。"
@@ -124,7 +133,11 @@
         "通用工具：直接使用",
         "tools",
         "animate",
-        "逐帧动作预览"
+        "逐帧动作预览",
+        "draw_order",
+        "换形显隐",
+        "袖口遮挡",
+        "手型替换"
       ],
       "applies_when": [
         "当实际资产符合指南描述的任务和前提条件时，查阅本指南。"
@@ -198,6 +211,42 @@
       "tool_dependencies": [
         "scripts/assembly_diagnostics.py",
         "scripts/layer_diagnostics.py"
+      ]
+    },
+    {
+      "id": "shadow-puppet-part-splitter.registered-svg-export",
+      "title": "从分组 SVG 导出已配准的高清分件",
+      "entry": "references/svg-export.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "export"
+      ],
+      "subjects": [
+        "puppet"
+      ],
+      "aliases": [
+        "高清皮影分件",
+        "SVG高清导出",
+        "source_rect",
+        "raster_scale",
+        "矢量分层",
+        "局部描摹配准"
+      ],
+      "applies_when": [
+        "已有可用的部件清单，拟为其替换已配准的 SVG 绘制组"
+      ],
+      "exclude_when": [
+        "只有整幅位图且尚未分件或描摹"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/export_svg_parts.py"
       ]
     }
   ],

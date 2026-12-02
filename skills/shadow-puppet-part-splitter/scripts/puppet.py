@@ -8,11 +8,24 @@ import json
 import math
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 
 from puppet_core import (require, number, pair, asset, index, read_manifest,
-                         IDENTITY, multiply, inverse, pose_transforms, transforms)
+                         IDENTITY, multiply, inverse, pose_transforms, transforms, draw_parts, logical_size, apply)
+
+
+def visible_diff(a, b):
+    # Ignore RGB under zero alpha, but compare both alpha and premultiplied RGB.
+    channels=[]
+    for im in (a,b):
+        alpha=im.getchannel("A")
+        channels.append(Image.merge("RGBA", tuple(ImageChops.multiply(im.getchannel(c), alpha) for c in "RGB")+(alpha,)))
+    d=ImageChops.difference(*channels)
+    changed=Image.new("L", a.size)
+    for channel in d.split():
+        changed=ImageChops.lighter(changed, channel)
+    return changed
 
 
 def load_manifest(path, allow_unverified=False, textures=None):
@@ -42,27 +55,68 @@ def render(path, angles=None, pose=None, enforce_limits=True, diagnostic=False):
     return renderer(pose if pose is not None else {'angles': {} if angles is None else angles}, enforce_limits)
 
 
+def transform_part(image, part, matrix, canvas_size, resample=Image.Resampling.BILINEAR):
+    """Sample a native RGBA texture or L mask onto the logical canvas."""
+    scale = part.get('raster_scale', 1)
+    ox, oy = part['crop_origin']
+    a, b, c, d, e, f = inverse(matrix)
+    if scale == 1 and matrix != IDENTITY:
+        return image.transform(canvas_size, Image.Transform.AFFINE,
+                               (a, b, c - ox, d, e, f - oy), resample)
+    canvas = Image.new(image.mode, canvas_size)
+    if matrix == IDENTITY and image.width % scale == 0 and image.height % scale == 0:
+        rest = image if scale == 1 else image.resize((image.width // scale, image.height // scale), Image.Resampling.BOX)
+        canvas.paste(rest, (ox, oy))
+        return canvas
+
+    # Only evaluate the onscreen footprint. The transform maps samples directly
+    # into the original texture; thin cutwork retains subpixel coverage in motion.
+    logical_w, logical_h = logical_size(part)
+    right, bottom = ox + logical_w, oy + logical_h
+    corners = [apply(matrix, xy) for xy in ((ox, oy), (right, oy), (ox, bottom), (right, bottom))]
+    left = max(0, math.floor(min(x for x, _ in corners)))
+    top = max(0, math.floor(min(y for _, y in corners)))
+    width = min(canvas.width, math.ceil(max(x for x, _ in corners))) - left
+    height = min(canvas.height, math.ceil(max(y for _, y in corners))) - top
+    if width <= 0 or height <= 0:
+        return canvas
+    footprint = scale * max(math.hypot(a, d), math.hypot(b, e))
+    samples = max(1, min(4, math.ceil(footprint - 1e-8)))
+    unit = scale / samples
+    mapping = (a * unit, b * unit, scale * (a * left + b * top + c - ox),
+               d * unit, e * unit, scale * (d * left + e * top + f - oy))
+    layer = image.transform((width * samples, height * samples), Image.Transform.AFFINE,
+                            mapping, resample)
+    if samples > 1:
+        layer = layer.resize((width, height), Image.Resampling.BOX)
+    canvas.paste(layer, (left, top))
+    return canvas
+
+
 def prepare_renderer(path, diagnostic=False):
     textures = {}
     data = load_manifest(path, allow_unverified=diagnostic, textures=textures)
-    layers = sorted(data['parts'], key=lambda part: part['z_index'])
+    default_layers = draw_parts(data, {})
+    rest_crops = {}
 
     def draw(pose, enforce_limits=True):
         matrices = pose_transforms(data, pose, enforce_limits)
         canvas = Image.new('RGBA', tuple(data['source_size']))
+        layers = draw_parts(data, pose) if pose and 'draw_order' in pose else default_layers
         for part in layers:
             im = textures[part['id']]
             ox, oy = part['crop_origin']
             matrix = matrices[part['node']]
-            if matrix == IDENTITY:
+            scale = part.get('raster_scale', 1)
+            if matrix == IDENTITY and im.width % scale == 0 and im.height % scale == 0:
+                if scale > 1:
+                    key = part['id']
+                    if key not in rest_crops:
+                        rest_crops[key] = im.resize((im.width // scale, im.height // scale), Image.Resampling.BOX)
+                    im = rest_crops[key]
                 canvas.alpha_composite(im, (ox, oy))
             else:
-                inv = list(inverse(matrix))
-                inv[2] -= ox
-                inv[5] -= oy
-                layer = im.transform(canvas.size, Image.Transform.AFFINE, inv,
-                                     resample=Image.Resampling.BILINEAR)
-                canvas.alpha_composite(layer)
+                canvas.alpha_composite(transform_part(im, part, matrix, canvas.size))
         return canvas
 
     return data, draw

@@ -17,6 +17,14 @@ class Contacts(unittest.TestCase):
         poses=[dict(frame=f,translations={'root':[f*4,0]}) for f in range(1,4)]
         r=audit(self.manifest,poses,[self.contact]); self.assertEqual(r['status'],'fail')
         self.assertEqual(r['contacts'][0]['worst']['error_px'],12)
+    def test_hidden_contact_part_fails_even_at_zero_distance(self):
+        poses = [dict(frame=1), dict(frame=2, draw_order=[]), dict(frame=3)]
+        self.contact['require_drawn'] = ['unused']
+        report = audit(self.manifest, poses, [self.contact])
+        self.assertEqual(report['status'], 'fail')
+        self.assertEqual(report['contacts'][0]['worst']['error_px'], 0)
+        self.assertEqual(report['contacts'][0]['missing_draw_parts'], [dict(frame=2, parts=['unused'])])
+
     def test_sparse_not_accepted(self):
         with self.assertRaisesRegex(ValueError,'Missing frame'):
             audit(self.manifest,[dict(frame=1),dict(frame=3)],[self.contact])

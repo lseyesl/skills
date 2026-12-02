@@ -22,12 +22,17 @@ def audit(manifest, motion, contacts, splitter_scripts=None):
     if not isinstance(motion, list) or not isinstance(contacts, list):
         raise ValueError('Motion and contacts must be arrays')
     frames = {}
+    part_ids = {part["id"] for part in data["parts"]}
+    drawn = {}
     for pose in motion:
         if not isinstance(pose, dict):
             raise ValueError('Each pose must be an object')
         f = pose.get('frame')
         if type(f) is not int or f in frames:
             raise ValueError('Frames must have unique integer IDs')
+        if "draw_order" in pose:
+            from puppet_core import draw_parts
+            drawn[f] = {part["id"] for part in draw_parts(data, pose)}
         frames[f] = pose_transforms(data, pose)
         if any(not all(number(v) for v in matrix) for matrix in frames[f].values()):
             raise ValueError('Nonfinite evaluated transform')
@@ -58,10 +63,17 @@ def audit(manifest, motion, contacts, splitter_scripts=None):
         target_point = target['point']
         if not pair(point) or not pair(target_point):
             raise ValueError('Anchors must be finite pixel pairs')
+        required = contact.get("require_drawn", [])
+        if not isinstance(required, list) or not all(isinstance(k, str) and k in part_ids for k in required):
+            raise ValueError("require_drawn must list existing part IDs")
+        missing = []
         samples = []
         for f in range(start, end + 1):
             if f not in frames:
                 raise ValueError(f'Missing frame {f}; sparse samples cannot certify this interval')
+            absent = [k for k in required if k not in drawn.get(f, part_ids)]
+            if absent:
+                missing.append(dict(frame=f, parts=absent))
             mats = frames[f]
             actual = apply(mats[contact['node']], point)
             expected = apply(mats[target['node']], target_point) if target.get('node') else target_point
@@ -70,10 +82,11 @@ def audit(manifest, motion, contacts, splitter_scripts=None):
                 raise ValueError('Nonfinite evaluated contact')
             samples.append(dict(frame=f, actual=actual, target=expected, error_px=error))
         worst = max(samples, key=lambda row: row['error_px'])
-        results.append(dict(id=contact['id'], status='pass' if worst['error_px'] <= tolerance else 'fail',
+        results.append(dict(id=contact['id'], status='pass' if worst['error_px'] <= tolerance and not missing else 'fail',
+                            missing_draw_parts=missing,
                             tolerance_px=tolerance, worst=worst, samples=samples))
     return dict(status='pass' if all(r['status']=='pass' for r in results) else 'fail',
-                scope='declared 2D anchor distances only; no silhouette, physics, timing or visual approval',
+                scope='declared 2D anchor distances and required draw-list membership; no silhouette, physics, timing or visual approval',
                 visual_review='pending', contacts=results)
 
 

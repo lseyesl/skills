@@ -38,6 +38,19 @@ class AssemblyDiagnosticsTests(unittest.TestCase):
         self.assertTrue(all(abs(s['anchor_distance_pixels']-5)<1e-8 for s in r['samples']))
         config['range']=[0,0];config['base_pose']={'translations':{'arm':[20,0]}}
         self.assertEqual(sweep(self.r/'ref.json',config,self.r)['zero_overlap_angles'],[0])
+    def test_mixed_texture_densities_preserve_swept_overlap_and_anchor(self):
+        data = self.manifests()
+        path = self.r / "ref.json"
+        config = {"node": "arm", "range": [0, 90], "step": 90, "parts": ["a", "b"],
+                  "anchors": [[15, 15], [15, 15]]}
+        baseline = sweep(path, config, self.r)
+        Image.new("RGBA", (30, 30), "red").save(self.r / "body-3x.png")
+        data["parts"][0].update(file="body-3x.png", pixel_size=[30, 30], raster_scale=3)
+        path.write_text(json.dumps(data))
+        actual = sweep(path, config, self.r)
+        self.assertEqual(actual["samples"], baseline["samples"])
+        self.assertEqual([row["joint_roi_overlap_pixels"] for row in actual["samples"]], [50, 50])
+
     def test_invalid_sampling_is_rejected(self):
         self.manifests()
         with self.assertRaisesRegex(ValueError,'invalid sweep'):sweep(self.r/'ref.json',{'node':'arm','range':[0,30],'step':0},self.r)

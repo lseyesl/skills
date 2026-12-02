@@ -7,7 +7,7 @@
 | 技能 | 适用场景与交付 |
 |---|---|
 | [ancient-tales-production](skills/ancient-tales-production/SKILL.md) | 神话视频从调研、策划、编剧、导演到素材、音频、本地化与成片交付。定义专业分工、五个 Gate 和交付契约，提供交接校验与能力环境检查；按项目配置调用通用 Skill 和后端。 |
-| [film-directing](skills/film-directing/SKILL.md) | 把一段短剧本改编成可拍、可剪的分镜。确定观众何时知道什么、哪些镜头要拍、每镜如何调度和取景，以及画面和声音在哪里接。适用于实拍及动画预演。 |
+| [film-directing](skills/film-directing/SKILL.md) | 将短剧本改编成可拍、可剪的分镜。先定位场景转折和观众知情时机，再比较镜内调度与分切、确定镜头与机位覆盖，并指定画面和声音接点。适用于实拍及动画预演。 |
 
 导演负责镜头决策与专业复审，制片／总控负责阶段推进，项目后端负责装配与渲染。调用关系与边界见[技能协作与交付契约](skills/ancient-tales-production/references/技能协作与交付契约.md)；制作状态与批准记录由具体项目拥有。
 

@@ -3,6 +3,30 @@
   "note": "Curated seed cases; test split is held aside by convention, not an independently collected blind benchmark.",
   "queries": [
     {
+      "id": "directing-turning-point",
+      "query": "场景价值变化 潜台词排演 观众何时知道",
+      "task": "inspect",
+      "subject": "directing",
+      "expected": ["film-directing.scene-analysis"],
+      "split": "dev"
+    },
+    {
+      "id": "directing-camera-coverage",
+      "query": "三人视线轴 两机位覆盖 一镜到底还是分切",
+      "task": "produce",
+      "subject": "blocking",
+      "expected": ["film-directing.staging-and-coverage"],
+      "split": "dev"
+    },
+    {
+      "id": "directing-sound-edit",
+      "query": "声音先行 声桥与跳时 对照早切晚切",
+      "task": "inspect",
+      "subject": "sound",
+      "expected": ["film-directing.editing-and-sound"],
+      "split": "dev"
+    },
+    {
       "id": "multiview-humanoid-pose",
       "query": "类人 A pose",
       "task": "create",

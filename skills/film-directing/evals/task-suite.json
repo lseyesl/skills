@@ -21,6 +21,26 @@
         {"id": "medium-constraint", "kind": "behavior", "required": true, "criterion": "只使用给定的固定视角和允许的裁切；站位、视线、椅子移动及坐下有足够的可见范围，裁切没有破坏动作因果。"},
         {"id": "cut-economy", "kind": "behavior", "required": true, "criterion": "镜头数量由线索、表演和连续性决定。若全程一镜，交代镜内焦点转移；若有切镜，逐处说明可执行接点、连续状态和切换带来的信息。"}
       ]
+    },
+    {
+      "id": "three-person-change-of-alignment",
+      "split": "dev",
+      "prompt": "把这段戏写成 20 秒左右的实拍文字分镜，最多两套拍摄机位。社区排练厅前台，阿寻对工作人员说‘我约了最后一间。’身后的小禾收拢乐谱，转身要走。阿寻看到她的乐谱，说‘我们可以合用。’他挪开自己的包，小禾把乐谱放在包原来的位置。观众最初以为阿寻要独用，后来看懂两人准备一起排练。",
+      "checks": [
+        {"id": "turn-with-evidence", "kind": "behavior", "required": true, "criterion": "明确观众原本怎么理解约房，哪一拍改变解释。阿寻看见乐谱、提出合用、挪走包与小禾占用空位的因果可读，表演可以落实。"},
+        {"id": "coverage-within-limit", "kind": "behavior", "required": true, "criterion": "镜头均对应最多两个拍摄设置。对话对象改变后屏幕方向与三人位置可辨，列出必须拍全的动作和需跨镜的重叠范围。"},
+        {"id": "staging-choice", "kind": "behavior", "required": true, "criterion": "比较同框与分切在揭示或表演上的实际取舍，选定方案能保留两句准确台词和故事落点。"}
+      ]
+    },
+    {
+      "id": "sound-bridge-without-false-simultaneity",
+      "split": "dev",
+      "prompt": "把两段无对白剧情剪成约 15 秒的文字分镜。傍晚，父亲在工作间磨一块蓝色木片，放下时响了一声。次日清早，女儿在水边把蓝木片放入一艘小船的空槽，船漂走。允许声音在画面切换前后延续，但观众要明白这是第二天、另一处地点，并且看出木片是同一块。镜头可以很少。",
+      "checks": [
+        {"id": "recognition-and-ellipsis", "kind": "behavior", "required": true, "criterion": "木片跨场可认，两个场景至少有直接的时间和地点识别线索，顺序和省略范围清楚。"},
+        {"id": "picture-sound-handoff", "kind": "behavior", "required": true, "criterion": "分别写画面切点和至少一个具体声音入出点，以霎时交接或有意声桥维持跳时。声画组合没有无意暗示两场同时或共处一地。"},
+        {"id": "coverage-of-result", "kind": "behavior", "required": true, "criterion": "可见木片入槽和随后小船漂走。取景、道具定位和时长可支持观众认出木片与行动结果。"}
+      ]
     }
   ]
 }

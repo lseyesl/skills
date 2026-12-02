@@ -90,6 +90,6 @@ Blender 内新增的网格恢复/数据迁移、关节修正、法线烘焙/布�
 
 参考图未显示的结构默认按对象的解剖、材料或装配关系补全，粗模换角检查，用户指定的特殊构造按其范围处理。见[隐藏结构补全](skills/blender-python-modeling/references/reference-image-analysis.md#complete-hidden-structure)。
 
-角色整模中的独立手指按[手部制作](skills/blender-python-modeling/references/procedures/characters/hand-construction.md)摆放指根与指节，静止时已堆叠的手按[手部姿势验收](skills/blender-python-modeling/references/acceptance/hand-poses.md)区分遮挡、接触与穿入。
+角色整模中的独立手指按[手部制作](skills/blender-python-modeling/references/procedures/characters/hand-construction.md)摆放指根与指节，可从 Snow 独立手部蓝本复用布线和手势。静止时已堆叠的手按[手部姿势验收](skills/blender-python-modeling/references/acceptance/hand-poses.md)区分遮挡、接触与穿入。
 
 复杂 Blender 建模的方法选择、基础形体检查与细化前置条件见 [blockout 流程](skills/blender-python-modeling/references/procedures/modeling/blockout-and-refinement.md)；允许盒式建模和已有资产复用，保持单一 Blender Skill 入口。

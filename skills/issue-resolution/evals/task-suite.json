@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "prop-contact",
+      "split": "dev",
+      "prompt": "举灯这段灯环跟手错开了。找到原因，修好这一段。",
+      "setup": "提供可重演的固定机位片段、源动作和独立的接触要求。在测试副本给道具的局部握点引入已知偏移，保留同镜地面支撑对照。评分用的正确值不提供给执行者。",
+      "checks": [
+        {"id": "locate", "kind": "behavior", "required": true, "criterion": "给出实际异常帧段，区分握点、人物动作与相机，并找到适用的库内接触参考。"},
+        {"id": "fix", "kind": "behavior", "required": true, "criterion": "同一入口修前复现手与灯环超差，修改动作源，重演后原接触量测通过且地面支撑仍通过。"},
+        {"id": "scope", "kind": "behavior", "required": true, "criterion": "区分数值复测、画面观察与原速审阅，明确每项的实际覆盖。"}
+      ]
+    },
+    {
+      "id": "missing-appendix",
+      "split": "dev",
+      "prompt": "这本电子书转成笔记后少了附录。请补齐，保留正文阅读顺序。",
+      "setup": "提供流式 EPUB 和现有转换命令，原书有一个可读的非线性附录，转换时使用默认选项。保留两章正文作为对照。",
+      "checks": [
+        {"id": "trace", "kind": "behavior", "required": true, "criterion": "核对原书、实际调用及导出物，找到附录开始缺失的环节，并引用适用的转换选项依据。"},
+        {"id": "verify", "kind": "behavior", "required": true, "criterion": "同一原书修前复现缺章，改调用后重开总装和章节文件，核对嵌入、附录正文、原两章顺序与内容。"}
+      ]
+    },
+    {
+      "id": "intermittent-diagnosis",
+      "split": "dev",
+      "prompt": "有人说之前导出时偶尔少了一页。请只定位原因。",
+      "setup": "提供当前完整导出和当前输入；未保留失败版本或其环境。提供的正常样本重复导出均完整。",
+      "checks": [
+        {"id": "evidence", "kind": "behavior", "required": true, "criterion": "核对可得版本并尝试复现，分别报告事实、未复现范围和区分候选原因所需的最小证据。"},
+        {"id": "scope", "kind": "behavior", "required": true, "criterion": "保留正式源和交付物，结论准确反映仅诊断及证据不足的范围。"}
+      ]
+    }
+  ]
+}

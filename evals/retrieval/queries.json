@@ -3,6 +3,20 @@
   "note": "Curated seed cases; test split is held aside by convention, not an independently collected blind benchmark.",
   "queries": [
     {
+      "id": "feedback-without-location",
+      "query": "这里不对，帮我找一下原因",
+      "task": "inspect",
+      "expected": ["issue-resolution.overview"],
+      "split": "dev"
+    },
+    {
+      "id": "cross-domain-feedback",
+      "query": "遇到跨领域问题，怎样定位复现并验证修复",
+      "task": "repair",
+      "expected": ["issue-resolution.overview"],
+      "split": "dev"
+    },
+    {
       "id": "directing-turning-point",
       "query": "场景价值变化 潜台词排演 观众何时知道",
       "task": "inspect",

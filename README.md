@@ -4,6 +4,8 @@
 
 本库的源码、参考图片、动作库及其他依赖完整保存于 Git，不上传 HF。Obsidian 同样仅使用自己的 Git；HF 工具只适用于明确启用的独立制作仓库。
 
+已有产物出现问题时，可从[问题排查与修复](skills/issue-resolution/SKILL.md)进入。描述看到的现象即可，执行者结合项目和知识索引定位、复现，并按授权修复和复测。
+
 ## 制作流程与通用能力
 
 `ancient-tales-production` 定义专业流程、Gate 和交接，`ancient-tales-pipeline` 提供技能安装及资产索引／传输工具。制作任务从项目配置选择通用 Skill 与后端；独立建模、拆件或图片任务可直接调用对应 Skill。具体调用与返回字段见[技能协作与交付契约](skills/ancient-tales-production/references/技能协作与交付契约.md)。

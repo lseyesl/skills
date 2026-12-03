@@ -1,6 +1,12 @@
 {
   "schema_version": 1,
   "skills": {
+    "issue-resolution": {
+      "directory": "skills/issue-resolution",
+      "requires": [],
+      "optional": [],
+      "external": []
+    },
     "ancient-tales-production": {
       "directory": "skills/ancient-tales-production",
       "requires": ["ancient-tales-pipeline"],

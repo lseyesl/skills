@@ -60,7 +60,7 @@ description: "通过可复现的 Python（`bpy`）脚本和本地 `mcp-for-blend
 - 分开验收 `blockout`、`feature-complete` 和 `final`。轮廓相似、主视图美观、物体多或存在占位体都不足以认定最终还原完成。
 - 分别报告匹配、简化、粗模和缺失的模块数。台账覆盖率表示记录数量；认定 `matched` 还需要指定视角的对比证据。
 - 每个实质阶段都要验证预期对象、数据和实际视觉结果。
-- 修改已有生成资产时，以最新可编辑版本为基线，在派生副本上执行 [固定镜头返修对比](references/local-feature-review.md#iterate-an-existing-asset)。
+- 参考驱动的返修以最新可编辑版本为基线，在派生副本上执行 [固定镜头返修对比](references/local-feature-review.md#iterate-an-existing-asset)。先逐部位对照参考与渲染，落盘 [逐部位返修清单](references/local-feature-review.md#reference-difference-list)。整理清单时先分类、合并不同视角下指向同一改动的条目，再按影响和覆盖依赖排序。整理完才按清单执行，每项修改后单独验收，不合格继续本项。清单处理完后整体验收，把发现的不合格项新增或重开到清单，整理后再次执行。相邻部件、遮挡或一体网格局部的差异，使用 [颜色定位流程](references/local-feature-review.md#color-guided-repair)锁定对象及面组。
 - 多视图共同向同一表面供色时，烘焙前在台账的 `projected_features` 登记高对比特征。修复已有模型上的重复标记时也要补录。按 [多视图投射检查](references/uv-and-texture-baking.md#multi-view-projection-check) 检查烘焙或重影修复。
 - 批量渲染前通过 [局部形体与细节审阅](references/local-feature-review.md)，在实际求值的网格和预期照明下检查表面朝向、厚度、连接与标志性浮雕。已有快照时，保留参考裁图与固定镜头的白模／材质对照。先验收一个代表性重复部件，确认实际渲染中能读出对应细节。
 - 即使用户只给图，也应在整模参考通过审阅后、建立 Blender 工作区前确认造型和表面线索，在参考准备中记录 [风格选择与试样](references/fidelity-and-completion.md#style-sample)。按用户指定或图中可辨的风格查阅 [风格索引](../blender-styles/SKILL.md)，仅加载选定风格和必要参考；仍须核查比例、几何和交付质量。
@@ -69,7 +69,7 @@ description: "通过可复现的 Python（`bpy`）脚本和本地 `mcp-for-blend
 
 ## 工作流程
 
-**开始或恢复任务时先读施工计划。** 对进入建模返修循环的任务，把计划保存在当前任务目录的 `modeling-plan.json`。每轮编辑前和验证后按[上下文恢复步骤](references/staged-execution.md#resume-modeling-loop)更新计划旁的 `repair-loop.json`。上下文压缩、换会话或重开 Blender 后，先核对计划、模型和最近一次验证证据，再执行记录中的下一步。已有计划沿用原路径。
+**开始或恢复任务时先读施工计划。** 对进入建模返修循环的任务，把计划保存在当前任务目录的 `modeling-plan.json`。参考对照差异和执行顺序保存在计划旁的 `repair-differences.md` 或项目既有的等效清单。每轮编辑前和验证后按[上下文恢复步骤](references/staged-execution.md#resume-modeling-loop)更新 `repair-loop.json`，引用清单路径和当前条目 ID。上下文压缩、换会话或重开 Blender 后，先核对计划、清单、模型和最近一次验证证据，再执行记录中的下一步。已有计划沿用原路径。
 
 1. **确定交付与总计划。** 新建整模先在任务记录中列出用途、风格目标、参考来源、交付物及阶段里程碑。待审参考和待定风格注明状态，第 3 步再落实风格。 明确场景或模型改动、实际尺度、格式、输出路径、参考图和现有 `.blend` 的保留要求。角色在生成参考前确定静态、复用或绑定用途及静止姿态；同时需要固定展示姿势时另行保留。可推定普通美术细节，影响结果的尺寸和破坏性改动须有依据。
 2. **分析参考。** 阅读 [参考图分析](references/reference-image-analysis.md) 和 [还原度与完成条件](references/fidelity-and-completion.md)。提取归一化剪影和各视角比例，登记可见模块、重复数量、刻意的不对称及识别特征。逐区确认可靠证据、AI 伪影和跨视图冲突，记录推定依据。重大选择仍无法判断时再询问用户。缺乏尺度锚点时采用归一化尺度，实际尺寸标为未知。

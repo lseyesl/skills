@@ -21,7 +21,7 @@ description: "通过可复现的 Python（`bpy`）脚本和本地 `mcp-for-blend
 
 创建参考模型前先完成 [参考准备](references/reference-preparation.md)。单图新建整模时，从粗模开始前就要备齐并审阅多视图；复用合适的已审视图，用原图实际调用 `concept-multiview-sheet` 补足缺失方向。单视图准备适用于限定范围的局部编辑。无参考、用户豁免或仅诊断均须如实登记；缺少必要准备时保留未通过状态。
 
-人形角色需要身体底模、手部修形或原生姿势对照时，按[四套角色参考资产](references/procedures/characters/character-references.md)选择 Human Base Meshes、Snow、Rain 或 Ellie。身体底模与 Snow 右手可直接从本技能追加。
+新建完整人形角色时，包括写实、风格化、Low Poly 和无角色设计图的原创角色，先从技能自带的 [Human Base Bodies 身体库](assets/characters/Human-Base-Bodies.blend) 追加最接近的身体集合，直接修改其可编辑网格作为身体粗模。先拟合比例、关节位置与连接，再制作服装和细节。低模减面或重拓扑以拟合后的身体为源。将底模来源、选用集合、工作对象及拟合证据写入建模计划并在粗模阶段验收。用户明确指定其他身体底模时使用指定资产，已有角色的局部返修沿用其身体。[选型、追加与拟合](references/procedures/characters/character-references.md#body-base-workflow)。
 
 选择有代表性的局部试验，使用已有的分阶段校验流程执行，独立验收并回归检查其他能力。失败时回查与结果相矛盾的诊断。专项流程包括 [手部建模](references/procedures/characters/hand-construction.md)、[手部形变](references/procedures/characters/hand-deformation.md)、[车轮建模](references/procedures/vehicles/wheel-construction.md)、[车轮运动](references/procedures/vehicles/wheel-motion.md) 和 [骨骼绑定与蒙皮](references/procedures/characters/rigging-and-skinning.md)。新建有独立手指的人形角色默认从 [Snow 独立右手蓝本](assets/hands/Snow-Hand-R.blend) 参考布线与手势，再按角色设计调整比例、造型与材质。逐指建模的角色应在粗模阶段分别检查双手及摆姿后的手指体积，静态角色也适用。这些流程的适用范围仍需实际任务和视觉证据验证。
 

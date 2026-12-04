@@ -20,6 +20,98 @@
 
 把结果写成任务施工计划旁的 `repair-differences.md`，可复制 [逐部位返修清单模板](../assets/repair-differences-template.md)，或沿用已经包含同等信息的持久清单。每条差异单独编号并用自然语言写清：**哪里不一样、参考图是什么样、当前模型是什么样、应该怎么改**。附控制视角、参考与模型裁图路径，以及对象或面组、通过条件和要保护的邻区。若原因尚未核实，修改栏先写下一项诊断操作。
 
+### 全视图差异普查
+
+对整模先跑普查，两个脚本可共用一份视图配置。为原参考确实提供的控制视角配准相机、比例和画幅。每对输入可以是整张参考和整张模型渲染，无需提前罗列眼睛、衣领等部位。配置中用 `required_views` 声明本轮要检查的视角，结果中的 `coverage.missing_views` 会列出缺图的视角并要求复核。
+
+```json
+{
+  "schema_version": 1,
+  "required_views": ["正面", "右侧", "背面"],
+  "views": [
+    {"view": "正面", "reference_image": "ref-front.png", "model_image": "render-front.png",
+     "tolerance_px": 3, "min_cluster_area_px": 24, "boundary_margin_px": 3},
+    {"view": "右侧", "reference_image": "ref-side.png", "model_image": "render-side.png",
+     "tolerance_px": 3, "min_cluster_area_px": 24, "boundary_margin_px": 3},
+    {"view": "背面", "reference_image": "ref-back.png", "model_image": "render-back.png",
+     "tolerance_px": 3, "min_cluster_area_px": 24, "boundary_margin_px": 3}
+  ]
+}
+```
+
+```bash
+uv run --locked python scripts/check_regional_differences.py whole-view.json --out whole-silhouette
+uv run --locked python scripts/check_interior_differences.py whole-view.json --out whole-interior
+```
+
+- **外轮廓**扫描整幅前景，检测任意位置的多出、空缺和孔洞。前景依次取显式 `reference_mask` / `model_mask`、提供的部件标签图、PNG 透明度，或从纯色背景估算。估算的前景会标记需审阅，因为阴影、接近背景色的衣物和复杂背景都可能影响分割。用审定遮罩替换有误的估算。
+- **内部外观**扫描共有前景内的颜色、明暗和特征边缘。橙色表示色彩或明暗差异，蓝色和红色分别表示参考独有、模型独有的边缘。可在视图的 `appearance` 下调整 `delta_e`（默认 18）以及边缘强度阈值 `edge_low`、`edge_high`（默认 35、90）。报告记录实测前景像素、排除像素和差异框。画面风格或光照不同会产生外观差异，复看白模、材质图或法线再确定修法。
+- **内部部件**可在同一视图追加 `reference_labels` 和 `model_labels`。省略 `features` 时，脚本自动遍历两张标签图里出现的全部可见编号，包括只出现在模型中的部件。可选的顶层 `labels` 提供人类可读名称。手动指定 `features` 时报告同时列出跳过的编号；未知标签和退出裁区的像素有各自的覆盖记录。按部位的薄线和复杂转面仍可使用下方的局部入口。
+- 先用同一设置复验代表性基线和一两个故意注入的偏差，确定容差，再保存整模扫描和后续复测的配置。把未命名的差异框也纳入人工审阅和返修清单。单个视角只能检查它看得见的投影，未拍视角、遮挡面和不改变二维投影的三维差异需要补视图或直接检查源网格。
+
+### 整区域差异扫描
+
+对有可辨边界的关键部位，先运行 [check_regional_differences.py](../scripts/check_regional_differences.py)，把它输出的区域和叠图带入逐部位返修清单。正面、侧面、背面分别使用能够控制该特征的参考视角。先用全图完成相机与比例配准，随后锁定同一画幅；禁止逐部位重新平移或缩放来刷高重合率。
+
+- 部件范围用同画幅的二值遮罩。参考侧在可辨边界上描区，模型侧用颜色定位渲染提取该部件的可见遮罩。鼻翼和眼睑等内部细线可以用分别提取或审阅描出的特征线作为遮罩。每条线或部件独立登记，不用整张脸的遮罩替代五官。
+- 脸颊棱面如能辨认，则标注边界线并结合固定灯光白模检查；参考光影与几何边界无法区分时，登记为待复核。参考没有的斜视使用白模、深度、法线或颜色定位辅助诊断。
+- 脚本逐像素计算两侧超出距离容差的区域，再把相邻像素合成差异块。蓝色为参考中出现的区域，红色为模型中多出的区域。报告保留部位、视角、边界框、面积、最大偏移和输入哈希。重合率只供阅读；局部差异不会因整体得分高而消失。
+
+配置文件中的遮罩路径相对配置文件。输入为 8 位灰度遮罩，白色是可见区域，或使用已按部件隔离的透明 PNG 的 Alpha。距离容差和最小差异块面积使用当前固定画幅的像素单位，先用代表性基线和故意注入的差异校准，后续轮次沿用。文件例子：
+
+```json
+{
+  "schema_version": 1,
+  "checks": [
+    {"part": "鼻子", "view": "正面", "feature": "鼻翼边界",
+     "reference_mask": "ref-nose-ala.png", "model_mask": "model-nose-ala.png",
+     "tolerance_px": 2, "min_cluster_area_px": 12},
+    {"part": "眼部", "view": "后斜", "feature": "上睑",
+     "not_evaluable": "原图无此视角"}
+  ]
+}
+```
+
+从 skill 目录运行：
+
+```bash
+uv run --locked python scripts/check_regional_differences.py /path/to/checks.json --out /path/to/new-review
+```
+
+退出码 `2` 表示至少一项发现差异或无法测量，应审图并登记或重开清单；`1` 表示输入或运行错误；`0` 表示提交的遮罩没有超过阈值的块。结合参考、白模和材质图判断是形体、遮挡、光影还是标注造成的差异。遮罩齐全、低于阈值、人工逐项审图及相邻回归证据共同支持验收结论。每次局部编辑复跑受影响项，整体验收复跑所有已绑定的检查。
+
+### 轮廓内部的部件差异
+
+用 [check_interior_differences.py](../scripts/check_interior_differences.py) 检查同一轮廓里的可见部件。它支持发际与鬓发、上唇胡须与下巴胡须、眼裂、眉毛、衣领等；每个可独立调整的部件使用自己的标签。用整区域扫描核对外形，并用内部脚本发现轮廓重合时仍然存在的部件错位、缺失、面积差异或可见覆盖关系。
+
+两张标签图使用相同的固定画幅和配准相机，并保存为单通道 8 位灰度 PNG。**像素值就是部件编号**，`0` 为背景，`255` 为看不清或尚未标注的前景。图中其余像素均须用声明过的标签，包括皮肤、布料等用于识别相邻覆盖关系的背景部件。参考图先描出可辨区域，模型使用 Blender 颜色定位通道转换成整数标签。重叠处只写当前视角真正可见的表面。复核描图与模型标签，尤其是发丝、眼睑和深色阴影的边缘。
+
+```json
+{
+  "schema_version": 1,
+  "labels": {"1": "皮肤", "2": "头发", "3": "胡须", "4": "眼裂"},
+  "views": [{
+    "view": "正面",
+    "reference_labels": "front-reference-labels.png",
+    "model_labels": "front-model-labels.png",
+    "boundary_margin_px": 3,
+    "tolerance_px": 2,
+    "min_cluster_area_px": 12,
+    "features": [{"id": 2}, {"id": 3}, {"id": 4}]
+  }]
+}
+```
+
+在 skill 目录运行，输出目录应是新目录：
+
+```bash
+uv run --locked python scripts/check_interior_differences.py /path/to/parts.json --out /path/to/new-interior-review
+```
+
+- 使用双方前景交集并收掉指定宽度的轮廓边缘。未知标签不参与比较。参考部件达不到可评估范围会返回 `not_evaluable`，不能据此关闭返修项。明确确认参考中该部件应不可见时，可在该部件声明 `"reference_visibility": "absent"`。
+- 按部件输出缺少或多出的区域、超阈值连片框、可评估像素面积和标签替换关系。例如“参考胡须 → 模型皮肤”表示对应投影像素在两个输入标签图中归类不同，需要用实际渲染查明是位置、宽度还是遮挡造成的。替换计数包含所有超出距离容差的像素，连片清单另用最小面积过滤。
+- 总览用蓝色表示参考有而模型少，红色表示模型多出，紫色表示同一区域同时涉及两个受检部件的替换。退出码 `2` 表示发现达到阈值的差异或缺少可评估证据，`1` 表示错误，`0` 表示本次指定的部件未触发阈值。部件内纹理、材质和深度仍看固定镜头着色图、白模或法线证据。
+
 ### 整理清单后开始修改
 
 1. **分类。** 通读整张差异清单。按整体比例与布局、部件形体与连接、局部结构、表面与材质归类。先区分图上看见的症状和已有证据支持的原因。

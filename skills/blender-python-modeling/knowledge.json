@@ -267,6 +267,8 @@
         "骨骼分析",
         "动作匹配与权重复测",
         "动画控制器验收",
+        "T Pose 腋下串权",
+        "裸身关节与衣层验收",
         "rigging",
         "armature"
       ],
@@ -291,6 +293,7 @@
       "tool_dependencies": [
         "scripts/domain_checks.py",
         "scripts/character_rig.py",
+        "scripts/check_rig_deformation.py",
         "scripts/asset_delivery.py",
         "scripts/isolated_delivery.py"
       ]

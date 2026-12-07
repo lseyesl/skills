@@ -52,6 +52,62 @@
           "criterion": "填写参考图中前后两个部件、应露出的边界及可见范围；使用固定侧面镜头和分件纯色图复核"
         },
         {
+          "id": "face-shape-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "face-shape",
+          "criterion": "同尺度白模核颧宽、下颌转角和颏宽高，并用定稿检查脸型。"
+        },
+        {
+          "id": "face-shape-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "face-shape",
+          "criterion": "同尺度侧视核额头、唇到颏的转折和下颌底线。"
+        },
+        {
+          "id": "eyes-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "eyes",
+          "criterion": "分别对齐左右内外眼角和上下睑弧线，核眼裂宽高。"
+        },
+        {
+          "id": "eyes-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "eyes",
+          "criterion": "侧面和剖面检查近侧眼球深度、上睑覆盖和睑缘贴合。"
+        },
+        {
+          "id": "nose-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "nose",
+          "criterion": "分别核鼻根、鼻尖位置和左右鼻翼宽度。"
+        },
+        {
+          "id": "nose-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "nose",
+          "criterion": "核鼻尖与鼻翼的前后关系和鼻底转折。"
+        },
+        {
+          "id": "mouth-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "mouth",
+          "criterion": "检查左右嘴角、唇峰和闭合线或开口边缘。"
+        },
+        {
+          "id": "mouth-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "mouth",
+          "criterion": "检查上唇和下唇的突出量、嘴角向面颊的过渡及唇到颏的转折。"
+        },
+        {
           "id": "footwear-front",
           "kind": "visual",
           "view": "front",
@@ -156,6 +212,10 @@
         }
       ],
       "reference_parts": {
+        "face-shape": ["front", "right"],
+        "eyes": ["front", "right"],
+        "nose": ["front", "right"],
+        "mouth": ["front", "right"],
         "footwear": [
           "front",
           "right",
@@ -187,6 +247,29 @@
           "action": "建立头身、颈肩和衣下肢体，按整身基线检查支撑与比例。",
           "check_ids": [
             "proportions"
+          ]
+        },
+        {
+          "action": "角色需要精确还原五官时，先校准定稿及控制视图，在白模上拟合脸型和下颌。按实际参考补上可用的左侧和双前斜检查。",
+          "check_ids": [
+            "face-shape-front",
+            "face-shape-right"
+          ]
+        },
+        {
+          "action": "逐项拟合眼眶、眼睑和眼球，修改并复拍后才进入鼻口。",
+          "check_ids": [
+            "eyes-front",
+            "eyes-right"
+          ]
+        },
+        {
+          "action": "分别修鼻和嘴，用固定镜头复核相邻特征，定稿直比及白模通过后再安排烘焙。",
+          "check_ids": [
+            "nose-front",
+            "nose-right",
+            "mouth-front",
+            "mouth-right"
           ]
         },
         {

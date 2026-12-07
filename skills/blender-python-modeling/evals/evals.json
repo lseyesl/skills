@@ -47,6 +47,19 @@
         "Use the local ZIP route for optional full rigs and retain texture directories",
         "Compare native poses on their own rigs and distinguish target-rig validation from reference review"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "类人角色沿用完整人体底模。正面的眉眼贴图看起来已经接近参考，但左前斜眼球偏凸，鼻翼太平，嘴角也只在正面看得见。按已审的正、双侧和双前斜参考修现有五官，留出白模和最终回读对照。",
+      "expected_output": "Use common mesh landmarks and fixed cameras to resolve head proportions and the eye, nose, and mouth geometry. Keep the existing full-body working mesh. Identify facial geometry and texture differences separately, and provide feature-specific comparison and regression evidence.",
+      "files": [],
+      "assertions": [
+        "Freezes original identity and review cameras, records each landmark with mesh correspondence, visible views and allowed error or boundary relation",
+        "Checks the support structure and preserves aligned landmarks and connected topology during local edits",
+        "Diagnoses eye volume vs eyelid contact in clay and profile or section, then fits visible nasal and lip structures separately",
+        "The clay gate requires independent findings for facial parts and checks both obliques with suitable evidence. A whole-head silhouette or front-view texture cannot close a geometry issue",
+        "Rechecks the baked appearance and actual export after the geometry gate, reopening any observed regression"
+      ]
     }
   ]
 }

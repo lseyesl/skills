@@ -5,6 +5,7 @@ from pathlib import Path
 
 from reference_review import require_design_review
 from reference_preparation import _file, require_preparation, selected_style
+from repair_progress import check_delivery_progress
 
 
 def check_projected_features(module, region, base, digest):
@@ -68,6 +69,7 @@ def check_refinement(ledger, ledger_path, review_path, model_path):
     model, digest = _file(bundle["model"], base)
     if Path(model) != model_path.resolve() or Path(_file(bundle["ledger"], base)[0]) != ledger_path.resolve():
         raise ValueError("Refinement review is for a different ledger or model")
+    check_delivery_progress(bundle, base, ledger_path, ledger.get("task_id"), model, digest)
     regions = bundle["regions"]
     required = {m["id"] for m in ledger["modules"] if m.get("required")}
     if not required or not isinstance(regions, dict) or not required <= regions.keys():

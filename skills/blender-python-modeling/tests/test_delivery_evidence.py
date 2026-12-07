@@ -11,6 +11,7 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from test_module_ledger import item, ledger
+from repair_progress import read_progress
 
 
 class FinalDeliveryTests(unittest.TestCase):
@@ -82,6 +83,54 @@ class FinalDeliveryTests(unittest.TestCase):
             right["world_matrix"] = camera_matrix(45)
             self.assertFalse(run())
             self.assertTrue(run(*args))
+            # Persist a partial edit, interrupt a retry, then reopen it at whole-model review.
+            progress_path = base / "repair-loop.json"
+            baseline = write("source.blend", "visually approved baseline")
+            partial = write("partial.blend", "improvement with a visible difference")
+            plan = write("modeling-plan.json", {"task_id": record["task_id"]})
+            differences = write("repair-differences.md", "R01: side contour differs")
+            progress = dict(schema_version=1, task_id=record["task_id"], phase="edit",
+                            plan=plan, difference_list=differences, baseline=partial,
+                            verified_baseline=baseline, candidate={"path": "retry.blend", "sha256": None},
+                            active_item="R01", open_items=[dict(id="R01", state="edit", finding="side contour differs")],
+                            last_check=dict(result="partial", scope="local", model=partial, evidence=picture),
+                            next_action="Continue R01")
+            write(progress_path.name, progress)
+            self.assertEqual(read_progress(progress_path)[1], "edit")
+            self.assertFalse(run(*args))
+            retry = write("retry.blend", "saved but interrupted")
+            self.assertEqual(read_progress(progress_path)[1], "verify")
+            progress.update(phase="verify", candidate=retry, next_action="Inspect R01")
+            progress["open_items"][0]["state"] = "verify"
+            write(progress_path.name, progress)
+            self.assertEqual(read_progress(progress_path)[0]["active_item"], "R01")
+            self.assertFalse(run(*args))
+            progress.update(phase="edit", candidate=None, next_action="R01 side view still fails")
+            progress["open_items"][0]["state"] = "edit"
+            progress["last_check"].update(result="failed", model=retry)
+            write(progress_path.name, progress)
+            self.assertEqual(read_progress(progress_path)[1], "edit")
+            self.assertFalse(run(*args))
+            progress.update(phase="final_review", candidate=None, active_item=None,
+                            open_items=[], baseline=retry, verified_baseline=retry,
+                            next_action="Review the assembled model and export")
+            progress["last_check"].update(result="passed", model=retry, scope="local")
+            write(progress_path.name, progress)
+            self.assertFalse(run(*args))  # Local pass does not stand in for export readback.
+            progress.update(phase="triage", open_items=[
+                dict(id="R01", state="edit", finding="Side contour regressed after assembly")])
+            write(progress_path.name, progress)
+            self.assertFalse(run(*args))
+            progress.update(phase="final_review", open_items=[], next_action="Run the final gate")
+            progress["last_check"].update(scope="export_readback", model=bundle["model"])
+            bundle["repair_loop"] = write(progress_path.name, progress)
+            self.assertTrue(run(*args))
+            progress["open_items"].append(dict(id="R01", state="verify", finding="New feedback"))
+            write(progress_path.name, progress)
+            self.assertFalse(run(*args))  # Bound record is stale after reopening.
+            del bundle["repair_loop"]
+            self.assertFalse(run(*args))  # The sibling still applies if the reference was dropped.
+            progress_path.unlink()
             original = write("uploaded.png", "user original")
             prep["source_images"] = [original]
             bundle["preparation"] = write("prep.json", prep)

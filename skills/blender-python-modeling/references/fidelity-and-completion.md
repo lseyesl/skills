@@ -210,6 +210,8 @@ uv run --project /absolute/path/to/blender-python-modeling \
 
 该验证器会检查记账和完成请求。它无法判断网格在视觉上是否与参考模型匹配；这仍然需要查看渲染后的视图。
 
+执行过返修循环时，最终命令会核对台账、交付审阅或模型同目录的 `repair-loop.json`。进度文件位于独立任务目录时，在交付审阅 JSON 的 `repair_loop` 填写该文件的 path 和 sha256。最终提交时须清空本任务的 open_items，并在进度记录上绑定同一交付模型的通过回读证据。重开条目后刷新进度与引用，再提交最终验收。格式见[返修恢复](staged-execution.md#resume-modeling-loop)。
+
 <a id="fixed-camera-refinement-loop"></a>
 
 ## 固定镜头精修循环

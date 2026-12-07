@@ -147,6 +147,39 @@ class RefinementTests(unittest.TestCase):
   result = decide(self.m, after, self.c, 'arm_L')
   self.assertFalse(result['accepted'])
   self.assertIn('landmark_measurement_lost:mouth_r', result['reasons'])
+ def test_candidate_cannot_improve_by_losing_a_measured_part(self):
+  after = metrics(.8)
+  after['components']['hair'] = {'status':'not_evaluable','reason':'No render part ID'}
+  result = decide(self.m, after, self.c, 'arm_L')
+  self.assertFalse(result['accepted'])
+  self.assertIn('component_measurement_lost:hair', result['reasons'])
+ def test_landmark_only_failure_can_continue_on_its_own_parameter(self):
+  self.c['validation']['max_iterations'] = 2
+  self.c['shape']['arm_L']['landmarks']['hand_L'] = {'selector':'center','object_suffix':'palm'}
+  def measured(error):
+   report = metrics(.98)
+   report['landmarks'] = {'mean':error,'max':error,'items': [
+       {'name':'hand_L','status':'measured','error_normalized':error}]}
+   return report
+  original = Path('original.blend')
+  def render(config, source, affected, folder):
+   self.assertEqual(affected, ['arm_L'])
+   if folder.name == 'minus':
+    return measured(.05), True
+   return measured(.03 if source == original else .009), True
+  with tempfile.TemporaryDirectory() as d:
+   result = optimize(self.c, measured(.06), original, d, render)
+   self.assertEqual(result['accepted_iterations'], 2)
+   self.assertEqual(result['stop_reason'], 'thresholds_met')
+   self.assertTrue(all(t['goal'] == 'landmarks' for t in result['history']))
+ def test_unmapped_landmarks_request_specific_review(self):
+  report = metrics(.98)
+  report['landmarks'].update(mean=.06, items=[
+      {'name':'unmapped','status':'measured','error_normalized':.06},
+      {'name':'missing','status':'not_evaluable','expected_in_comparison':True,'reason':'occluded'}])
+  diagnoses = {r['landmark']:r['next_action'] for r in defects(report,self.c) if 'landmark' in r}
+  self.assertEqual(diagnoses, {'unmapped':'review_landmark_mapping_or_edit_mesh',
+                              'missing':'review_landmark_annotation_or_projection'})
  def test_no_gain(self):self.assertFalse(decide(self.m,self.m,self.c,'arm_L')['accepted'])
  def test_plan(self):
   d=next(d for d in defects(self.m,self.c) if d['component']=='arm_L');self.assertTrue(d['evidence']['measured']);self.assertFalse(d['requires_full_regeneration']);self.assertIn('visible_region_too_narrow',d['issues'])

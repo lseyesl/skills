@@ -84,6 +84,7 @@ def main():
             'final_scene': str(final/'scene.blend'),
             'resume_config': str(out/'iterations/final-config.json'),
             'final_metrics': 'final/evaluation/metrics.json',
+            'refinement_plan': 'final/refinement_plan.json',
             'optimization': 'iterations/optimization.json',
             'stop_reason': result['stop_reason'],
             'accepted_iterations': result['accepted_iterations'],

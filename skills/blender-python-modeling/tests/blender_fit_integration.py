@@ -81,7 +81,11 @@ def render_transaction():
  setup(scene,d);before=fingerprints(scene,c['character_id']);render_channels(scene,d,out/'passes',quick=True)
  require(before==fingerprints(scene,c['character_id']),'Render pass mutated/restyled model')
  require(scene.view_settings.view_transform==d['render']['view_transform'] and scene.cycles.samples==2,'Render settings not restored')
- images=check_outputs(sorted((out/'passes').glob('*.png')));require(len(images)==5 and all(i['ok'] for i in images),'Missing/corrupt actual channels')
+ expected={'silhouette_front.png','labels_front.png','albedo_front.png'}
+ expected.update(f'{channel}_{view}.png' for channel in ('beauty','clay')
+                 for view in ('front','front_left_45','front_right_45'))
+ images=check_outputs((out/'passes'/name for name in sorted(expected)))
+ require(all(i['ok'] for i in images),[i for i in images if not i['ok']])
  return {'decoded_channels':len(images),'model_materials_restored':True}
 test('actual_render_channels_restore_original_materials',render_transaction)
 def material_layers():

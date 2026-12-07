@@ -66,6 +66,10 @@ uv run --project skills/blender-python-modeling python \
 
 内置拟合器会拒绝让已测锚点失去可测性的候选。高置信且预定参与比较的参考点缺测时，整体的数值验收保持未通过。确有遮挡或证据不足时，在参考标注中用 `status: not_evaluable` 和 `reason` 留档，保留其它有效点。
 
+按[逐视角形体判定](../local-feature-review.md#visual-acceptance-by-view)先审无标记候选，再结合拟合报告决定候选去留。即使 `fit_thresholds_met` 为真，只有独立验收和必查视角的可见形状条件都通过才能关闭返修项。合回整模及交付件回读后复查原条件。
+
+当区域重合已达标而锚点误差仍超限时，自动拟合会尝试能影响对应锚点的已配置、未锁定参数。候选须降低锚点误差并保护原有区域量测；任何已测区域或锚点失去量测都会拒绝该候选。缺锚点证据、锚点归属不明确或没有可调参数时，在 `result.json` 引用的最终 `refinement_plan` 查看具体锚点及建议诊断。
+
 <a id="phase-2-configurable-structure"></a>
 
 ## 阶段 2：可配置的结构

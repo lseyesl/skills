@@ -5,7 +5,7 @@ import cv2,numpy as np
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from reference_fit.config import validate,candidate,changed,dependencies,check_runtime
 from reference_fit.geometry import loft,path_samples,part_seed
-from reference_fit.evaluation import align,boundary_distance,color_delta,reference_masks,read
+from reference_fit.evaluation import align,boundary_distance,color_delta,evaluate,landmark_measurements,reference_masks,read
 from reference_fit.refiner import decide,defects,optimize,converged
 CASE=ROOT/'examples/clay-girl-fit/character.json'
 def metrics(value=.7):
@@ -80,6 +80,56 @@ class MetricTests(unittest.TestCase):
   with self.assertRaises(FileNotFoundError):read('/nonexistent-reference-fit.png')
  def test_bad_segmentation(self):
   with self.assertRaises(ValueError):reference_masks(np.zeros((80,60,4),np.uint8),{'components':{'head':{'confidence':.9}}},'.')
+
+ def test_landmark_evidence_reports_and_excludes_unusable_points(self):
+  reference = {
+      'mouth_l': {'confidence': .9, 'xy': [20, 18]},
+      'mouth_r': {'confidence': .4, 'xy': [39, 18]},
+      'philtrum': {'confidence': .9, 'xy': [30, 16]},
+      'jaw': {'confidence': .9, 'xy': [30, 68]},
+      'ear': {'confidence': .9, 'xy': [60, 25]},
+      'nose': {'confidence': .9, 'status': 'not_evaluable', 'reason': 'occluded'},
+  }
+  projected = {'mouth_l': [20, 17], 'mouth_r': [39, 17], 'jaw': [31, 81]}
+  result = landmark_measurements(reference, projected, np.array([[1, 0, 2], [0, 1, 1]]), 60, 80, 60)
+  self.assertEqual(result[0]['number'], 1)
+  self.assertEqual(result[0]['render_px'], [22, 18])
+  self.assertAlmostEqual(result[0]['error_normalized'], 2 / 60)
+  self.assertEqual([p['reason'] for p in result[1:]], [
+      'low_reference_confidence', 'missing_model_projection', 'projection_outside_canvas',
+      'reference_outside_canvas', 'occluded',
+  ])
+  self.assertTrue(all('error_normalized' not in p for p in result[1:]))
+  self.assertEqual([p['expected_in_comparison'] for p in result], [True, False, True, True, True, False])
+  self.assertEqual(result[3]['render_px'], [33, 82])
+
+ def test_landmark_evidence_emits_numbered_clay_comparison(self):
+  with tempfile.TemporaryDirectory() as directory:
+   folder = Path(directory)
+   image = np.zeros((80, 60, 4), np.uint8)
+   image[:, :, 3] = self.a
+   for name in ['reference', 'beauty_front', 'albedo_front', 'labels_front', 'silhouette_front']:
+    self.assertTrue(cv2.imwrite(str(folder / f'{name}.png'), image))
+   clay = image.copy()
+   clay[:, :, :3] = 115
+   self.assertTrue(cv2.imwrite(str(folder / 'clay_front.png'), clay))
+   annotation = folder / 'annotation.json'
+   annotation.write_text(json.dumps({
+       'schema_version': 1, 'image_size': [60, 80],
+       'components': {'head': {'confidence': .2}},
+       'landmarks': {'mouth_l': {'confidence': .9, 'xy': [25, 30]}},
+   }))
+   (folder / 'render-record.json').write_text(json.dumps({'landmarks_px': {'mouth_l': [30, 31]}}))
+   output = folder / 'evaluation'
+   metrics = evaluate(folder / 'reference.png', annotation, folder, output)
+   self.assertEqual(metrics['landmarks']['review_image'], 'landmark-review-front.png')
+   self.assertEqual(metrics['landmarks']['items'][0]['status'], 'measured')
+   review = read(output / metrics['landmarks']['review_image'])
+   self.assertEqual(review.shape, (126, 156, 3))
+   np.testing.assert_array_equal(review[50, 110], [115, 115, 115])
+   self.assertGreater(review[64, 41, 1], 100)
+   self.assertGreater(review[65, 118, 1], 160)
+
 class RefinementTests(unittest.TestCase):
  def setUp(self):self.c=json.loads(CASE.read_text());self.m=metrics()
  def test_gain(self):self.assertTrue(decide(self.m,metrics(.72),self.c,'arm_L')['accepted'])
@@ -90,11 +140,25 @@ class RefinementTests(unittest.TestCase):
  def test_structure(self):self.assertIn('structure_failure',decide(self.m,metrics(.8),self.c,'arm_L',False)['reasons'])
  def test_landmark(self):
   a=metrics(.8);a['landmarks']['max']=.08;self.assertIn('landmark_regression:max',decide(self.m,a,self.c,'arm_L')['reasons'])
+ def test_candidate_cannot_improve_by_losing_a_measured_landmark(self):
+  self.m['landmarks']['items'] = [{'name': 'mouth_r', 'status': 'measured'}]
+  after = metrics(.8)
+  after['landmarks'].update(mean=0, max=0, items=[{'name': 'mouth_r', 'status': 'not_evaluable'}])
+  result = decide(self.m, after, self.c, 'arm_L')
+  self.assertFalse(result['accepted'])
+  self.assertIn('landmark_measurement_lost:mouth_r', result['reasons'])
  def test_no_gain(self):self.assertFalse(decide(self.m,self.m,self.c,'arm_L')['accepted'])
  def test_plan(self):
   d=next(d for d in defects(self.m,self.c) if d['component']=='arm_L');self.assertTrue(d['evidence']['measured']);self.assertFalse(d['requires_full_regeneration']);self.assertIn('visible_region_too_narrow',d['issues'])
  def test_unmeasured_blocks_complete(self):
   m=metrics(.99);m['components']['torso']={'status':'not_evaluable'};self.assertFalse(converged(m,self.c))
+ def test_missing_expected_landmark_blocks_convergence(self):
+  measured = metrics(.99)
+  self.assertTrue(converged(measured, self.c))
+  measured['landmarks']['items'] = [{'status': 'not_evaluable', 'expected_in_comparison': True}]
+  self.assertFalse(converged(measured, self.c))
+  measured['landmarks']['items'][0]['expected_in_comparison'] = False
+  self.assertTrue(converged(measured, self.c))
  def test_limit(self):
   self.c['validation']['max_iterations']=0
   with tempfile.TemporaryDirectory() as d:

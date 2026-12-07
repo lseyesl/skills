@@ -31,6 +31,8 @@ description: "通过可复现的 Python（`bpy`）脚本和本地 `mcp-for-blend
 
 参考图要求保留类人角色五官身份时，执行[五官几何拟合](references/procedures/characters/facial-feature-fitting.md)。先核脸型及支撑结构，再按正、侧和可用前斜参考逐项拟合眼眶、眼睑与眼球、鼻翼鼻底、嘴角和唇体。将同名网格锚点、可见性、容差及白模检查写入现有施工计划。几何项通过且与定稿直比后再冻结白模和烘焙。
 
+用采样点驱动建模参数或网格时，先做[锚点核对与独立验收](references/reference-fitting/workflow.md#landmark-audit-and-independent-checks)。改前核对原图和模型上的双边标点、实际承载表面及点的可信度，改后用预先留出的曲线、轮廓或其它可信视角验收。参数触边或数值改善而形状退化时，回查标点并复测可疑点的影响。
+
 参考驱动的建模和贴图默认保留原图可辨、影响识别的特征。编辑前按[可辨特征保护与跨轮复验](references/local-feature-review.md#protect-visible-features)记录原图局部证据和已验收版本；每次修改同时对照原图、已验收版本和候选，保护关联部位。整体验收时逐项重看已关闭的特征。受输出规格约束的可辨特征简化，按[简化条件](references/fidelity-and-completion.md#acceptable-reasons-for-simplification)记录依据、受损细节和同机位证据。
 
 需要使用 Face Studio 捏脸面板或读写其预设时，先在实际消费资产的 Blender 中执行 [Face Studio 版本检查与按需安装](references/face-studio-addon.md)。插件随技能放在 assets 中，以其 `bl_info.version` 为要求版本。普通建模流程无需安装此插件。

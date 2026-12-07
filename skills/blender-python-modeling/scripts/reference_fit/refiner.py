@@ -30,6 +30,9 @@ def decide(before,after,c,component,structure_ok=True):
     # Protect every other measured region, not just labels declared locked.
     for name,delta in d['components'].items():
         if name!=component and delta < -v['regression_tolerance']:reasons.append('component_regression:'+name)
+    before_landmarks = {p["name"] for p in before["landmarks"].get("items", []) if p["status"] == "measured"}
+    after_landmarks = {p["name"] for p in after["landmarks"].get("items", []) if p["status"] == "measured"}
+    reasons.extend(f"landmark_measurement_lost:{name}" for name in sorted(before_landmarks - after_landmarks))
     for metric in ['mean','max']:
         a=before['landmarks'].get(metric);b=after['landmarks'].get(metric)
         if a is not None and b is not None and b-a>v['regression_tolerance']:reasons.append('landmark_regression:'+metric)
@@ -43,7 +46,11 @@ def converged(metrics,c):
     landmarks=metrics['landmarks']['mean']
     # Missing semantic evidence cannot be silently turned into a successful gate.
     unavailable=[p for p in metrics['components'].values() if p.get('status')=='not_evaluable']
-    return bool(measured) and not unavailable and metrics['global']['iou']>=v['global_iou_target'] and min(measured)>=v['component_iou_target'] and (landmarks is not None and landmarks<=v.get('landmark_target',.02))
+    missing_landmarks = any(
+        p.get("expected_in_comparison") and p["status"] != "measured"
+        for p in metrics["landmarks"].get("items", [])
+    )
+    return bool(measured) and not unavailable and not missing_landmarks and metrics['global']['iou']>=v['global_iou_target'] and min(measured)>=v['component_iou_target'] and (landmarks is not None and landmarks<=v.get('landmark_target',.02))
 
 
 def optimize(c,initial_metrics,initial_scene,out,run):

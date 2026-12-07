@@ -31,6 +31,8 @@ description: "通过可复现的 Python（`bpy`）脚本和本地 `mcp-for-blend
 
 参考图要求保留类人角色五官身份时，执行[五官几何拟合](references/procedures/characters/facial-feature-fitting.md)。先核脸型及支撑结构，再按正、侧和可用前斜参考逐项拟合眼眶、眼睑与眼球、鼻翼鼻底、嘴角和唇体。将同名网格锚点、可见性、容差及白模检查写入现有施工计划。几何项通过且与定稿直比后再冻结白模和烘焙。
 
+需要使用 Face Studio 捏脸面板或读写其预设时，先在实际消费资产的 Blender 中执行 [Face Studio 版本检查与按需安装](references/face-studio-addon.md)。插件随技能放在 assets 中，以其 `bl_info.version` 为要求版本。普通建模流程无需安装此插件。
+
 生成的参考图要分别通过原图忠实度和跨视图一致性审阅。使用多视图技能的可见特征台账和原图核对记录。建模前保留原图、提示词、生成图的哈希和局部对照。复用旧参数时仍须检查本次的参考图。
 
 复杂创建或主要形体修改遵循 [粗模与精修](references/procedures/modeling/blockout-and-refinement.md)：分解资产，记录各模块的方法和理由，建立低分辨率形体，检查后按部位细化。可选盒式建模、基本体组合、曲面、曲线、雕刻或复用资产。检查实际形体后再决定能否细化。

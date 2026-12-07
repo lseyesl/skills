@@ -639,6 +639,26 @@
       "status": "experimental"
     },
     {
+      "id": "blender.face-studio-addon",
+      "title": "Face Studio 捏脸插件版本检查与按需安装",
+      "entry": "references/face-studio-addon.md",
+      "kind": "procedure",
+      "tasks": ["create", "inspect", "repair"],
+      "subjects": ["character"],
+      "aliases": ["Face Studio", "Blender 捏脸", "安装脸型插件", "捏脸预设"],
+      "applies_when": ["需要在 Blender 中使用 Face Studio 面板或读写其预设。"],
+      "exclude_when": ["任务无需 Face Studio 控件或预设。"],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/ensure_face_studio.py",
+        "assets/addons/artisan_face_studio_addon.py"
+      ]
+    },
+    {
       "id": "blender.fidelity-and-completion",
       "title": "参考还原度与完成条件",
       "entry": "references/fidelity-and-completion.md",

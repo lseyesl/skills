@@ -29,6 +29,10 @@ metadata:
 
 完成[参考图校准](../blender-python-modeling/references/reference-image-analysis.md)后，局部试样执行建模技能的[风格样件流程](../blender-python-modeling/references/fidelity-and-completion.md#style-sample)。例如手捏橡皮泥要在代表部位观察压边、指纹在成片尺度和最终灯光下是否可读。将通过审阅的配方与适用尺度保存到项目配置。查看[共用风格流程与验收](references/workflow-and-review.md)，分别记录参考形状、风格观感和结构交付的结果。
 
+需要比较候选风格时，按[同一动作的风格对照](references/workflow-and-review.md#同一动作的风格对照)对齐叙事意图、必要接触和结果。按各风格的支点、重量与空间设计动作；只比较配色或材质时才固定原动作轨迹。先按目标风格制作代表部位，在关键帧和前后动作中检查材料能否辨认，再扩展到整段。
+
+多风格镜头先对齐[颜色角色](references/workflow-and-review.md#颜色角色)，再从各自的风格入口取色板。把本镜使用的角色对应到具体材质槽或景片，已批准的项目配色优先。
+
 ## 混合风格
 
 按层指定来源，例如“`handmade-plasticine` 的揉压与拼接 + `soft-clay` 的柔光”，而不是把两套预设整体叠加。记录每层最终选择：

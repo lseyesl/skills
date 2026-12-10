@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/HKUDS/Game-Anything/blob/main/harness/kits/style-packs/clay-stopmotion/pack.json",
+  "color_space": "sRGB",
+  "palette": {
+    "sky": "#c9ae95",
+    "surface": "#f3ddba",
+    "ink": "#382b33",
+    "accent": "#8d3e35",
+    "on-accent": "#fff2db",
+    "danger": "#8c2945",
+    "success": "#366052",
+    "mid": "#ad614a",
+    "night": "#584555",
+    "ground": "#886054"
+  }
+}

@@ -8,7 +8,7 @@
       "kind": "procedure",
       "tasks": ["produce"],
       "subjects": ["storyboard", "directing", "shot-planning"],
-      "aliases": ["关键事件同框", "景别对照", "跨镜交接道具", "剧本转分镜", "短剧本改编", "镜头拆解", "镜头表", "机位与调度", "镜头怎么拍", "剪接点", "对照试剪", "镜头怎么衔接", "script to storyboard"],
+      "aliases": ["关键事件同框", "景别对照", "跨镜交接道具", "视线衔接", "剧本转分镜", "短剧本改编", "镜头拆解", "镜头表", "机位与调度", "镜头怎么拍", "剪接点", "对照试剪", "镜头怎么衔接", "script to storyboard"],
       "applies_when": ["已有短剧本或场景，需确定场景转折、叙事节拍、镜头拍法或镜间衔接"],
       "exclude_when": ["仅制作静态资产、实现渲染后端或办理制作阶段审批"],
       "required_facts": [],

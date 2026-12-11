@@ -2093,6 +2093,38 @@
       "tool_dependencies": [
         "scripts/reference_preparation.py"
       ]
+    },
+    {
+      "id": "blender.inflate-parts",
+      "title": "二维分件转 3D 道具与握持点校准",
+      "entry": "references/procedures/modeling/inflate-parts.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "animate"
+      ],
+      "subjects": [
+        "prop",
+        "mesh"
+      ],
+      "aliases": [
+        "二维分件转3D",
+        "皮影提灯加厚",
+        "PNG轮廓膨胀",
+        "剪纸厚度",
+        "3d-inflate"
+      ],
+      "applies_when": [
+        "正面轮廓和目标厚度足以定义道具截面"
+      ],
+      "exclude_when": [
+        "需要由多视图确定的隐藏结构或真实内腔"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
     }
   ],
   "query_exclusions": [

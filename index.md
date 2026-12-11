@@ -92,6 +92,8 @@ Blender 内新增的网格恢复/数据迁移、关节修正、法线烘焙/布�
 
 图片到可用模型的执行路径补充 [空任务场景与隔离交付](skills/blender-python-modeling/references/production-workspace.md)、[容器/连接诊断修复](skills/blender-python-modeling/references/procedures/modeling/containers-and-connections.md) 和 [用途分级验收](skills/blender-python-modeling/references/acceptance/usable-asset.md)；角色拟合、持久绑定与动画交付分别检查，不以静态外观代替可用性。
 
+透明分件起薄片或软饰件见[二维分件转 3D 道具](skills/blender-python-modeling/references/procedures/modeling/inflate-parts.md)，包含灯环握持与摆动检查。
+
 参考图未显示的结构默认按对象的解剖、材料或装配关系补全，粗模换角检查，用户指定的特殊构造按其范围处理。见[隐藏结构补全](skills/blender-python-modeling/references/reference-image-analysis.md#complete-hidden-structure)。
 
 新建完整人形角色从 Human Base Meshes 身体底模拟合。用 Snow、Rain 对照手部结构和形变，用 Ellie 核对姿势与表情。见[四套 Blender 角色参考资产](skills/blender-python-modeling/references/procedures/characters/character-references.md)。

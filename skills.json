@@ -44,6 +44,7 @@
         {"name": "mcp-for-blender", "kind": "tool", "when": "建模流程需要实时控制 Blender 时"},
         {"name": "uv", "kind": "tool", "when": "在宿主机上分析参考图"},
         {"name": "Node.js + gltf-validator", "kind": "tool", "when": "明确选择独立审计 glTF/GLB 格式时，须提供版本已锁定的验证器模块；技能同步工具不会安装它"},
+        {"name": "3d-inflate", "kind": "tool", "when": "从透明二维分件起薄片或鼓形道具时使用，版本及 Python 依赖见可选流程"},
         {"name": "gltfpack", "kind": "tool", "when": "明确选择实时 glTF 优化，并已确认下游支持所用扩展时"}
       ]
     },

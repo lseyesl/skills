@@ -31,7 +31,7 @@ description: 中国神话视频的调研、策划、编剧、导演、美术、�
 | 阶段与交接 | [全流程总控](references/工作流-全流程总控.md) |
 | 事实与选题 | [神话调研](references/工作流-神话调研.md)、[策划](references/工作流-策划与制片.md) |
 | 剧本与分镜 | [编剧](references/工作流-编剧.md)、[导演](references/工作流-导演.md) |
-| 视觉与资产 | [美术](references/工作流-美术设计与资产.md)，再按已绑定视觉 profile 读取相应参考 |
+| 视觉与资产 | [美术](references/工作流-美术设计与资产.md)、[13 种镜头画风选型](references/visual-style-atlas.md)，再按已绑定视觉 profile 读取相应参考 |
 | 音频与语言 | [音频](references/工作流-音频交付与导入.md)、[本地化](references/工作流-多语言本地化.md) |
 | 终片 | [成片 QA](references/工作流-成片合成与质量检查.md) |
 

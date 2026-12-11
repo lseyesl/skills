@@ -506,6 +506,48 @@
       "verification": [],
       "conditions": {},
       "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.visual-style-atlas",
+      "title": "镜头画风选型与关键帧打样",
+      "entry": "references/visual-style-atlas.md",
+      "kind": "style",
+      "tasks": [
+        "create",
+        "produce",
+        "inspect"
+      ],
+      "subjects": [
+        "style"
+      ],
+      "aliases": [
+        "画风选型",
+        "关键帧画风",
+        "现代艺术水粉插画风",
+        "手工织物布偶定格动画风",
+        "手工雕塑黏土定格动画风",
+        "超现实自然主义电影摄影风",
+        "有机生物发光奇幻电影风",
+        "先锋图形艺术动画风",
+        "梦幻繁花艺术插画风",
+        "暗夜荧光森林手绘幻想风",
+        "复古欧洲雕塑感手绘动画风",
+        "东方清透三维艺术动画风",
+        "手工剪纸拼贴动画风",
+        "欧洲民间雕塑绘画风",
+        "复古手绘赛璐璐动画风"
+      ],
+      "applies_when": [
+        "按镜头意图选择美术方向、编写关键帧提示词或复核试片"
+      ],
+      "exclude_when": [
+        "需要已经校准的渲染预设或正式视觉批准"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
     }
   ],
   "excluded_paths": {}

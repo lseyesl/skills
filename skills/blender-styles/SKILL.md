@@ -29,6 +29,10 @@ metadata:
 
 完成[参考图校准](../blender-python-modeling/references/reference-image-analysis.md)后，局部试样执行建模技能的[风格样件流程](../blender-python-modeling/references/fidelity-and-completion.md#style-sample)。例如手捏橡皮泥要在代表部位观察压边、指纹在成片尺度和最终灯光下是否可读。将通过审阅的配方与适用尺度保存到项目配置。查看[共用风格流程与验收](references/workflow-and-review.md)，分别记录参考形状、风格观感和结构交付的结果。
 
+## 从镜头画风打样
+
+制作项目同时使用美术设计资料时，可对照[镜头画风选型手册](../ancient-tales-production/references/visual-style-atlas.md)中的 02 织物布偶、03 雕塑黏土、10 东方清透三维与 11 剪纸拼贴。03 和 11 可分别从已有黏土和纸艺规则起步；02 用纤维与织纹做材质比较，10 用全身廓形与布料透光做灯光试样。
+
 ## 混合风格
 
 按层指定来源，例如“`handmade-plasticine` 的揉压与拼接 + `soft-clay` 的柔光”，而不是把两套预设整体叠加。记录每层最终选择：

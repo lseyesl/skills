@@ -15,10 +15,17 @@
         "关键帧",
         "连续动作",
         "非等间隔帧时长",
-        "修复动作连贯性"
+        "修复动作连贯性",
+        "Mixamo",
+        "Mixamo 下载与交接",
+        "FBX 动作导入",
+        "女性角色步态",
+        "女性站姿",
+        "女性坐姿"
       ],
       "applies_when": [
-        "基于 A.blend 动作库生成或修复连续动作序列"
+        "基于 A.blend 动作库生成或修复连续动作序列",
+        "为角色选择静态姿势或连续动作参考，或在内置片段不匹配时查询 Mixamo"
       ],
       "exclude_when": [
         "只评价动画节奏与姿势"
@@ -40,10 +47,12 @@
       "subjects": [],
       "aliases": [
         "A.blend action library",
-        "blender action library"
+        "blender action library",
+        "Mixamo 补充参考"
       ],
       "applies_when": [
-        "读取 A.blend 动作阶段、渲染参考帧或重建动作库"
+        "读取 A.blend 动作阶段、渲染参考帧或重建动作库",
+        "对照 Mixamo 姿态、步态和起停动作，区分网页候选与可渲染片段"
       ],
       "exclude_when": [
         "只对外部动画提出节奏意见"

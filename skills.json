@@ -38,7 +38,7 @@
     "blender-python-modeling": {
       "directory": "skills/blender-python-modeling",
       "requires": [],
-      "optional": ["animation-principles", "concept-multiview-sheet", "blender-styles"],
+      "optional": ["animation-principles", "concept-multiview-sheet", "blender-styles", "continuous-action"],
       "external": [
         {"name": "Blender >=4.5", "kind": "tool", "when": "操作或渲染 Blender 场景"},
         {"name": "mcp-for-blender", "kind": "tool", "when": "建模流程需要实时控制 Blender 时"},
@@ -65,6 +65,7 @@
       "requires": [],
       "optional": ["animation-principles", "blender-python-modeling"],
       "external": [
+        {"name": "Mixamo", "kind": "tool", "when": "可选，按需查找角色姿态与动作参考"},
         {"name": "Blender >=4.5", "kind": "tool", "when": "从随附的 A.blend 渲染动作关键帧"},
         {"name": "image generation", "kind": "tool", "when": "依据已核验的关键帧参考生成角色动作帧"},
         {"name": "sprite-gen", "kind": "skill", "when": "选用精灵图组装或导出流程时"}

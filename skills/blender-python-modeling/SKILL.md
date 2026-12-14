@@ -23,6 +23,18 @@ description: "通过可复现的 Python（`bpy`）脚本创建、检查或修改
 
 方案不明确时查[任务分析](references/task-analysis.md)、[流程选择](references/procedure-selection.md)或[知识索引](knowledge.json)。实时执行见[MCP 工作流](references/mcp-workflow.md)和[脚本加载](references/modeling-stages.md#loading-a-persistent-script-through-mcp)。
 
+## 专业资源触发表
+
+按当前问题选用对应资源。涉及多个部位时复用已核实的参考。
+
+| 触发条件 | 资源与检查重点 |
+|---|---|
+| 新建完整人体 | [Human Base Meshes 身体库](references/procedures/characters/character-references.md#body-base-workflow)，按体型选底模，核对比例与关节 |
+| 独立手部、握持或手指弯曲 | [Snow 独立右手网格](assets/hands/README.md)，对照张掌、握拳与分指。弯指修形、权重异常查[手部形变](references/procedures/characters/hand-deformation.md)及 Rain |
+| 表情、摆姿或肩腋变形 | [Ellie 原生姿势及完整角色资源](references/procedures/characters/character-references.md)，完整包按需取得 |
+| 缺少控制视图、需补 A/T 姿势或隐藏结构 | [多视图设计](../concept-multiview-sheet/SKILL.md)，生成的隐藏面标为推定 |
+| 角色步态、转身、坐姿或连续动作 | [动作参考选择](../continuous-action/SKILL.md#motion-source)，内置片段不匹配时可直接参考 Mixamo。多角度检查沿用同一姿势和时刻 |
+
 <a id="core-contract"></a>
 
 ## 执行约定

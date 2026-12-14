@@ -74,7 +74,7 @@ def selected_style(decision):
     """Resolve a declared style before construction, including visual-only prompts."""
     style = decision.get('style_selection')
     whole = decision.get('facts', {}).get('scope', 'whole_model') == 'whole_model'
-    if style is None and not (whole and decision.get('route') in {'generated', 'existing_reviewed'}):
+    if style is None and not (whole and decision.get('route') in {'generated', 'existing_reviewed', 'single_view_sufficient'}):
         return None
     if not isinstance(style, dict) or not all(_text(style.get(k)) for k in ('id', 'reason')):
         raise ValueError('Record style_selection from the current reference before blockout')
@@ -85,7 +85,7 @@ def selected_style(decision):
     return style
 
 
-def require_preparation(path, task_id, *, mode, construction_images=(), allow_diagnostic=False):
+def require_preparation(path, task_id, *, mode, construction_images=(), allow_diagnostic=False, allow_preview=False):
     if path is None:
         raise ValueError('Record reference preparation route before construction; do not silently skip concept-multiview-sheet')
     path = Path(path).resolve(); decision = json.loads(path.read_text())
@@ -98,6 +98,7 @@ def require_preparation(path, task_id, *, mode, construction_images=(), allow_di
         raise ValueError('Explicit supported route/mode required')
     sources = _files(decision.get('source_images'), path.parent, nonempty=route != 'no_reference')
     guides = _files(decision.get('construction_images'), path.parent, nonempty=route not in {'no_reference', 'user_waived', 'diagnostic_only'})
+    preview_only = False
     actual = {str(Path(p).resolve()) for p in construction_images}
     if actual and actual != {p for p, digest in guides}:
         raise RuntimeError('Decision does not match the actual construction guides')
@@ -120,7 +121,15 @@ def require_preparation(path, task_id, *, mode, construction_images=(), allow_di
         scope = facts.get('scope', 'whole_model')
         if scope not in {'whole_model', 'local_edit'}:
             raise ValueError('Specify whole_model or local_edit reference scope')
-        if scope == 'whole_model' and (route == 'single_view_sufficient' or len({digest for _, digest in guides}) < 2):
+        if scope == 'whole_model' and route == 'single_view_sufficient':
+            preview_only = (
+                allow_preview is True and facts.get('scope') == 'whole_model'
+                and facts.get('delivery') == 'preview' and len(guides) == 1 and guides == sources
+                and all(_text(facts.get(key)) for key in ('visible_constraints', 'inferred_regions'))
+            )
+            if not preview_only:
+                raise RuntimeError('Whole models require multiview guides outside an explicit single-view preview')
+        elif scope == 'whole_model' and len({digest for _, digest in guides}) < 2:
             raise RuntimeError('A new whole model requires separate reviewed multiview guides before blockout')
         if route == 'single_view_sufficient' and (
                 facts['needs_hidden_shape'] or facts['needs_pose_normalization'] or facts['projection'] != 'orthographic'):
@@ -150,5 +159,6 @@ def require_preparation(path, task_id, *, mode, construction_images=(), allow_di
             require_source_fidelity(fidelity_path, sources, guides)
     selected_style(decision)
     return {'route': route, 'path': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
-            'accepted_construction': route != 'diagnostic_only',
+            'preview_only': preview_only,
+            'accepted_construction': route != 'diagnostic_only' and not preview_only,
             'scope': 'route and evidence freshness only; actual image fidelity and decision facts require inspection'}

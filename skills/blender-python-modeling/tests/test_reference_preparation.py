@@ -94,4 +94,33 @@ class ReferencePreparationTests(unittest.TestCase):
         self.decision['user_waiver']='Synthetic existing explicit instruction, not an actual user approval'
         self.assertEqual(self.require(mode='waived')['route'],'user_waived')
 
+
+    def test_whole_preview_requires_explicit_scope_and_cannot_authorize_delivery(self):
+        images = self.decision['source_images']
+        facts = dict(scope='whole_model', delivery='preview', projection='orthographic',
+                     needs_hidden_shape=False, needs_pose_normalization=False,
+                     visible_constraints='Dial and front silhouette', inferred_regions='Back excluded')
+        self.save('review.json', dict(status='passed', finding='Front inspected', construction_images=images))
+        self.decision.update(route='single_view_sufficient', facts=facts, construction_images=images,
+                             existing_review=self.ref('review.json'))
+        result = self.require(allow_preview=True)
+        self.assertTrue(result['preview_only'])
+        self.assertFalse(result['accepted_construction'])
+        with self.assertRaises(RuntimeError):
+            self.require()
+        for change in [dict(projection='perspective'), dict(needs_hidden_shape=True),
+                       dict(needs_pose_normalization=True), dict(delivery='production'),
+                       dict(visible_constraints=' '), dict(inferred_regions='')]:
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                self.decision['facts'] = {**facts, **change}
+                self.require(allow_preview=True)
+        self.decision['facts'] = facts
+        self.decision['source_images'] = [self.ref('side.png')]
+        with self.assertRaises(RuntimeError):
+            self.require(allow_preview=True)
+        self.decision['source_images'] = images
+        self.save('review.json', {})
+        with self.assertRaisesRegex(RuntimeError, 'changed'):
+            self.require(allow_preview=True)
+
 if __name__=='__main__':unittest.main()

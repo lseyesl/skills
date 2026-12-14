@@ -6,7 +6,7 @@
 
 从用途、参考与交付拆解主要体积、独立部件、连接、开口、厚度、对称与运动关系。把每个模块的方法与理由写入 [建模计划](../../../assets/modeling-plan-template.json)，在任务分析记录中保存其路径。module id 可对应既有台账 ID，不要求一个模块对应一个 Blender object。
 
-新建完整人形角色的身体模块采用[人体底模复用与拟合](../characters/character-references.md#body-base-workflow)。服装、道具等模块按下表选择合适方法。
+新建完整人体（分件练习偶与机械结构除外）的身体模块采用[人体底模复用与拟合](../characters/character-references.md#body-base-workflow)。服装、道具等模块按下表选择合适方法。
 
 | 方法 | 适用条件 | 基础形体之后 |
 |---|---|---|

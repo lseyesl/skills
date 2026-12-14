@@ -29,7 +29,8 @@ description: "通过可复现的 Python（`bpy`）脚本创建、检查或修改
 
 | 触发条件 | 资源与检查重点 |
 |---|---|
-| 新建完整人体 | [Human Base Meshes 身体库](references/procedures/characters/character-references.md#body-base-workflow)，按体型选底模，核对比例与关节 |
+| 新建或整身重制类人角色 | [Human Base Meshes 身体库](references/procedures/characters/character-references.md#body-base-workflow)，优先用指定的完整参考模型，直接拟合全身网格，验收后再制作服装 |
+| 五官线条、接缝或斜视折面受缩图影响 | [多尺度局部复测](references/local-feature-review.md#多尺度局部复测)，复查原尺寸和放大后的轮廓及内部差异 |
 | 独立手部、握持或手指弯曲 | [Snow 独立右手网格](assets/hands/README.md)，对照张掌、握拳与分指。弯指修形、权重异常查[手部形变](references/procedures/characters/hand-deformation.md)及 Rain |
 | 表情、摆姿或肩腋变形 | [Ellie 原生姿势及完整角色资源](references/procedures/characters/character-references.md)，完整包按需取得 |
 | 缺少控制视图、需补 A/T 姿势或隐藏结构 | [多视图设计](../concept-multiview-sheet/SKILL.md)，生成的隐藏面标为推定 |

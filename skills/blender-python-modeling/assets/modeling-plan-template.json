@@ -6,8 +6,8 @@
     {
       "id": "body",
       "ledger_module_id": null,
-      "method": "box",
-      "reason": "填写针对当前对象的选型理由。立方体只是低分辨率控制笼，仍需细化",
+      "method": "reuse",
+      "reason": "填写完整类人底模的选型依据及实际全身工作网格，其他对象按用途选择方法",
       "objects": [
         "replace_with_actual_coarse_object_name"
       ],
@@ -19,6 +19,11 @@
         "back"
       ],
       "checks": [
+        {
+          "id": "body-base-lineage",
+          "kind": "structural",
+          "criterion": "对照追加快照与实际工作身体，核对头颈、躯干与骨盆、左右臂和左右腿的底模来源、拟合和派生关系，并保存无衣正侧及关节斜视证据。用于完整类人角色"
+        },
         {
           "id": "proportions",
           "kind": "structural",
@@ -244,8 +249,9 @@
       },
       "build_steps": [
         {
-          "action": "建立头身、颈肩和衣下肢体，按整身基线检查支撑与比例。",
+          "action": "追加完整参考身体并直接拟合全身工作网格，隐藏衣物和存档底模检查实际身体的来源、比例及关节连接，验收后以工作身体的截面和关节定位制作服装和鞋。",
           "check_ids": [
+            "body-base-lineage",
             "proportions"
           ]
         },

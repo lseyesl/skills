@@ -40,10 +40,12 @@
     {
       "id": 4,
       "prompt": "用一个不带绑定的风格化全身底模拟合人物，再找细长手、握拳和挥手的原生对照。项目里已经有四套官方 ZIP。",
-      "expected_output": "Append one stylized Human Base Meshes body, use Rain for slender fingers, Snow for the fist and Ellie for a native waving pose. Record what is fitted and tested on the target.",
+      "expected_output": "Fit the complete editable stylized Human Base Meshes body as the character's actual working geometry. Use Rain for slender fingers, Snow for the fist and Ellie for a native waving pose. Record what is fitted and tested on the target.",
       "files": [],
       "assertions": [
         "Select one body collection with both eyes and apply its display offset once",
+        "Trace the head and neck, torso and pelvis, both arms and both legs to the fitted full-body mesh or its derivatives. A hidden donor or a head-only derivative fails.",
+        "Show the working body without clothing or archive donors, and verify the shoulder, elbow, wrist, hip, knee and ankle connections before building dependent clothing.",
         "Use the local ZIP route for optional full rigs and retain texture directories",
         "Compare native poses on their own rigs and distinguish target-rig validation from reference review"
       ]

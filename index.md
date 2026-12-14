@@ -88,4 +88,4 @@
 
 Skill 主分组见 [机器分类](catalog/taxonomy.json)，每个 Skill 的 knowledge.json 按任务、对象、症状及适用条件索引知识。源码查询：`python tools/knowledge.py search "握拳塌陷" --task repair --subject hand`。结果列出匹配依据、排除条件和缺失事实；必须核对正文后执行。组织规则见 [架构](docs/skill-architecture.md)。
 
-Blender 的网格恢复、角色与手部、粗模、分件转立体道具、绑定、烘焙、实时优化及交付验收统一从[知识索引](skills/blender-python-modeling/knowledge.json)定位。图片建模与返修见[分阶段要求](skills/blender-python-modeling/references/modeling-stages.md)，按任务查阅对应流程与验收条件。
+Blender 的网格恢复、角色与手部、粗模、分件转立体道具、绑定、烘焙、实时优化及交付验收统一从[知识索引](skills/blender-python-modeling/knowledge.json)定位。图片建模与返修见[分阶段要求](skills/blender-python-modeling/references/modeling-stages.md)，按任务查阅对应流程与验收条件。 新建或整身重制类人角色时，按[完整底模选型与拟合](skills/blender-python-modeling/references/procedures/characters/character-references.md#body-base-workflow)检查工作网格来源和关节连接。

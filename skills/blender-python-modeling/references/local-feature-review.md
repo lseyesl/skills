@@ -59,6 +59,17 @@ uv run --locked python scripts/check_interior_differences.py whole-view.json --o
 - **内部部件**可在同一视图追加 `reference_labels` 和 `model_labels`。省略 `features` 时，脚本自动遍历两张标签图里出现的全部可见编号，包括只出现在模型中的部件。可选的顶层 `labels` 提供人类可读名称。手动指定 `features` 时报告同时列出跳过的编号；未知标签和退出裁区的像素有各自的覆盖记录。按部位的薄线和复杂转面仍可使用下方的局部入口。
 - 先用同一设置复验代表性基线和一两个故意注入的偏差，确定容差，再保存整模扫描和后续复测的配置。把未命名的差异框也纳入人工审阅和返修清单。单个视角只能检查它看得见的投影，未拍视角、遮挡面和不改变二维投影的三维差异需要补视图或直接检查源网格。
 
+### 多尺度局部复测
+
+眼睑、唇缘、鼻翼、脸颊接缝等细部从已配准原图裁出，同机位渲染保留足够采样。记录参考的原始尺寸、目标在原图中的像素宽度及裁框。报告用原始尺度和放大尺度复跑同一配置。若上一版只有缩小预览，先回到原图和同机位原渲染。量测的距离容差和边界余量按线性倍率换算，最小差异区面积按倍率平方换算。标签和二值遮罩用最近邻，照片和材质渲染使用连续插值。
+
+```bash
+uv run --locked python scripts/check_multiscale_differences.py regional.json --mode regional --out regional-multiscale
+uv run --locked python scripts/check_multiscale_differences.py interior.json --mode interior --out interior-multiscale
+```
+
+默认执行原尺度与二倍尺度。各档报告保留自己的输入、阈值及差异图，汇总标记状态随采样变化的项目。任一档报差异或证据不足，保留复审状态并复看对应轮廓或内部边缘。内部外观的平滑和边缘提取以像素为单位，差异簇数量只供定位。插值放大便于复核原有线条，高精度形体仍取决于原图、局部特写及其他视角。阈值越过、固定镜头白模及实际导出回读分别记录。
+
 ### 整区域差异扫描
 
 对有可辨边界的关键部位，先运行 [check_regional_differences.py](../scripts/check_regional_differences.py)，把它输出的区域和叠图带入逐部位返修清单。正面、侧面、背面分别使用能够控制该特征的参考视角。先用全图完成相机与比例配准，随后锁定同一画幅；禁止逐部位重新平移或缩放来刷高重合率。

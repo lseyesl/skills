@@ -25,9 +25,9 @@ metadata:
 
 ## 共用流程
 
-参考驱动的新建整模在参考审阅通过后、建立 Blender 工作区前，依据用户目标和原图可见线索确认主风格，按对应 `STYLE.md` 记录造型、表面、灯光和动画节奏；混合风格按下节分层选择。
+简单试形直接沿用目标风格。参考还原按[整体与局部分析](../blender-python-modeling/references/reference-image-analysis.md#visual-brief)复用原图与关键约束，从实际渲染分别检查形体和材质。正式整模沿用建模技能的多视图与交付要求。
 
-完成[参考图校准](../blender-python-modeling/references/reference-image-analysis.md)后，局部试样执行建模技能的[风格样件流程](../blender-python-modeling/references/fidelity-and-completion.md#style-sample)。例如手捏橡皮泥要在代表部位观察压边、指纹在成片尺度和最终灯光下是否可读。将通过审阅的配方与适用尺度保存到项目配置。查看[共用风格流程与验收](references/workflow-and-review.md)，分别记录参考形状、风格观感和结构交付的结果。
+新混合风格、材质表现存疑或正式校准时，按[风格样件流程](../blender-python-modeling/references/fidelity-and-completion.md#style-sample)验证代表区域。例如手捏橡皮泥要在代表部位观察压边、指纹在成片尺度和最终灯光下是否可读。将通过审阅的配方与适用尺度保存到项目配置。查看[共用风格流程与验收](references/workflow-and-review.md)，分别记录参考形状、风格观感和结构交付的结果。
 
 ## 从镜头画风打样
 
@@ -64,4 +64,4 @@ metadata:
 
 新增风格只需增加 `styles/<style-id>/STYLE.md`、必要的局部资源并更新上表。描述选择条件、差异、校准方法与真实验证状态；共用内容引用本入口和通用建模，不再复制独立 `SKILL.md` 或工具。只有工具接口确实适合复用时才放入共享 `scripts/`，风格独有内容留在其目录。
 
-交付时报告实际采用的风格 ID、混合规则、配方/配置、参考与校准证据、`.blend`/预览和未验证项。迁移路径与历史结果边界见 [迁移说明](references/migration.md)。不要把结构测试通过、覆盖百分比或目录迁移等同于视觉验收通过。
+交付时说明所用风格、实际产物和未验证项。正式校准另附混合规则、配方与对照证据。迁移路径与历史结果边界见 [迁移说明](references/migration.md)。不要把结构测试通过、覆盖百分比或目录迁移等同于视觉验收通过。

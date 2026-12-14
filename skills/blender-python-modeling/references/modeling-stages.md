@@ -1,8 +1,10 @@
 # 参考建模与分阶段交付
 
+简单试形和单镜头还原按[整体与局部分析](reference-image-analysis.md#visual-brief)核验实际渲染，局部返修只复查受影响的形体与相邻连接。以下计划、多视图、工作区和台账要求用于正式整模或项目指定的相应阶段。
+
 保留原图可见设计，根据对象、材质及姿态的常规结构补全遮挡部位。用户指定的例外只适用于其声明范围。完整着装角色在粗模清单中逐侧登记袖内与裙内的肢体支撑链，隐藏外衣检查肩到手、髋到脚的实际连接；源模型和交付文件均需保留已验收结构。按[衣下肢体检查](acceptance/blockout.md#covered-limbs)执行。见 [隐藏结构的解读](reference-image-analysis.md#complete-hidden-structure)。
 
-创建参考模型前先完成 [参考准备](reference-preparation.md)。单图新建整模时，从粗模开始前就要备齐并审阅多视图；复用合适的已审视图，用原图实际调用 `concept-multiview-sheet` 补足缺失方向。单视图准备适用于限定范围的局部编辑。无参考、用户豁免或仅诊断均须如实登记；缺少必要准备时保留未通过状态。
+制作正式参考整模前先完成 [参考准备](reference-preparation.md)。正式参考整模在粗模前备齐并审阅多视图；复用合适的已审视图，获准生成时用原图调用 `concept-multiview-sheet` 补足缺失方向。单视图也适用于满足条件的局部编辑。无参考、用户豁免或仅诊断均须如实登记；缺少必要准备时保留未通过状态。
 
 新建完整人形角色时，包括写实、风格化、Low Poly 和无角色设计图的原创角色，先从技能自带的 [Human Base Bodies 身体库](../assets/characters/Human-Base-Bodies.blend) 追加最接近的身体集合，直接修改其可编辑网格作为身体粗模。先拟合比例、关节位置与连接，再制作服装和细节。低模减面或重拓扑以拟合后的身体为源。将底模来源、选用集合、工作对象及拟合证据写入建模计划并在粗模阶段验收。用户明确指定其他身体底模时使用指定资产，已有角色的局部返修沿用其身体。[选型、追加与拟合](procedures/characters/character-references.md#body-base-workflow)。
 

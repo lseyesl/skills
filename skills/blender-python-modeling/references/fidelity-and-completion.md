@@ -2,7 +2,7 @@
 
 # 参考图还原度与完成条件
 
-从概念图、角色转面图、照片、示意图或 AI 生成的多视图重建模型时，按此流程验收。剪影相符只能验证外轮廓；还须单独核对可见结构是否达到了要求的细节程度。
+预览和常规对照见[整体与局部分析](reference-image-analysis.md#visual-brief)。正式参考整模及明确要求台账验收的任务执行以下流程。剪影相符只能验证外轮廓；还须单独核对可见结构是否达到了要求的细节程度。
 
 <a id="source-acceptance-and-optimized-delivery-are-separate"></a>
 

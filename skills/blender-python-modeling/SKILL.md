@@ -13,13 +13,15 @@ description: "通过可复现的 Python（`bpy`）脚本创建、检查或修改
 
 ## 任务判断
 
-先判断任务属于创建、检查、修复、优化、动画还是导出。实际制作时阅读 [任务分析](references/task-analysis.md)，涉及已有场景时查[场景诊断](references/scene-diagnosis.md)。需要选择方案时参照 [流程选择](references/procedure-selection.md) 和 [知识索引](knowledge.json) 决定执行路径。可移植脚本 `scripts/knowledge_catalog.py` 可搜索同级已安装技能的清单。缺少事实时先检查现场。
+用户当前指令优先于 Skill 默认流程。遵守授权、原件保护、命名、格式及下游契约。按用途加载资料，以下参考分析方法为实验性。
 
-实际创建或修改资产时，在项目的 `task-analysis.json` 或等效记录里写明事实、假设、方法、需保留的数据、基线和验收标准。共用输入只保存一份，各阶段引用相同的源哈希和证据。修复前先重现问题，再用相同镜头、比例和照明拍摄修改前后的局部。优化前先测基线，明确收益与允许的退化范围。局部动画编辑或已有兼容绑定可复用已有资产与参考。新建整模按下文准备参考。
+- 简单物体、造型试验可直接建模。普通场景按构图、姿态、材质和光色概括目标。无需另写长提示词、计划或差异清单。
+- 有参考图时保留原图。角色、机械、复杂曲面或高精度还原按[整体与局部分析](references/reference-image-analysis.md#visual-brief)提取关键关系，用实际渲染对照。单图预览只声明可见范围。
+- 复杂新建或主要形体修改按[粗模验收](references/modeling-stages.md#blockout-before-refinement)核对比例、连接和用途，再细化。完整人体查[底模选型](references/procedures/characters/character-references.md#body-base-workflow)，分件练习偶可自建。
+- 正式参考整模按[参考准备](references/reference-preparation.md)审阅多视图，按[分阶段交付](references/modeling-stages.md#workflow)和[还原验收](references/fidelity-and-completion.md)保留计划、台账和证据。绑定、动画或导出按目标检查，预览升级须补验。
+- 已有资产按[场景诊断](references/scene-diagnosis.md)定位。返修复现问题，用[固定视角](references/modeling-stages.md#参考与返修检查)比对局部及受影响的整体；优化先测基线与允许退化范围。可复用合格绑定和已有参考。
 
-- 参考图与整模创建按[参考建模](references/modeling-stages.md)准备并审阅控制视图。新建完整人形角色沿用 Human Base Meshes 底模和手部参考要求。
-- 复杂创建与主要形体修改按[粗模验收](references/modeling-stages.md#blockout-before-refinement)执行，未通过时继续修正。局部返修、纹理与批量渲染按[参考与返修检查](references/modeling-stages.md#参考与返修检查)保留固定视角、标志性细节及跨轮证据。
-- 实际建模、恢复与交付按[适用阶段](references/modeling-stages.md#workflow)核对计划、证据、保存及回读。实时连接和启动脚本见 [MCP 工作流](references/mcp-workflow.md)与[脚本加载](references/modeling-stages.md#loading-a-persistent-script-through-mcp)。脚本交付标明是否实际执行。
+方案不明确时查[任务分析](references/task-analysis.md)、[流程选择](references/procedure-selection.md)或[知识索引](knowledge.json)。实时执行见[MCP 工作流](references/mcp-workflow.md)和[脚本加载](references/modeling-stages.md#loading-a-persistent-script-through-mcp)。
 
 <a id="core-contract"></a>
 
@@ -33,7 +35,7 @@ description: "通过可复现的 Python（`bpy`）脚本创建、检查或修改
 - 在运行时核对 Blender 版本、RNA 属性、枚举标识、节点插口和操作器签名。不确定或受版本影响时查询 `bpy_api_lookup` 或 `describe_node_type`。
 - Blender 4.5.12 LTS 是已测试基线。使用依赖版本的功能前查阅 [版本兼容性](references/compatibility.md)，并核实当前 4.x 或 5.x 环境。
 - 宿主侧参考图工具使用本技能的 uv 项目（`uv run --project <skill-dir> ...`）。不要向 Blender 自带或用户全局 Python 安装 OpenCV、NumPy。
-- 每个实质阶段都要验证预期对象、数据和实际视觉结果。按需查阅上述参考与返修检查，保留原件、稳定标识和用户批准边界。
+- 核验受影响的数据和实际外观。动作检查静止与极值，交付文件重开核对。未执行的脚本或未核验的结果如实标明。
 
 <a id="production-repair-routes"></a>
 
@@ -52,7 +54,7 @@ description: "通过可复现的 Python（`bpy`）脚本创建、检查或修改
 | 任务 | 参考资料 |
 |---|---|
 | 折纸、软黏土、手捏橡皮泥或混合风格 | [blender-styles](../blender-styles/SKILL.md)，然后查阅选定的 `styles/<id>/STYLE.md` |
-| AI 渲染图、照片、线稿或多视图输入 | [references/reference-image-analysis.md](references/reference-image-analysis.md) 和 [references/fidelity-and-completion.md](references/fidelity-and-completion.md) |
+| 图片、照片、线稿或多视图还原 | [整体与局部分析](references/reference-image-analysis.md#visual-brief)，精确角色拟合见[五官几何](references/procedures/characters/facial-feature-fitting.md) |
 | 网格、曲线、硬表面、重复或有机形体 | [references/modeling-recipes.md](references/modeling-recipes.md) |
 | UV 展开、纹素密度、光照贴图 UV、UDIM 或烘焙 | [references/uv-and-texture-baking.md](references/uv-and-texture-baking.md) |
 | PBR、程序材质或几何节点 | [references/materials-and-nodes.md](references/materials-and-nodes.md) |
@@ -77,4 +79,4 @@ description: "通过可复现的 Python（`bpy`）脚本创建、检查或修改
 
 ## 完成报告
 
-报告选用的知识条目 ID、诊断依据、基线与回归结果、脚本路径、场景修改、已运行的验证，以及 `.blend`、渲染图和导出文件路径。参考建模还须给出参考集合、校准与对比证据、目标阶段、必需模块数及匹配、简化、粗模、缺失数量和用户允许的每项简化。台账覆盖率不能解释为图像相似度或实测还原精度。说明已排除的 AI 伪影、推定修正，以及影响尺度、拓扑、材质或还原度的假设和未决事项。区分实机验证与仅写脚本；只有 `ready_to_claim_complete: true` 且参考对比和渲染审阅通过后，才能称为完成。
+报告选用的知识条目 ID、诊断依据、基线与回归结果、脚本路径、场景修改、已运行的验证，以及 `.blend`、渲染图和导出文件路径。正式参考整模还须给出参考集合、校准与对比证据、目标阶段、必需模块数及匹配、简化、粗模、缺失数量和用户允许的每项简化。台账覆盖率不能解释为图像相似度或实测还原精度。说明已排除的 AI 伪影、推定修正，以及影响尺度、拓扑、材质或还原度的假设和未决事项。区分实机验证与仅写脚本；涉及正式参考还原时，只有 `ready_to_claim_complete: true` 且参考对比和渲染审阅通过后，才能称为完成。

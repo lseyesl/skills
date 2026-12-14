@@ -2,11 +2,13 @@
   "schema_version": 1,
   "task_id": "replace-me",
   "intended_use": "填写交付用途，例如静态展示、动画或机械装配",
+  "full_body_module": "body",
   "modules": [
     {
       "id": "body",
       "ledger_module_id": null,
       "method": "reuse",
+      "source_snapshot": "builtin:Human-Base-Bodies.blend",
       "reason": "填写完整类人底模的选型依据及实际全身工作网格，其他对象按用途选择方法",
       "objects": [
         "replace_with_actual_coarse_object_name"

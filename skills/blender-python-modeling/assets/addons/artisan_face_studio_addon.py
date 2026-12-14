@@ -3,7 +3,7 @@
 bl_info = {
     "name": "Face Studio",
     "author": "归灯镇",
-    "version": (1, 4, 0),
+    "version": (1, 4, 1),
     "blender": (4, 3, 0),
     "location": "3D View > Sidebar > 脸部",
     "description": "Edit and save localized face proportions",
@@ -232,6 +232,9 @@ def add_eye_detail(context, rig):
     body,eyes=eye_meshes(context,rig)
     if body.data.users!=1:
         raise ValueError("先让脸部网格使用单用户数据，再添加眼形控件")
+    keys = body.data.shape_keys
+    if keys is not None and not keys.use_relative:
+        raise ValueError("当前网格使用绝对形态键，无法添加相对眼形控件。请保留原动画，在兼容副本中操作。")
     old=current_values(rig)
     set_values(rig,dict.fromkeys(old,0.),context)
     try:
@@ -333,12 +336,26 @@ class FACE_STUDIO_OT_reset(bpy.types.Operator):
     bl_options={"REGISTER","UNDO"}
     section: StringProperty(default="")
     stage: StringProperty(default="")
+    lid_scope: EnumProperty(
+        items=(("none", "常规", ""), ("bank", "当前眼形", ""), ("all", "全部眼形", "")),
+        default="none",
+    )
 
     def execute(self,context):
         rig=editable_rig(context)
         if rig is None:
             return {"CANCELLED"}
-        keys=[row[0] for row in stage_rows(layout(rig),self.stage,self.section)]
+        config = layout(rig)
+        if self.lid_scope == "none":
+            keys = [row[0] for row in stage_rows(config, self.stage, self.section)]
+        else:
+            banks = config.get("lid_detail")
+            if not banks:
+                return {"CANCELLED"}
+            if self.lid_scope == "bank":
+                keys = banks[context.scene.face_studio_lid_bank]
+            else:
+                keys = [key for group in banks.values() for key in group]
         set_values(rig,dict.fromkeys(keys,0.),context)
         return {"FINISHED"}
 
@@ -417,6 +434,11 @@ class FACE_STUDIO_PT_panel(bpy.types.Panel):
                 sub.prop(context.scene,"face_studio_lid_bank",expand=True)
                 for key in lid_detail[context.scene.face_studio_lid_bank]:
                     sub.prop(rig,f'["face_{key}"]',text=by_key[key][2],slider=True)
+                buttons = sub.row(align=True)
+                label = {"both": "双眼联动", "l": "左眼偏移", "r": "右眼偏移"}
+                bank = context.scene.face_studio_lid_bank
+                buttons.operator("face_studio.reset", text="复位" + label[bank]).lid_scope = "bank"
+                buttons.operator("face_studio.reset", text="复位全部眼形").lid_scope = "all"
             else:
                 ui.operator("face_studio.eye_detail")
         if group=="shape" and config.get("shape_groups"):
@@ -431,7 +453,7 @@ class FACE_STUDIO_PT_panel(bpy.types.Panel):
             for key,_,label,_ in controls:
                 form.prop(rig,f'["face_{key}"]',text=label,slider=True)
         row=ui.row(align=True)
-        local=row.operator("face_studio.reset",text="复位本组")
+        local=row.operator("face_studio.reset",text="复位整个眼眉组" if group=="eyes" else "复位本组")
         local.section=group
         local.stage=stage
         reset=row.operator("face_studio.reset",text="全部复位")

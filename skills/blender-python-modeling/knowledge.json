@@ -650,7 +650,7 @@
       "kind": "procedure",
       "tasks": ["create", "inspect", "repair"],
       "subjects": ["character"],
-      "aliases": ["Face Studio", "Blender 捏脸", "安装脸型插件", "捏脸预设"],
+      "aliases": ["Face Studio", "Blender 捏脸", "眼形细调", "眼形复位", "安装脸型插件", "捏脸预设"],
       "applies_when": ["需要在 Blender 中使用 Face Studio 面板或读写其预设。"],
       "exclude_when": ["任务无需 Face Studio 控件或预设。"],
       "required_facts": [],
@@ -757,6 +757,7 @@
         "local feature review",
         "颜色定位图",
         "像素回选与局部返修",
+        "多尺度局部复测",
         "整区域差异扫描",
         "全视图差异普查",
         "内部部件差异检查",
@@ -783,6 +784,11 @@
       "requires": [],
       "verification": [],
       "conditions": {},
+      "tool_dependencies": [
+        "scripts/check_multiscale_differences.py",
+        "scripts/check_regional_differences.py",
+        "scripts/check_interior_differences.py"
+      ],
       "status": "experimental"
     },
     {
@@ -1930,6 +1936,8 @@
         "人体底模来源、身体拟合与低模派生",
         "发束网格与发流贴图选型",
         "双手尺寸与指形",
+        "全身底模来源",
+        "body-base-lineage",
         "脚袜鞋联合适配"
       ],
       "applies_when": [

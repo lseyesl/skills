@@ -68,6 +68,8 @@ uv run --locked python scripts/check_multiscale_differences.py regional.json --m
 uv run --locked python scripts/check_multiscale_differences.py interior.json --mode interior --out interior-multiscale
 ```
 
+正式复测的 `--scales` 必须包含原尺度 `1` 和至少一个放大倍率，可附加缩图。仅研究缩图时用 `--diagnostic-only --scales 0.1 0.2`。诊断模式仍需至少两个不同的正有限倍率，汇总始终标记 `diagnostic_only: true`、`requires_review: true` 并返回 2，不能用作验收通过依据。依赖和图像回归可在技能目录用 `uv run --locked python -m unittest discover -s tests -p 'test_*differences.py'` 核验。
+
 默认执行原尺度与二倍尺度。各档报告保留自己的输入、阈值及差异图，汇总标记状态随采样变化的项目。任一档报差异或证据不足，保留复审状态并复看对应轮廓或内部边缘。内部外观的平滑和边缘提取以像素为单位，差异簇数量只供定位。插值放大便于复核原有线条，高精度形体仍取决于原图、局部特写及其他视角。阈值越过、固定镜头白模及实际导出回读分别记录。
 
 ### 整区域差异扫描

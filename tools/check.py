@@ -115,6 +115,7 @@ def main():
         if not args.blender:
             parser.error('--group blender requires --blender; Blender is never installed automatically')
         subprocess.run([sys.executable, '-X', 'utf8', str(ROOT / 'skills/shadow-puppet-part-splitter/tests/blender_smoke.py'), '--blender', args.blender], cwd=ROOT, env=env, check=True)
+        subprocess.run([args.blender, '--background', '--factory-startup', '--python-exit-code', '1', '--python', str(ROOT / 'skills/blender-python-modeling/tests/blender_eye_detail.py')], cwd=ROOT, env=env, check=True)
         subprocess.run([args.blender, '--background', '--factory-startup', '--python-exit-code', '1', '--python', str(ROOT / 'skills/blender-python-modeling/tests/blender_character_asset_output.py')], cwd=ROOT, env=env, check=True)
         subprocess.run([args.blender, '--background', '--factory-startup', '--python-exit-code', '1', '--python', str(ROOT / 'skills/blender-python-modeling/tests/blender_domain_checks.py'), '--', str(temp / 'blender-domain')], cwd=ROOT, env=env, check=True)
         subprocess.run([args.blender, '--background', '--factory-startup', '--python-exit-code', '1', '--python', str(ROOT / 'skills/blender-python-modeling/tests/blender_repair_acceptance.py'), '--', str(temp / 'blender-repair')], cwd=ROOT, env=env, check=True)
@@ -131,6 +132,7 @@ def main():
         'tests/test_knowledge_evidence.py',
         'skills/blender-python-modeling/tests/test_production_checks.py',
         'skills/blender-python-modeling/tests/test_blockout_gate.py',
+        'skills/blender-python-modeling/tests/test_multiscale_differences.py',
         'skills/blender-python-modeling/tests/test_reference_preparation.py',
         'skills/ancient-tales-pipeline/tests/test_runtime.py',
         'tests/test_library_checks.py',

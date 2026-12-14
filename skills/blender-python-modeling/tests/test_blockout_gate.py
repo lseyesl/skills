@@ -2,7 +2,7 @@ import copy,json
 from pathlib import Path
 import sys,tempfile,unittest
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
-from blockout_gate import validate_plan,record_blockout_review,require_blockout_review,review_signature,make_review_draft
+from blockout_gate import load_plan,validate_plan,record_blockout_review,require_blockout_review,review_signature,make_review_draft
 from stage_guard import file_input
 
 class BlockoutTests(unittest.TestCase):
@@ -124,7 +124,48 @@ class BlockoutTests(unittest.TestCase):
     def test_method_choices_are_valid(self):
         for method in ('primitives','box','surface','curve','sculpt'):
             self.plan['modules'][0]['method']=method;self.assertIs(validate_plan(self.plan),self.plan)
-        self.plan['modules'][0].update(method='reuse',source_snapshot='source.blend');validate_plan(self.plan)
+        source = self.root / "source.blend"
+        source.write_bytes(b"preserved asset")
+        self.plan["modules"][0].update(method="reuse", source_snapshot=str(source))
+        validate_plan(self.plan)
+
+    def test_full_body_template_and_lineage(self):
+        path = ROOT / "assets/modeling-plan-template.json"
+        plan = validate_plan(json.loads(path.read_text()))
+        module = plan["modules"][0]
+        lineage = next(c for c in module["checks"] if c["id"] == "body-base-lineage")
+        lineage["kind"] = "visual"
+        with self.assertRaisesRegex(ValueError, "body-base-lineage"):
+            validate_plan(plan)
+        module["checks"].remove(lineage)
+        module["build_steps"][0]["check_ids"].remove("body-base-lineage")
+        with self.assertRaisesRegex(ValueError, "body-base-lineage"):
+            validate_plan(plan)
+        plan.pop("full_body_module")
+        validate_plan(plan)
+        plan["full_body_module"] = "missing"
+        with self.assertRaisesRegex(ValueError, "full_body_module"):
+            validate_plan(plan)
+
+    def test_snapshot_relative_to_plan_and_stale_review(self):
+        path = self.root / "plan.json"
+        source = self.root / "source.blend"
+        self.plan["modules"][0].update(method="reuse", source_snapshot=source.name)
+        path.write_text(json.dumps(self.plan))
+        for invalid in ("missing", "empty"):
+            if invalid == "empty":
+                source.touch()
+            with self.assertRaisesRegex(ValueError, "source_snapshot"):
+                load_plan(path)
+        source.write_bytes(b"v1")
+        self.plan = load_plan(path)
+        self.sign()
+        self.save()
+        self.record()
+        source.write_bytes(b"v2")
+        with self.assertRaises(RuntimeError):
+            self.require()
+
     def test_failed_review_invalidates_old_success(self):
         self.record();self.data['modules']['body']['checks']['silhouette']['status']='unknown';self.save()
         with self.assertRaises(ValueError):self.record()

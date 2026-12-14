@@ -6,10 +6,6 @@ import json
 import math
 from pathlib import Path
 
-import cv2
-
-import check_interior_differences
-import check_regional_differences
 from stage_guard import file_input
 
 
@@ -26,6 +22,8 @@ def scaled_pixels(value, scale, power=1):
 
 
 def resize_input(source, target, scale, categorical):
+    import cv2
+
     pixels = cv2.imread(str(source), cv2.IMREAD_UNCHANGED)
     if pixels is None:
         raise ValueError(f"Cannot read registered input: {source}")
@@ -94,10 +92,19 @@ def statuses(mode, report):
     return result
 
 
-def run(config, output, mode, scales):
+def validate_scales(scales, diagnostic_only=False):
     if (len(scales) < 2 or len(set(scales)) != len(scales)
             or any(not math.isfinite(scale) or scale <= 0 for scale in scales)):
         raise ValueError("Supply at least two distinct positive finite scales")
+    if not diagnostic_only and (1 not in scales or max(scales) <= 1):
+        raise ValueError("Review requires native scale 1 and an enlarged scale > 1")
+
+
+def run(config, output, mode, scales, *, diagnostic_only=False):
+    validate_scales(scales, diagnostic_only)
+    import check_interior_differences
+    import check_regional_differences
+
     output.mkdir(parents=True, exist_ok=False)
     checker = {"regional": check_regional_differences, "interior": check_interior_differences}[mode]
     checks = {}
@@ -113,9 +120,9 @@ def run(config, output, mode, scales):
                      "requires_review": report["requires_review"]})
         for identity, status in statuses(mode, report).items():
             checks.setdefault(identity, []).append({"scale": scale, "status": status})
-    requires_review = any(item["requires_review"] for item in runs)
+    requires_review = diagnostic_only or any(item["requires_review"] for item in runs)
     summary = {"schema_version": 1, "config": file_input(config), "mode": mode,
-               "requires_review": requires_review, "runs": runs, "checks": []}
+               "diagnostic_only": diagnostic_only, "requires_review": requires_review, "runs": runs, "checks": []}
     for identity, outcomes in checks.items():
         scale_sensitive = len({item["status"] for item in outcomes}) > 1 or len(outcomes) != len(runs)
         summary["checks"].append({"identity": identity, "results": outcomes, "scale_sensitive": scale_sensitive})
@@ -130,8 +137,15 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--mode", choices=["regional", "interior"], required=True)
     parser.add_argument("--scales", nargs="+", type=float, default=[1., 2.])
+    parser.add_argument("--diagnostic-only", action="store_true",
+                        help="Allow arbitrary scale pairs. Always request review (exit 2).")
     args = parser.parse_args()
-    raise SystemExit(run(args.config.resolve(), args.out.resolve(), args.mode, args.scales))
+    try:
+        validate_scales(args.scales, args.diagnostic_only)
+    except ValueError as exc:
+        parser.error(str(exc))
+    raise SystemExit(run(args.config.resolve(), args.out.resolve(), args.mode, args.scales,
+                         diagnostic_only=args.diagnostic_only))
 
 
 if __name__ == "__main__":

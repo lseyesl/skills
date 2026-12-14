@@ -66,6 +66,32 @@ def _check_local_shapes(module):
         raise ValueError('Missing local shape check: ' + missing)
 
 
+def load_plan(path):
+    """Bind project-relative sources once, before passing the plan to later stages."""
+    path = Path(path).resolve()
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    for module in plan.get("modules", []):
+        source = module.get("source_snapshot")
+        if module.get("method") == "reuse" and isinstance(source, str) and source.strip():
+            if source == "builtin:Human-Base-Bodies.blend":
+                continue
+            module["source_snapshot"] = str((path.parent / source).resolve())
+    return validate_plan(plan)
+
+
+def snapshot_path(module):
+    source = module.get("source_snapshot")
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError("Reuse requires a preserved source snapshot")
+    if source == "builtin:Human-Base-Bodies.blend":
+        return Path(__file__).resolve().parents[1] / "assets/characters/Human-Base-Bodies.blend"
+    return Path(source).resolve()
+
+
+def reuse_sources(modules):
+    return [file_input(snapshot_path(m)) for m in modules if m["method"] == "reuse"]
+
+
 def validate_plan(plan):
     plan=plan() if callable(plan) else plan
     if plan.get('schema_version')!=1 or not isinstance(plan.get('task_id'),str) or not plan['task_id'].strip():raise ValueError('Plan needs schema_version=1 and task_id')
@@ -122,7 +148,17 @@ def validate_plan(plan):
             dimensions=module['world_dimensions'];tolerance=module.get('dimension_tolerance')
             if not isinstance(dimensions,list) or len(dimensions)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in dimensions):raise ValueError('Invalid expected world dimensions')
             if type(tolerance) not in (int,float) or not math.isfinite(tolerance) or tolerance<0:raise ValueError('Explicit nonnegative dimension tolerance required')
-        if module['method']=='reuse' and not module.get('source_snapshot'):raise ValueError('Reuse requires a preserved source snapshot')
+        lineage = next((c for c in checks if c["id"] == "body-base-lineage"), None)
+        if ident == plan.get("full_body_module") or lineage is not None:
+            if module["method"] != "reuse" or not lineage or lineage["kind"] != "structural":
+                raise ValueError("Full body requires reuse and a structural body-base-lineage check")
+        if module["method"] == "reuse":
+            source = snapshot_path(module)
+            if not source.is_file() or not source.stat().st_size:
+                raise ValueError(f"Missing or empty source_snapshot: {source}")
+    if "full_body_module" in plan and (not isinstance(plan["full_body_module"], str)
+                                       or plan["full_body_module"] not in ids):
+        raise ValueError("full_body_module must name an existing module")
     for module in modules:
         if set(module.get('depends_on',[]))-ids or module['id'] in module.get('depends_on',[]):raise ValueError('Unknown/self module dependency')
     return plan
@@ -146,7 +182,7 @@ def _review_inputs(plan,scope,review,state,dependencies):
     current=state(modules)
     if not isinstance(current,dict) or not current:raise ValueError('Actual nonempty blockout state required')
     return {'task_id':plan['task_id'],'plan_context':{k:v for k,v in plan.items() if k!='modules'},'scope':sorted(scope),'modules':modules,'state':current,
-            'review':file_input(review),'gate':file_input(__file__),
+            'review':file_input(review),'gate':file_input(__file__),'reuse_sources':reuse_sources(modules),
             'dependencies':dependencies() if callable(dependencies) else dependencies or {}}
 
 
@@ -154,7 +190,7 @@ def review_signature(plan,scope,state,dependencies=None):
     plan=validate_plan(plan)
     modules=select_modules(plan,scope)
     return fingerprint({'task_id':plan['task_id'],'plan_context':{k:v for k,v in plan.items() if k!='modules'},'scope':sorted(scope),'modules':modules,
-                        'state':state(modules),'gate':file_input(__file__),'dependencies':dependencies() if callable(dependencies) else dependencies or {}})
+                        'state':state(modules),'reuse_sources':reuse_sources(modules),'gate':file_input(__file__),'dependencies':dependencies() if callable(dependencies) else dependencies or {}})
 
 
 def _check_review(plan,scope,review,expected_signature):

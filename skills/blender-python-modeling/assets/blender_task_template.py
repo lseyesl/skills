@@ -119,9 +119,9 @@ def _dependencies(plan):
     from stage_guard import file_input
     result={'reference_preparation':_preparation(),'parameters':BLOCKOUT_PARAMETERS,'recipes':[file_input(p) for p in (BLOCKOUT_INPUT_FILES or [__file__])],
             'helpers':[file_input(Path(REFERENCE_HELPER_DIR)/name) for name in ('blockout_gate.py','stage_guard.py','reference_workspace.py','production_workspace.py','reference_preparation.py','production_checks.py')]}
-    for module in plan['modules']:
-        if module['id'] in _dependency_scope(plan) and module['method']=='reuse':
-            result.setdefault('reuse_sources',[]).append(file_input(Path(MODELING_PLAN).resolve().parent/module['source_snapshot']))
+    from blockout_gate import reuse_sources
+    scope = _dependency_scope(plan)
+    result['reuse_sources'] = reuse_sources(m for m in plan['modules'] if m['id'] in scope)
     if BUILD_MODE=='reference':
         from reference_workspace import workspace_signature,require_reference_review
         require_reference_review(bpy.context.scene,TASK_ID,CALIBRATION_REVIEW)
@@ -170,8 +170,8 @@ def refine_task(plan):
 
 
 def _load_plan():
-    from blockout_gate import validate_plan
-    plan=validate_plan(json.loads(Path(MODELING_PLAN).read_text()))
+    from blockout_gate import load_plan
+    plan=load_plan(MODELING_PLAN)
     if plan['task_id']!=TASK_ID:raise RuntimeError('Plan task identity mismatch')
     return plan
 

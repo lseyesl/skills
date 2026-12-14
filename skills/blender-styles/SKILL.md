@@ -35,7 +35,7 @@ metadata:
 
 制作同一场戏的多个镜头时，按[整场美术方向](references/workflow-and-review.md#整场美术方向)选目标画面，把角色、道具与环境之间的视觉关系带入后续机位。
 
-Demo 示例、粗剪、精剪和成片送审时，先按[分阶段美术审核标准](references/workflow-and-review.md#分阶段美术审核标准)确定本轮必修和可后移的范围，再使用[独立美术评审](references/workflow-and-review.md#独立美术评审)，对照原需求评价风格、动作、内容及审美取舍，给出本阶段裁决。
+普通制作对照目标与实际渲染，自检风格、动作和叙事。正式送审按[当前阶段](references/workflow-and-review.md#分阶段美术审核标准)区分必修和可后移项。正式送审、用户指定或重大审美分歧需第三方判断时，采用[独立美术评审](references/workflow-and-review.md#独立美术评审)。
 
 需要比较候选风格时，按[同一动作的风格对照](references/workflow-and-review.md#同一动作的风格对照)对齐叙事意图、必要接触和结果。按各风格的支点、重量与空间设计动作；只比较配色或材质时才固定原动作轨迹。先按目标风格制作代表部位，在关键帧和前后动作中检查材料能否辨认，再扩展到整段。
 

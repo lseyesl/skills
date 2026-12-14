@@ -18,6 +18,15 @@ sys.path.insert(0, str(ROOT / "tools"))
 from knowledge import validate_catalog
 
 
+def markdown_anchors(path):
+    """Local explicit IDs and the simple ATX heading slugs used by this library."""
+    text = path.read_text(encoding='utf-8-sig')
+    anchors = set(re.findall(r"""<a\s+id=["']([^"']+)["']""", text))
+    for heading in re.findall(r'^#{1,6} +(.+)$', text, re.M):
+        anchors.add(re.sub(r'[^\w -]', '', heading.strip().lower()).replace(' ', '-'))
+    return anchors
+
+
 def validate_library(root):
     root = Path(root).resolve()
     catalog = dependencies.validate_registry(json.loads((root / 'skills.json').read_text(encoding='utf-8')))
@@ -44,25 +53,32 @@ def validate_library(root):
             raise ValueError('Invalid agent metadata: ' + name)
         documents += [p for p in folder.rglob('*.md') if not any(part in {'history', 'evals', 'examples', '.tmp', '__pycache__'} for part in p.relative_to(folder).parts)]
     links = 0
+    anchor_cache = {}
     for p in documents:
         text = p.read_text(encoding='utf-8-sig')
         if p.is_relative_to(root / 'skills/ancient-tales-production/references') and 'projects/中国神话视频/' in text:
             raise ValueError('Active production reference uses a retired Vault output path: ' + str(p))
         for target in re.findall(r'\]\(([^)\n]+)\)', text):
-            if '://' in target or target.startswith(('#', '<')):
+            if '://' in target or target.startswith('<'):
                 if p.is_relative_to(root / 'skills/ancient-tales-production') and re.match(r'https?://github\.com/lseyesl/skills/(blob|tree)/', target):
                     raise ValueError('Use a locked relative Skill/tool link, not a remote library route: ' + str(p))
                 if p.is_relative_to(root / 'skills/ancient-tales-production') and ('/legacy-vault/' in target or '/docs/archive/' in target):
                     raise ValueError('Active production reference routes into retired backend docs: ' + str(p))
                 continue
-            rel = unquote(target.split('#')[0])
-            if '<' in rel or not rel:
+            rel, _, fragment = target.partition('#')
+            rel = unquote(rel)
+            if '<' in rel or (not rel and not fragment):
                 continue
-            dest = (p.parent / rel).resolve()
+            dest = (p.parent / rel).resolve() if rel else p
             if not dest.exists():
                 raise ValueError(f'Broken relative link: {p.relative_to(root)} -> {rel}')
             if dest.is_relative_to(root) and 'history' in dest.relative_to(root).parts:
                 raise ValueError('Active document routes into history: ' + str(p))
+            if fragment and dest.suffix == '.md' and dest.is_relative_to(root):
+                if dest not in anchor_cache:
+                    anchor_cache[dest] = markdown_anchors(dest)
+                if unquote(fragment) not in anchor_cache[dest]:
+                    raise ValueError(f'Broken section link: {p.relative_to(root)} -> {target}')
             links += 1
     if any((root / 'skills').glob('*/knowledge.json')) and not (root / 'catalog/taxonomy.json').is_file():
         raise ValueError('Knowledge manifests require catalog/taxonomy.json')

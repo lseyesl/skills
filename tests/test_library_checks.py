@@ -25,6 +25,14 @@ class LibraryChecks(unittest.TestCase):
         self.registry = {'schema_version': 1, 'skills': {'example': {'directory': 'skills/example', 'requires': [], 'optional': []}}}
         self.save()
 
+    def test_section_links(self):
+        page = self.root / 'index.md'
+        page.write_text(page.read_text() + '## 视觉 profile\n[ok](#视觉-profile)\n')
+        check.validate_library(self.root)
+        page.write_text(page.read_text() + '[bad](#视觉%20profile)\n')
+        with self.assertRaisesRegex(ValueError, 'Broken section link'):
+            check.validate_library(self.root)
+
     def save(self):
         (self.root / 'skills.json').write_text(json.dumps(self.registry), encoding='utf-8')
 

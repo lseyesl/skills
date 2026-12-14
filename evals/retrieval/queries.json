@@ -2,6 +2,13 @@
   "schema_version": 1,
   "note": "Curated seed cases; test split is held aside by convention, not an independently collected blind benchmark.",
   "queries": [
+    {"id": "uv-planning", "query": "UV 接缝", "expected": ["blender.uv-and-texture-baking"], "require_top1": true, "split": "dev"},
+    {"id": "normal-seam", "query": "法线贴图接缝", "expected": ["blender.normal-bake-repair"], "require_top1": true, "split": "dev"},
+    {"id": "obsidian-explicit-read-only", "query": "不要写入，只查一下知识库", "expected": ["query-obsidian.overview"], "require_top1": true, "split": "dev"},
+    {"id": "motion-review-only", "query": "只评价动作节奏", "expected": ["animation-principles.overview"], "require_top1": true, "split": "dev"},
+    {"id": "continuous-action-repair", "query": "修复动作连贯性", "expected": ["continuous-action.overview"], "require_top1": true, "split": "dev"},
+    {"id": "knowledge-query", "query": "查一下知识库", "expected": ["query-obsidian.overview"], "require_top1": true, "split": "dev"},
+    {"id": "knowledge-write", "query": "把文章保存到我的知识库", "expected": ["distill-to-obsidian.overview"], "require_top1": true, "split": "dev"},
     {
       "id": "feedback-without-location",
       "query": "这里不对，帮我找一下原因",

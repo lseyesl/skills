@@ -14,13 +14,14 @@
         "动作参考",
         "关键帧",
         "连续动作",
-        "非等间隔帧时长"
+        "非等间隔帧时长",
+        "修复动作连贯性"
       ],
       "applies_when": [
-        "用户目标符合本 Skill 的入口描述"
+        "基于 A.blend 动作库生成或修复连续动作序列"
       ],
       "exclude_when": [
-        "不满足 SKILL.md 的触发条件"
+        "只评价动画节奏与姿势"
       ],
       "required_facts": [],
       "requires": [],
@@ -42,10 +43,10 @@
         "blender action library"
       ],
       "applies_when": [
-        "当实际资产符合指南描述的任务和前提条件时，查阅本指南。"
+        "读取 A.blend 动作阶段、渲染参考帧或重建动作库"
       ],
       "exclude_when": [
-        "检索词命中后，仍须核实指南是否支持所需操作。"
+        "只对外部动画提出节奏意见"
       ],
       "required_facts": [],
       "requires": [],

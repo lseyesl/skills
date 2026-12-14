@@ -1,4 +1,4 @@
 interface:
   display_name: "皮影角色拆件"
-  short_description: "按目标动作拆分皮影组件，在 Blender 刚性绑定试动，再补全隐藏结构并验收"
-  default_prompt: "使用 $shadow-puppet-part-splitter 将这张参考图拆成可组装、可活动的透明组件，并给出验证结果。"
+  short_description: "按目标动作选择整体、分件或替换姿态，连续试动并验收"
+  default_prompt: "使用 $shadow-puppet-part-splitter 按目标动作制作可重用素材和动作数据，交付连续预览及接触、遮挡检查。按项目后端执行，未指定后端时可先用二维预览。"

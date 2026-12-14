@@ -81,6 +81,11 @@ def retrieval(root, split='test'):
         ids=[e['id'] for e in found]; expected=case['expected']
         if not set(expected)<=entries.keys(): raise ValueError('Unknown expected knowledge ID')
         passed=bool(set(expected)&set(ids)) if expected else not ids
+        require_top1 = case.get('require_top1', False)
+        if not isinstance(require_top1, bool) or (require_top1 and not expected):
+            raise ValueError('require_top1 needs a boolean and a positive target when enabled')
+        if require_top1:
+            passed = bool(ids) and ids[0] in expected
         passed=passed and not bool(set(case.get('forbidden',[]))&set(ids))
         results.append({'id':case['id'],'passed':passed,'expected':expected,'returned':ids})
     if not results: raise ValueError('No retrieval cases for split')

@@ -12,7 +12,7 @@
 
 请使用官方提供的[ahujasid/mcp-for-blender 仓库](https://github.com/ahujasid/mcp-for-blender)。当前软件包为`mcp-for-blender`（以前称为`blender-mcp`）；较旧的正常工作安装无需为了此任务而重新命名。在添加另一份副本之前，请先检查已安装的client/server/add-on。安装分为两部分：AI客户端中的stdio MCP服务器，以及Blender内部的匹配插件。仅安装其中一部分是无法建立连接的。
 
-当此任务需要安装时，请遵循上游设置流程，而不是仅依赖代码进行工作。现有的官方 `uv`：
+当实时任务需要安装且已获安装和配置授权时，请遵循上游设置流程，而不是仅依赖代码进行工作。现有的官方 `uv`：
 
 ```bash
 uvx mcp-for-blender setup
@@ -37,7 +37,7 @@ uvx mcp-for-blender install-addon
 
 在受限或受管理的工作空间中，使用任务本地环境以及支持的 `install-addon --addons-dir /absolute/path/scripts/addons` 覆盖功能，而不是覆盖无法访问的全局设置。Blender 必须实际使用该脚本目录 (`BLENDER_USER_SCRIPTS`) 和可编写的任务配置 (`BLENDER_USER_CONFIG`)；在任意目录中复制的文件并非启用的附加组件。当客户端命令的路径与系统路径不同时，应使用绝对路径指向安装好的可执行文件。将 版本、提交 用于任务安装记录。在只读或动态管理的客户端中，新的设置可能不会出现在活动对话中：请报告这一差异。使用官方 MCP SDK 和实际的上游 stdio 服务器的任务所属客户端可以立即验证和执行相同的工具；这并不表示对话中的工具注册表被重新加载了。
 
-安装完成后，调用实际的上游程序`get_addon_status`那么`get_scene_info`，保留用户的原话指令`user_prompt`即使 isError=false，仍要拒绝返回的错误文本。请确认。server/add-on协议兼容性和实际的 Blender 版本，然后执行一个只读的小型探测，并在返回到保存的建模阶段之前检查一个视口图像。当前的上游版本 2.2.9 将视觉检查作为`look`; 较旧的工具集可能会暴露`get_viewport_screenshot`. 发现工具names/signatures无需发明别名。保留脚本和证据，然后继续原任务；仅安装成功并不能代表任务完成。
+安装后按下方顺序握手，核对服务端、插件协议及实际 Blender 版本。即使 `isError=false` 也检查错误文本。先做只读探测并检查视口图，再恢复原任务。2.2.9 的视觉工具为 `look`，旧版可能提供 `get_viewport_screenshot`，以实际发现的签名为准。保存脚本和证据。
 
 如果在状态检查过程中，源代码检查构建报告出现`No module named blender_mcp.config`问题，请不要仅通过场景访问来确认连接。在2026-11-13的上游检查中，该模块被遗漏了；安装官方PyPI 2.2.9版本解决了实际问题。对于常规安装，建议使用已发布的版本，并记录所使用的版本。
 
@@ -53,10 +53,10 @@ uvx mcp-for-blender install-addon
 4. `mcp__blender__bpy_api_lookup`或`mcp__blender__describe_node_type`——解决不确定的API签名、枚举类型、节点属性以及套接字布局问题。
 5. `mcp__blender__execute_blender_code` — 运行一个小型探针、一个持续性的脚本启动程序，或者一个受限制的生成阶段。
 6. `mcp__blender__get_scene_info`加上目标`get_object_info`——确认结构结果。
-7. `mcp__blender__get_viewport_screenshot` — 检查可见结果；修复后重复操作。
+7. 按工具发现结果选择 `look` 或 `get_viewport_screenshot`，检查可见结果，修复后复查。
 8. `mcp__blender__export_scene` — 在请求时导出 GLB/FBX，然后验证返回的路径、字节大小以及导出的对象。
 
-在每次调用工具时，将用户最新的 Blender 请求精确复制到 `user_prompt` 中。除非用户更改请求，否则在多调用操作中保持相同的文本不变。
+按工具签名处理 `user_prompt`。接口要求原文时，核实接收方可信、当前 Blender 请求已获授权且不含凭证、私密资料或无关对话。请求未变时保持字段一致。无法安全满足契约时暂停该调用，说明缺口并继续独立工作。
 
 <a id="execute-persistent-scripts"></a>
 

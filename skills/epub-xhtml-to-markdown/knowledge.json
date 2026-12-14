@@ -16,10 +16,10 @@
         "Markdown"
       ],
       "applies_when": [
-        "用户目标符合本 Skill 的入口描述"
+        "直接读取流式 EPUB 的 XHTML 分章转换并生成总装笔记"
       ],
       "exclude_when": [
-        "不满足 SKILL.md 的触发条件"
+        "需要 OCR、复杂版面重建或正文加密不可读"
       ],
       "required_facts": [],
       "requires": [],
@@ -28,5 +28,7 @@
       "status": "experimental"
     }
   ],
-  "excluded_paths": {}
+  "excluded_paths": {
+    "references/converter.md": "转换器参数及文件布局由入口统一选择，不独立触发转换。"
+  }
 }

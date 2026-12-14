@@ -88,16 +88,4 @@
 
 Skill 主分组见 [机器分类](catalog/taxonomy.json)，每个 Skill 的 knowledge.json 按任务、对象、症状及适用条件索引知识。源码查询：`python tools/knowledge.py search "握拳塌陷" --task repair --subject hand`。结果列出匹配依据、排除条件和缺失事实；必须核对正文后执行。组织规则见 [架构](docs/skill-architecture.md)。
 
-Blender 内新增的网格恢复/数据迁移、关节修正、法线烘焙/布料诊断及 glTF 验证/优化流程继续由 blender-python-modeling 一个入口组织，按 [知识索引](skills/blender-python-modeling/knowledge.json) 加载。
-
-图片到可用模型的执行路径补充 [空任务场景与隔离交付](skills/blender-python-modeling/references/production-workspace.md)、[容器/连接诊断修复](skills/blender-python-modeling/references/procedures/modeling/containers-and-connections.md) 和 [用途分级验收](skills/blender-python-modeling/references/acceptance/usable-asset.md)；角色拟合、持久绑定与动画交付分别检查，不以静态外观代替可用性。
-
-透明分件起薄片或软饰件见[二维分件转 3D 道具](skills/blender-python-modeling/references/procedures/modeling/inflate-parts.md)，包含灯环握持与摆动检查。
-
-参考图未显示的结构默认按对象的解剖、材料或装配关系补全，粗模换角检查，用户指定的特殊构造按其范围处理。见[隐藏结构补全](skills/blender-python-modeling/references/reference-image-analysis.md#complete-hidden-structure)。
-
-新建完整人形角色从 Human Base Meshes 身体底模拟合。用 Snow、Rain 对照手部结构和形变，用 Ellie 核对姿势与表情。见[四套 Blender 角色参考资产](skills/blender-python-modeling/references/procedures/characters/character-references.md)。
-
-角色整模中的独立手指按[手部制作](skills/blender-python-modeling/references/procedures/characters/hand-construction.md)摆放指根与指节，可从 Snow 独立手部蓝本复用布线和手势。静止时已堆叠的手按[手部姿势验收](skills/blender-python-modeling/references/acceptance/hand-poses.md)区分遮挡、接触与穿入。
-
-复杂 Blender 建模的方法选择、基础形体检查与细化前置条件见 [blockout 流程](skills/blender-python-modeling/references/procedures/modeling/blockout-and-refinement.md)；允许盒式建模和已有资产复用，保持单一 Blender Skill 入口。
+Blender 的网格恢复、角色与手部、粗模、分件转立体道具、绑定、烘焙、实时优化及交付验收统一从[知识索引](skills/blender-python-modeling/knowledge.json)定位。图片建模与返修见[分阶段要求](skills/blender-python-modeling/references/modeling-stages.md)，按任务查阅对应流程与验收条件。

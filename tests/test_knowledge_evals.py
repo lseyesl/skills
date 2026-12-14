@@ -17,6 +17,24 @@ class KnowledgeTests(unittest.TestCase):
     def test_catalog_and_retrieval(self):
         self.assertGreater(validate_catalog(ROOT)['entries'],12)
         for split in ('dev','test'):self.assertTrue(retrieval(ROOT,split)['passed'])
+    def test_retrieval_top1_is_opt_in(self):
+        from unittest.mock import patch
+        case = dict(id='rank', split='dev', query='q', expected=['target'])
+        found = [{'id': 'other'}, {'id': 'target'}]
+        with patch('run_evals.read', return_value={'queries': [case]}), \
+             patch('run_evals.load_catalog', return_value={'target': {}, 'other': {}}), \
+             patch('run_evals.search', return_value=found):
+            self.assertTrue(retrieval(ROOT, 'dev')['passed'])
+            case['require_top1'] = True
+            self.assertFalse(retrieval(ROOT, 'dev')['passed'])
+            found.reverse()
+            self.assertTrue(retrieval(ROOT, 'dev')['passed'])
+            case['forbidden'] = ['other']
+            self.assertFalse(retrieval(ROOT, 'dev')['passed'])
+            case['require_top1'] = 'false'
+            with self.assertRaises(ValueError):
+                retrieval(ROOT, 'dev')
+
     def test_missing_facts_and_hard_exclusion(self):
         entries=load_catalog(ROOT/'skills')
         hit=search(entries,'握拳塌陷','repair','hand')[0]

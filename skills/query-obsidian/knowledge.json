@@ -14,13 +14,14 @@
         "Obsidian",
         "知识检索",
         "笔记查询",
-        "逐节证据引用"
+        "逐节证据引用",
+        "查一下知识库"
       ],
       "applies_when": [
-        "用户目标符合本 Skill 的入口描述"
+        "基于已有笔记查询并引用证据"
       ],
       "exclude_when": [
-        "不满足 SKILL.md 的触发条件"
+        "单纯写入、普通代码搜索或外部调研"
       ],
       "required_facts": [],
       "requires": [],
@@ -42,10 +43,10 @@
         "vault locations"
       ],
       "applies_when": [
-        "当实际资产符合指南描述的任务和前提条件时，查阅本指南。"
+        "未指定目标且设备环境变量未设置时查找候选笔记库"
       ],
       "exclude_when": [
-        "检索词命中后，仍须核实指南是否支持所需操作。"
+        "已给定任务路径或隔离测试候选列表"
       ],
       "required_facts": [],
       "requires": [],
@@ -54,5 +55,7 @@
       "status": "experimental"
     }
   ],
-  "excluded_paths": {}
+  "excluded_paths": {
+    "references/retrieval.md": "查询入口下的关键词选择、来源回退和引用范例，不单独触发查询。"
+  }
 }

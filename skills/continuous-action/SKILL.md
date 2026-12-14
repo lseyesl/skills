@@ -7,7 +7,7 @@ description: "使用随附的 Blender 动作库 A.blend 生成连续角色动作
 
 # 连续角色动作
 
-`assets/A.blend` 是唯一动作来源。**每次执行任务都要读取[动作目录](assets/A.catalog.json)**，取得可用动作 ID、帧范围、循环提示、已审查的动作阶段及来源元数据。不要在本文缓存或枚举动作 ID。仅重建 A 时才需要源 FBX 文件；日常生成直接使用随附的 blend 文件。
+`assets/A.blend` 是唯一动作来源。选择、生成或修复动作序列时核对当前[动作目录](assets/A.catalog.json)，取得可用动作 ID、帧范围、循环提示、已审查的动作阶段及来源元数据。不要在本文缓存或枚举动作 ID。仅重建 A 时才需要源 FBX 文件；日常生成直接使用随附的 blend 文件。
 
 <a id="workflow"></a>
 

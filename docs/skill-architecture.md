@@ -1,8 +1,10 @@
 # Skill 与知识组织
 
-Skill 是稳定的能力入口。先查 index.md 和现有能力；对象、症状、风格、导出目标优先归入已有 Skill 的知识或处理方案。仅在工具环境、输入输出和工作流程具有独立边界时新增 Skill，并记录已有入口不能承载的原因。
+Skill 是稳定的能力入口。已知技能时直接读入口，需要选择能力时查 index.md 和现有能力；对象、症状、风格、导出目标优先归入已有 Skill 的知识或处理方案。仅在工具环境、输入输出和工作流程具有独立边界时新增 Skill，并记录已有入口不能承载的原因。
 
 skills.json 只管理安装依赖；catalog/taxonomy.json 为每个 Skill 指定唯一主分组；各 Skill 的 knowledge.json 保存知识选择信息，正文保留在原文件。index.md 是人工入口。制作项目 routes.json 继续只管制作路由，不承担全库检索。
+
+检索按 title、aliases、subjects 和正文标题计算候选排名，任务与现场事实可限制范围。否定表达和授权由执行者核对。明确要求首选命中的开发用例设置 `require_top1: true`，其余保留前五命中或空结果判定。
 
 知识 ID 稳定，不随文件移动改变。kind 为 overview/knowledge/procedure/acceptance/style；tasks 使用查询工具的受控集合；subjects 为领域标签。aliases 收录中英文症状与术语。applies_when/exclude_when 是必须人工核对的条件，conditions 是可用现场事实作硬过滤的键值条件。required_facts 缺失时返回待检查项，不能把搜索命中当成执行许可。
 

@@ -1,6 +1,6 @@
 ---
 name: ancient-tales-pipeline
-description: 为 ancient-tales 项目解析并锁定共享 Skill 依赖，安全安装固定版本，以及上传、恢复、校验 HF 制作资产；不执行故事创作或自动批准资源。
+description: 为制作项目锁定、安装和检查固定版本的共享技能，或在启用 HF 的制作项目中管理资产。浮动检出遵循消费项目入口。不负责创作和批准。
 ---
 
 # 项目依赖与资产
@@ -11,7 +11,7 @@ description: 为 ancient-tales 项目解析并锁定共享 Skill 依赖，安全
 
 ## Skill 锁定与安装
 
-入口是本技能 `scripts/runtime.py`；已有项目可通过自己的 `tools/manage.py` 转发。首次安装示例：
+入口是本技能 `scripts/runtime.py`；已有项目可通过自己的 `tools/manage.py` 转发。以下命令适用于固定版本。浮动检出使用消费项目的接入与检查命令，不主动改为固定锁。首次固定安装示例：
 
 ```powershell
 python <skill-dir>/scripts/runtime.py skills update --project <project> --source <skills-repo> --skill ancient-tales-production
@@ -27,6 +27,8 @@ python <skill-dir>/scripts/runtime.py skills check --project <project>
 - Skill 库的图片、动作库和其他媒体完整保留在自身 Git；Obsidian 也仅使用自身 Git。二者禁止纳入 HF 同步。
 
 ## 制作资产
+
+上传、移除引用或覆盖文件前核对目标、范围及用户授权。启用配置本身不授予发布权限。
 
 同一次 push 前，index 与 forget 在已有待推送清单上累积。再次 index 会跳过本轮已明确移除的路径。
 

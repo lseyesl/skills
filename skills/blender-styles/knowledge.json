@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "blender-styles.overview",
+      "title": "Blender 风格选择",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "黏土",
+        "橡皮泥",
+        "clay",
+        "风格",
+        "小样配方复用"
+      ],
+      "applies_when": [
+        "选择、混合或审查 Blender 造型、材质与灯光风格"
+      ],
+      "exclude_when": [
+        "无风格目标的程序排错"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "style.soft-clay",
+      "title": "柔和黏土",
+      "entry": "styles/soft-clay/STYLE.md",
+      "kind": "style",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "style"
+      ],
+      "aliases": [
+        "柔和黏土",
+        "soft-clay"
+      ],
+      "applies_when": [
+        "已选择此风格或其某一表现层"
+      ],
+      "exclude_when": [
+        "纯二维任务"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "style.handmade-plasticine",
+      "title": "手捏橡皮泥",
+      "entry": "styles/handmade-plasticine/STYLE.md",
+      "kind": "style",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "style"
+      ],
+      "aliases": [
+        "手捏橡皮泥",
+        "handmade-plasticine",
+        "分部位定格节奏"
+      ],
+      "applies_when": [
+        "已选择此风格或其某一表现层"
+      ],
+      "exclude_when": [
+        "纯二维任务"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "style.papercraft",
+      "title": "折面纸塑与立体纸景",
+      "entry": "styles/papercraft/STYLE.md",
+      "kind": "style",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "style"
+      ],
+      "aliases": [
+        "纸艺",
+        "折纸角色",
+        "灰模与纸面材质对照",
+        "立体书",
+        "papercraft",
+        "pop-up paper"
+      ],
+      "applies_when": [
+        "已选择此风格或其某一表现层"
+      ],
+      "exclude_when": [
+        "纯二维任务"
+      ],
+      "required_facts": [
+        "纸件构造、控制视图和目标镜头"
+      ],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.b397f4351068",
+      "title": "共用风格流程与验收",
+      "entry": "references/workflow-and-review.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "同机位分层诊断",
+        "分阶段美术审核",
+        "三图定位美术偏差",
+        "共用风格流程与验收",
+        "整场美术方向",
+        "独立美术评审",
+        "分阶段美术审核标准",
+        "跨镜风格一致性",
+        "统一颜色角色与风格色板",
+        "workflow and review",
+        "同一动作的风格对照",
+        "跨媒介肢体表演",
+        "跨风格造型与材料辨认",
+        "风格配方与观感验收"
+      ],
+      "applies_when": [
+        "日常对照渲染，正式送审或需独立判断时按交付阶段评审",
+        "选取或组合 Blender 风格并安排样品与验收"
+      ],
+      "exclude_when": [
+        "无风格目标的通用场景诊断"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.f4f392abc4c8",
+      "title": "结构与制作痕迹",
+      "entry": "styles/handmade-plasticine/references/construction.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "结构与制作痕迹",
+        "construction"
+      ],
+      "applies_when": [
+        "为手捏橡皮泥造型设计基形、接缝与手工痕迹"
+      ],
+      "exclude_when": [
+        "只调整微缩灯光或纸材折线"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.a50949e2ddf4",
+      "title": "材质、表面与灯光",
+      "entry": "styles/handmade-plasticine/references/materials-and-lighting.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "材质、表面与灯光",
+        "materials and lighting"
+      ],
+      "applies_when": [
+        "表现手捏橡皮泥的指纹、抹痕、混色及照明响应"
+      ],
+      "exclude_when": [
+        "只设计角色运动节拍"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.9af0b1e617be",
+      "title": "局部校准与验收",
+      "entry": "styles/handmade-plasticine/references/review-and-calibration.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "局部校准与验收",
+        "review and calibration"
+      ],
+      "applies_when": [
+        "用局部试样与成品画面对照手捏橡皮泥质感"
+      ],
+      "exclude_when": [
+        "仅核对导出文件格式"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.95318fc55895",
+      "title": "黏土动画与节奏",
+      "entry": "styles/soft-clay/references/animation.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Clay animation and timing",
+        "animation"
+      ],
+      "applies_when": [
+        "设计柔和黏土动画的停格、姿势频率、循环或形变"
+      ],
+      "exclude_when": [
+        "仅交付静态黏土图"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.d55813343336",
+      "title": "微缩场景的布光与镜头",
+      "entry": "styles/soft-clay/references/lighting.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Miniature lighting and camera",
+        "lighting"
+      ],
+      "applies_when": [
+        "确定柔和黏土微缩摄影的光源尺度、柔度与镜头"
+      ],
+      "exclude_when": [
+        "只改模型拓扑"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.5b2e8ba96380",
+      "title": "黏土着色与配色",
+      "entry": "styles/soft-clay/references/materials.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Clay shader and palette",
+        "materials"
+      ],
+      "applies_when": [
+        "配置柔和黏土材质的配色、节点和分配方式"
+      ],
+      "exclude_when": [
+        "目标为真实纸纤维或金属反射"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.55ff52762cb6",
+      "title": "柔和低多边形建模",
+      "entry": "styles/soft-clay/references/modeling.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Soft low-poly modeling",
+        "modeling"
+      ],
+      "applies_when": [
+        "用柔和低多边形轮廓搭建静态或可变形黏土资产"
+      ],
+      "exclude_when": [
+        "只校准渲染分辨率或帧范围"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.f3b5a28766c5",
+      "title": "脚本验证与视觉验收",
+      "entry": "styles/soft-clay/references/quality-check.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Executable and visual acceptance",
+        "quality check"
+      ],
+      "applies_when": [
+        "核验柔和黏土资产的脚本检查与实际画面效果"
+      ],
+      "exclude_when": [
+        "只规划尚未制作的镜头"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.641b45dea991",
+      "title": "渲染配置与批量交付",
+      "entry": "styles/soft-clay/references/rendering.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Render configuration and batch delivery",
+        "rendering"
+      ],
+      "applies_when": [
+        "配置柔和黏土场景的渲染硬件、帧范围、色彩与批量交付"
+      ],
+      "exclude_when": [
+        "只决定造型比例"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-styles.reference.45e1d2050869",
+      "title": "基础用法与跨项目复用",
+      "entry": "styles/soft-clay/references/usage.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Minimal usage and cross-project application",
+        "usage"
+      ],
+      "applies_when": [
+        "在独立场景或现有项目接入柔和黏土工具和运行示例"
+      ],
+      "exclude_when": [
+        "不采用该风格工具的设计讨论"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "query_exclusions": [
+    "wheel event",
+    "onwheel",
+    "浏览器滚轮",
+    "鼠标滚轮",
+    "Blender crashes",
+    "Blender installation",
+    "Blender install",
+    "启动崩溃",
+    "安装失败"
+  ],
+  "excluded_paths": {
+    "references/migration-validation.md": "Historical measurement or migration evidence; not an execution guide.",
+    "references/migration.md": "Historical measurement or migration evidence; not an execution guide.",
+    "styles/soft-clay/references/test-results.md": "Historical measurement or migration evidence; not an execution guide."
+  },
+  "context_exclusions": [
+    "React",
+    "JavaScript"
+  ],
+  "domain_terms": [
+    "Blender",
+    "bpy",
+    "GLB",
+    "glTF",
+    "FBX",
+    "建模",
+    "三维模型"
+  ]
+}

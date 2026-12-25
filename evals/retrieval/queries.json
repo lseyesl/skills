@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "note": "Curated seed cases; test split is held aside by convention, not an independently collected blind benchmark.",
+  "queries": [
+    {"id": "dk-views", "query": "三视图做可换装模型，用 DollKit", "task": "create", "expected": ["blender.dollkit"], "require_top1": true, "split": "dev"},
+    {"id": "dk-host", "query": "角色建模方案选择，GNM 与 DollKit 分工", "task": "create", "expected": ["blender.character-method-selection"], "require_top1": true, "split": "dev"},
+    {"id": "dk-reread", "query": "DollKit 动态衣层深穿透", "task": "inspect", "expected": ["blender.acceptance.dollkit"], "require_top1": true, "split": "dev"},
+    {"id": "dk-retarget", "query": "可换装宿主动作映射", "task": "animate", "expected": ["continuous-action.retargeting"], "require_top1": true, "split": "dev"},
+    {"id": "dk-performance", "query": "换装表演复核", "task": "inspect", "expected": ["animation-principles.shot-review"], "require_top1": true, "split": "dev"},
+    {"id": "dk-cut", "query": "三维角色分镜覆盖", "task": "produce", "expected": ["film-directing.staging-and-coverage"], "require_top1": true, "split": "dev"},
+    {"id": "dk-evidence", "query": "三维角色逐镜复测", "task": "inspect", "expected": ["ancient-tales-production.shot-evidence"], "require_top1": true, "split": "dev"},
+    {"id": "tree-style", "query": "中模半写实半国画的松树枝干和垂柳树冠", "task": "create", "expected": ["blender.stylized-trees"], "require_top1": true, "split": "dev"},
+    {"id": "tree-lod", "query": "树木 LOD 与树木预烘焙", "task": "optimize", "expected": ["blender.stylized-trees"], "require_top1": true, "split": "dev"},
+    {"id": "tree-wind", "query": "树叶风动时柳丝断开", "task": "repair", "expected": ["blender.stylized-trees"], "require_top1": true, "split": "dev"},
+    {"id": "tree-town", "query": "树冠穿屋，风动遮挡路标", "task": "repair", "expected": ["level-design.art"], "require_top1": true, "split": "dev"},
+    {"id": "modeling-input-text", "query": "纯提示词建模，不使用图片参考", "task": "create", "expected": ["blender.modeling-inputs"], "require_top1": true, "split": "dev"},
+    {"id": "modeling-input-mesh", "query": "根据 GLB 修改衣服", "task": "repair", "expected": ["blender.modeling-inputs"], "require_top1": true, "split": "dev"},
+    {"id": "modeling-input-mix", "query": "混合输入，网格截面拟合和图片还原建模", "task": "repair", "expected": ["blender.modeling-inputs"], "require_top1": true, "split": "dev"},
+    {"id": "animation-shot-evidence", "query": "镜头证据失效", "task": "inspect", "expected": ["ancient-tales-production.shot-evidence"], "require_top1": true, "split": "dev"},
+    {"id": "animation-edit-timeline", "query": "剪辑裁掉交接瞬间", "task": "produce", "expected": ["film-directing.edit-timeline"], "require_top1": true, "split": "dev"},
+    {"id": "animation-retargeting", "query": "短腿角色动作重定向", "task": "animate", "expected": ["continuous-action.retargeting"], "require_top1": true, "split": "dev"},
+    {"id": "animation-shot-checks", "query": "移动平台脚滑", "task": "animate", "expected": ["blender-python-modeling.shot-checks"], "require_top1": true, "split": "dev"},
+    {"id":"level-design-door-restore","query":"开门后读档追兵卡住","task":"repair","expected":["level-design.doors"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-motion","query":"开门动画","task":"repair","expected":["level-design.doors"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-recover","query":"恢复与死局","task":"repair","expected":["level-design.doors"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-shadow","query":"阴影闪烁","task":"repair","expected":["level-design.book-light"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-arrival","query":"终点误差","task":"repair","expected":["level-design.book-logic"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-reload","query":"读档","task":"repair","expected":["level-design.doors"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-nav","query":"NavigationRegion3D","task":"repair","expected":["level-design.godot"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-doorpath","query":"门与寻路","task":"repair","expected":["level-design.doors"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-grant","query":"重复奖励","task":"repair","expected":["level-design.events"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-cull","query":"遮挡剔除","task":"repair","expected":["level-design.book-environment"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-metrics-space","query":"门洞净宽","task":"query","expected":["level-design.metrics-space"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-metrics-classic","query":"Quake 1 碰撞高度","task":"query","expected":["level-design.metrics-classic"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-metrics-systems","query":"帧时间预算","task":"query","expected":["level-design.metrics-systems"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-book-light","query":"D6 布光","task":"query","expected":["level-design.book-light"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-book-culture","query":"零输入关卡","task":"query","expected":["level-design.book-culture"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-book-studies","query":"不死镇","task":"query","expected":["level-design.book-studies"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-book-resources","query":"FGD 实体定义","task":"query","expected":["level-design.book-resources"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-book-exercises","query":"现代潜行练习","task":"query","expected":["level-design.book-exercises"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-layout","query":"关卡白盒","task":"inspect","expected":["level-design.book-mass"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-events","query":"钥匙门软锁","task":"inspect","expected":["level-design.events"],"require_top1":true,"split":"dev"},
+    {"id":"level-design-review","query":"关卡试玩","task":"inspect","expected":["level-design.review"],"require_top1":true,"split":"dev"},
+    {"id": "head-integration-hairline", "query": "抬头时发际线漏底，能看到背景", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-tone", "query": "头颈色差很明显，脖子有一圈暗边", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-collision", "query": "低头张嘴时下巴穿插，颈部动态自交", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-weld", "query": "把表情头和身体焊接成一体，保留所有形态键", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-ears", "query": "换头后多了一对耳朵，颈部也有两层", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-turn", "query": "转头时脖子裂开，静止时看不出来", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-nape", "query": "脖子后颈还有一块突出", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-neck", "query": "为什么脖子是黑色的", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-brows", "query": "眉毛胡子的颜色还是有色差", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-hair", "query": "发髻下面的束带被遮住了", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-integration-width", "query": "换头后脸有点胖", "task": "repair", "expected": ["blender.head-integration"], "require_top1": true, "split": "dev"},
+    {"id": "head-reference-front", "query": "独立头部参考图", "task": "create", "expected": ["concept.head-closeups"], "require_top1": true, "split": "dev"},
+    {"id": "head-reference-face", "query": "生成面部特写", "task": "create", "expected": ["concept.head-closeups"], "require_top1": true, "split": "dev"},
+    {"id": "head-reference-detail", "query": "全身图五官看不清", "task": "repair", "expected": ["blender.reference-preparation"], "require_top1": true, "split": "dev"},
+    {"id": "head-reference-prep", "query": "头部参考检查", "task": "inspect", "expected": ["blender.reference-preparation"], "require_top1": true, "split": "dev"},
+    {"id": "paper-outfit", "query": "给已有角色制作交领宽袖褶裙和纸模绣鞋", "task": "create", "expected": ["blender.wardrobe"], "require_top1": true, "split": "dev"},
+    {"id": "face-route-photo", "query": "脸型和照片差很多", "task": "repair", "expected": ["blender.gnm-parameters"], "require_top1": true, "split": "dev"},
+    {"id": "face-route-likeness", "query": "脸型和参考图不匹配", "task": "repair", "expected": ["blender.gnm-parameters"], "require_top1": true, "split": "dev"},
+    {"id": "face-route-base", "query": "基模捏脸后还是不像参考图", "task": "repair", "expected": ["blender.gnm-parameters"], "require_top1": true, "split": "dev"},
+    {"id": "face-route-sliders", "query": "调完五官还是不像原图", "task": "repair", "expected": ["blender.gnm-parameters"], "require_top1": true, "split": "dev"},
+    {"id": "face-route-whole", "query": "整身角色头部拟合", "task": "create", "expected": ["blender.character-references"], "require_top1": true, "split": "dev"},
+    {"id": "face-route-body", "query": "用 GNM 生成全身角色", "task": "create", "expected": ["blender.character-references"], "require_top1": true, "split": "dev"},
+    {"id": "gnm-vr-optimize", "query": "VR 手部提取后如何给手部减面合批", "task": "optimize", "subject": "hand", "expected": ["blender.gnm-vr-hands"], "require_top1": true, "split": "dev"},
+    {"id": "gnm-vr-repair", "query": "第一人称袖管和握铃虎口黑线", "task": "repair", "subject": "hand", "expected": ["blender.gnm-vr-hands"], "require_top1": true, "split": "dev"},
+    {"id": "gnm-triposg-create", "query": "GNM 做 Q 版身体，用 TripoSG 生成衣服和头发", "task": "create", "subject": "character", "expected": ["blender.gnm-triposg"], "require_top1": true, "split": "dev"},
+    {"id": "gnm-triposg-fragments", "query": "TripoSG 衣服碎成很多块", "task": "repair", "expected": ["blender.gnm-triposg"], "require_top1": true, "split": "dev"},
+    {"id": "gnm-triposg-sash", "query": "抬手带起腰带", "task": "animate", "expected": ["blender.gnm-triposg"], "require_top1": true, "split": "dev"},
+    {"id": "gnm-body-filtered-rig", "query": "GNM Body 原生绑定", "subject": "modeling", "task": "create", "expected": ["blender.character-references"], "require_top1": true, "split": "dev"},
+    {"id": "gnm-body-filtered-head", "query": "GNM Body 全身角色脸型和参考图不匹配", "subject": "head", "task": "repair", "expected": ["blender.character-references"], "require_top1": true, "split": "dev"},
+    {"id": "gnm-body-rig", "query": "GNM Body 原生绑定", "task": "create", "expected": ["blender.character-references"], "require_top1": true, "split": "dev"},
+    {"id": "face-route-review", "query": "五官白模", "task": "inspect", "expected": ["blender.facial-feature-fitting"], "require_top1": true, "split": "dev"},
+    {"id": "face-route-portrait", "query": "半写实人脸还原", "task": "create", "expected": ["blender.gnm-parameters"], "require_top1": true, "split": "dev"},
+    {"id": "uv-planning", "query": "UV 接缝", "expected": ["blender.uv-and-texture-baking"], "require_top1": true, "split": "dev"},
+    {"id": "normal-seam", "query": "法线贴图接缝", "expected": ["blender.normal-bake-repair"], "require_top1": true, "split": "dev"},
+    {"id": "obsidian-explicit-read-only", "query": "不要写入，只查一下知识库", "expected": ["query-obsidian.overview"], "require_top1": true, "split": "dev"},
+    {"id": "motion-review-only", "query": "只评价动作节奏", "expected": ["animation-principles.overview"], "require_top1": true, "split": "dev"},
+    {"id": "continuous-action-repair", "query": "修复动作连贯性", "expected": ["continuous-action.overview"], "require_top1": true, "split": "dev"},
+    {"id": "knowledge-query", "query": "查一下知识库", "expected": ["query-obsidian.overview"], "require_top1": true, "split": "dev"},
+    {"id": "knowledge-write", "query": "把文章保存到我的知识库", "expected": ["distill-to-obsidian.overview"], "require_top1": true, "split": "dev"},
+    {
+      "id": "feedback-without-location",
+      "query": "这里不对，帮我找一下原因",
+      "task": "inspect",
+      "expected": ["issue-resolution.overview"],
+      "split": "dev"
+    },
+    {
+      "id": "cross-domain-feedback",
+      "query": "遇到跨领域问题，怎样定位复现并验证修复",
+      "task": "repair",
+      "expected": ["issue-resolution.overview"],
+      "split": "dev"
+    },
+    {
+      "id": "directing-turning-point",
+      "query": "场景价值变化 潜台词排演 观众何时知道",
+      "task": "inspect",
+      "subject": "directing",
+      "expected": ["film-directing.scene-analysis"],
+      "split": "dev"
+    },
+    {
+      "id": "directing-camera-coverage",
+      "query": "三人视线轴 两机位覆盖 一镜到底还是分切",
+      "task": "produce",
+      "subject": "blocking",
+      "expected": ["film-directing.staging-and-coverage"],
+      "split": "dev"
+    },
+    {
+      "id": "directing-sound-edit",
+      "query": "声音先行 声桥与跳时 对照早切晚切",
+      "task": "inspect",
+      "subject": "sound",
+      "expected": ["film-directing.editing-and-sound"],
+      "split": "dev"
+    },
+    {
+      "id": "gnm-native-fit",
+      "query": "GNM 参数化拟合",
+      "task": "create",
+      "expected": [
+        "blender.gnm-parameters"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "head-gnm",
+      "query": "GNM Head",
+      "task": "create",
+      "expected": [
+        "blender.head-modeling"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "head-clay",
+      "query": "橡皮泥贴片五官",
+      "task": "create",
+      "expected": [
+        "blender.head-modeling"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "head-paper",
+      "query": "纸模人头折面",
+      "task": "create",
+      "expected": [
+        "blender.head-modeling"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "multiview-humanoid-pose",
+      "query": "类人 A pose",
+      "task": "create",
+      "expected": [
+        "concept-multiview-sheet.reference.688bc77c5aba"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "multiview-local-structure",
+      "query": "局部结构多视图",
+      "task": "create",
+      "expected": [
+        "concept-multiview-sheet.overview"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "multiview-separate-accessory",
+      "query": "大型配件独立多视图",
+      "task": "create",
+      "expected": [
+        "concept-multiview-sheet.overview"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "hand-zh",
+      "query": "握拳塌陷",
+      "task": "repair",
+      "expected": [
+        "blender.hand-deformation"
+      ],
+      "split": "test",
+      "subject": "hand"
+    },
+    {
+      "id": "hand-en",
+      "query": "finger collapse",
+      "task": "repair",
+      "expected": [
+        "blender.hand-deformation"
+      ],
+      "split": "test",
+      "subject": "hand"
+    },
+    {
+      "id": "hand-create",
+      "query": "人手",
+      "task": "create",
+      "expected": [
+        "blender.hand-construction"
+      ],
+      "split": "dev",
+      "subject": "hand"
+    },
+    {
+      "id": "rest-hand-overlap",
+      "query": "静止手指堆叠",
+      "task": "repair",
+      "expected": [
+        "blender.hand-construction"
+      ],
+      "split": "dev",
+      "subject": "hand"
+    },
+    {
+      "id": "wheel-zh",
+      "query": "车轮偏心",
+      "task": "repair",
+      "expected": [
+        "blender.wheel-motion"
+      ],
+      "split": "test",
+      "subject": "wheel"
+    },
+    {
+      "id": "wheel-en",
+      "query": "wheel wobble",
+      "task": "repair",
+      "expected": [
+        "blender.wheel-motion"
+      ],
+      "split": "test",
+      "subject": "wheel"
+    },
+    {
+      "id": "wheel-create",
+      "query": "汽车轮胎",
+      "task": "create",
+      "expected": [
+        "blender.wheel-construction"
+      ],
+      "split": "dev",
+      "subject": "wheel"
+    },
+    {
+      "id": "rig-zh",
+      "query": "骨骼蒙皮",
+      "task": "export",
+      "expected": [
+        "blender.rigging-and-skinning"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "rig-en",
+      "query": "skinning rig export",
+      "task": "export",
+      "expected": [
+        "blender.rigging-and-skinning"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "style",
+      "query": "手捏橡皮泥",
+      "task": "create",
+      "expected": [
+        "style.handmade-plasticine"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "document",
+      "query": "PDF OCR",
+      "task": "convert",
+      "expected": [
+        "pdf-epub-to-markdown.overview"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "knowledge",
+      "query": "Obsidian 笔记查询",
+      "task": "query",
+      "expected": [
+        "query-obsidian.overview"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "oos",
+      "query": "Kubernetes PostgreSQL",
+      "task": "repair",
+      "expected": [],
+      "split": "test"
+    },
+    {
+      "id": "wrong-subject",
+      "query": "握拳塌陷",
+      "task": "repair",
+      "expected": [],
+      "split": "test",
+      "subject": "wheel"
+    },
+    {
+      "id": "missing-asset",
+      "query": "握拳塌陷",
+      "task": "repair",
+      "expected": [],
+      "split": "test",
+      "subject": "hand",
+      "facts": {
+        "asset_exists": false
+      }
+    },
+    {
+      "id": "existing-cloth-en",
+      "query": "cloth collision penetrates mesh",
+      "task": "repair",
+      "expected": [
+        "blender.physics-and-simulation"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "existing-cloth-zh",
+      "query": "布料穿透",
+      "task": "repair",
+      "expected": [
+        "blender.cloth-collision-repair"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "existing-uv",
+      "query": "UV 接缝",
+      "task": "repair",
+      "expected": [
+        "blender.uv-and-texture-baking"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "mixed-target",
+      "query": "为 React 展示页面导出 Blender 角色 GLB",
+      "task": "export",
+      "expected": [
+        "blender.export-and-packaging"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "mesh-recovery",
+      "query": "生成模型重拓扑",
+      "task": "repair",
+      "expected": [
+        "blender.mesh-recovery"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "transfer-repair",
+      "query": "权重迁移",
+      "task": "repair",
+      "expected": [
+        "blender.data-transfer-repair"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "joint-correctives",
+      "query": "修正形态键",
+      "task": "repair",
+      "expected": [
+        "blender.joint-correctives"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "bake-repair",
+      "query": "法线贴图接缝",
+      "task": "repair",
+      "expected": [
+        "blender.normal-bake-repair"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "gltf-check",
+      "query": "GLB规范验证",
+      "task": "inspect",
+      "expected": [
+        "blender.gltf-validation"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "node-preservation",
+      "query": "保留节点优化",
+      "task": "optimize",
+      "expected": [
+        "blender.realtime-optimization"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "shot-transfer",
+      "query": "双人递信时看不清信交给了谁",
+      "task": "animate",
+      "expected": [
+        "animation-principles.shot-review"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "shot-orchestration",
+      "query": "多动作编排",
+      "task": "produce",
+      "expected": [
+        "animation-principles.shot-review"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "shot-cut",
+      "query": "切镜后认不出道具归属",
+      "task": "repair",
+      "expected": [
+        "animation-principles.shot-review"
+      ],
+      "split": "dev"
+    },
+    {"id": "cutout-role", "query": "二维角色拆件", "task": "animate", "expected": ["2d-cutout-animation.overview"], "require_top1": true, "split": "dev"},
+    {"id": "cutout-hanfu", "query": "汉服纸偶分层", "task": "animate", "expected": ["2d-cutout-animation.wardrobe"], "require_top1": true, "split": "dev"},
+    {
+      "id": "paper-turn",
+      "query": "多视角纸偶转身",
+      "task": "animate",
+      "expected": [
+        "2d-cutout-animation.multiview-cutout"
+      ],
+      "require_top1": true,
+      "split": "dev"
+    },
+    {
+      "id": "paper-gaits",
+      "query": "侧视纸偶走跑跳",
+      "task": "animate",
+      "expected": [
+        "2d-cutout-animation.multiview-cutout"
+      ],
+      "require_top1": true,
+      "split": "dev"
+    },
+    {
+      "id": "paper-coat",
+      "query": "纸偶转身时外衣没换面",
+      "task": "repair",
+      "expected": [
+        "2d-cutout-animation.multiview-cutout"
+      ],
+      "require_top1": true,
+      "split": "dev"
+    }
+  ]
+}

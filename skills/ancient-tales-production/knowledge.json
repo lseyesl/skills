@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "ancient-tales-production.shot-evidence",
+      "title": "镜头复测与输出核验",
+      "entry": "references/shot-evidence.md",
+      "kind": "procedure",
+      "tasks": [
+        "inspect",
+        "produce"
+      ],
+      "subjects": [
+        "shot-evidence"
+      ],
+      "aliases": [
+        "三维角色逐镜复测",
+        "镜头证据失效",
+        "成片实际解码帧数",
+        "渲染序列缺帧"
+      ],
+      "applies_when": [
+        "需要核对送审证据、输出范围或返修依赖"
+      ],
+      "exclude_when": [
+        "不代替批准或真实观众反馈"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.overview",
+      "title": "制作流程与交接",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "制作",
+        "交接",
+        "Gate",
+        "镜头预览执行",
+        "样片送审反馈"
+      ],
+      "applies_when": [
+        "推进或复审神话影片的调研、策划、剧本、镜头或交付"
+      ],
+      "exclude_when": [
+        "独立练习或单纯工具安装"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.f557b39bf9af",
+      "title": "交接校验与环境检查",
+      "entry": "references/交接校验与环境检查.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "交接校验与环境检查",
+        "交接校验与环境检查"
+      ],
+      "applies_when": [
+        "交接前核验最小输入、后端能力或 Gate 送审资料"
+      ],
+      "exclude_when": [
+        "仅创作独立资产且无项目交接"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.2087710ae3ef",
+      "title": "3D 纸模角色工作流",
+      "entry": "references/工作流-3D纸模角色.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "3D 纸模角色工作流",
+        "工作流 3D纸模角色"
+      ],
+      "applies_when": [
+        "按纸材、折面和覆片结构制作立体纸模角色"
+      ],
+      "exclude_when": [
+        "平面剪影或纯黏土角色"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.488ce02913eb",
+      "title": "中国神话视频全流程总控工作流",
+      "entry": "references/工作流-全流程总控.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频全流程总控工作流",
+        "工作流 全流程总控"
+      ],
+      "applies_when": [
+        "确定影片当前阶段、下一步、批准状态与总控记录"
+      ],
+      "exclude_when": [
+        "单项技术验证或局部资产试验"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.5d7f65d10651",
+      "title": "中国神话视频场景精灵动画工作流",
+      "entry": "references/工作流-场景精灵动画.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频场景精灵动画工作流",
+        "工作流 场景精灵动画"
+      ],
+      "applies_when": [
+        "评估精灵图路线或在场景中组织帧序列与镜头"
+      ],
+      "exclude_when": [
+        "仅处理骨骼动画且无需精灵图"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.dfdf744a8958",
+      "title": "中国神话视频多语言本地化工作流",
+      "entry": "references/工作流-多语言本地化.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频多语言本地化工作流",
+        "工作流 多语言本地化"
+      ],
+      "applies_when": [
+        "按正式源版本制作语言变体、配音或字幕交付"
+      ],
+      "exclude_when": [
+        "只改原版剧本且无语言版本需求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.dcf4e3ec3dd4",
+      "title": "中国神话视频导演工作流",
+      "entry": "references/工作流-导演.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频导演工作流",
+        "工作流 导演",
+        "导演思考方式",
+        "分镜铺垫与兑现"
+      ],
+      "applies_when": [
+        "在神话视频制作项目中准备正式导演母版，或按项目阶段复审镜头落地。"
+      ],
+      "exclude_when": [
+        "任务只需要独立短剧本转文字分镜与拍摄方案。"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.30e5efb3003e",
+      "title": "中国神话视频成片合成与质量检查工作流",
+      "entry": "references/工作流-成片合成与质量检查.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频成片合成与质量检查工作流",
+        "工作流 成片合成与质量检查"
+      ],
+      "applies_when": [
+        "汇合画面、声音与字幕并审核输出版本"
+      ],
+      "exclude_when": [
+        "尚在独立造型或剧情探索"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.640802d4a9f8",
+      "title": "中国神话视频皮影角色视觉定义工作流",
+      "entry": "references/工作流-皮影角色视觉定义.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频皮影角色视觉定义工作流",
+        "工作流 皮影角色视觉定义"
+      ],
+      "applies_when": [
+        "从参考片定义皮影人物外形、服饰或透光效果并做代表片段"
+      ],
+      "exclude_when": [
+        "只调整已有动作时间"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.faaaab9049a7",
+      "title": "中国神话视频神话调研工作流",
+      "entry": "references/工作流-神话调研.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频神话调研工作流",
+        "工作流 神话调研"
+      ],
+      "applies_when": [
+        "核实神话题材出处、版本分歧与创作推演边界"
+      ],
+      "exclude_when": [
+        "只进行既定故事的渲染或导出"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.25175f1855fc",
+      "title": "中国神话视频策划与制片工作流",
+      "entry": "references/工作流-策划与制片.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频策划与制片工作流",
+        "工作流 策划与制片"
+      ],
+      "applies_when": [
+        "选择题材切入点、受众、制作范围或送审计划"
+      ],
+      "exclude_when": [
+        "已锁定策划下的单项后端调试"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.59d0b6f0620b",
+      "title": "中国神话视频纸偶小剧场视觉定义工作流",
+      "entry": "references/工作流-纸偶小剧场视觉定义.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频纸偶小剧场视觉定义工作流",
+        "工作流 纸偶小剧场视觉定义"
+      ],
+      "applies_when": [
+        "确定纸偶舞台、角色与概念母图的造型方向"
+      ],
+      "exclude_when": [
+        "只拆分已经确定的静态资产"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.2c355b0d680e",
+      "title": "中国神话视频纸偶小剧场静态资产工作流",
+      "entry": "references/工作流-纸偶小剧场静态资产.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频纸偶小剧场静态资产工作流",
+        "工作流 纸偶小剧场静态资产"
+      ],
+      "applies_when": [
+        "按纸偶视觉定义拆分静态素材、分配编号或登记清单"
+      ],
+      "exclude_when": [
+        "仅探索概念母图或处理声音"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.04815c47dead",
+      "title": "中国神话视频编剧工作流",
+      "entry": "references/工作流-编剧.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "悬念测试",
+        "神话规则的可见后果",
+        "剧情规则的截断预测送审",
+        "中国神话视频编剧工作流",
+        "工作流 编剧"
+      ],
+      "applies_when": [
+        "检查悬念线索与揭晓顺序，正式测试时记录观众预测",
+        "将项目素材发展成剧本或修改场次与表演内容"
+      ],
+      "exclude_when": [
+        "只将定稿剧本转为镜头表"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.eb9f95fcf628",
+      "title": "中国神话视频美术设计与资产工作流",
+      "entry": "references/工作流-美术设计与资产.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频美术设计与资产工作流",
+        "工作流 美术设计与资产"
+      ],
+      "applies_when": [
+        "依据镜头需求规划、制作和跟踪美术素材"
+      ],
+      "exclude_when": [
+        "单纯恢复远端文件或校验哈希"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.e9f81b62d06c",
+      "title": "皮影素材、动作与连续预览",
+      "entry": "references/工作流-角色组件分层拆分与提示词生成.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "中国神话视频角色组件分层拆分与提示词生成工作流",
+        "工作流 角色组件分层拆分与提示词生成",
+        "代表行为先行",
+        "素材动作闭环"
+      ],
+      "applies_when": [
+        "根据皮影镜头的动作选择最少组件并装配试演"
+      ],
+      "exclude_when": [
+        "只需要静态概念图或三维模型"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.af5a709bd730",
+      "title": "资产所有权与追溯",
+      "entry": "references/工作流-跨仓库资产所有权.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "资产所有权与追溯",
+        "工作流 跨仓库资产所有权"
+      ],
+      "applies_when": [
+        "核对制作资产的归属、稳定路径、恢复和提交边界"
+      ],
+      "exclude_when": [
+        "仅做局部造型调整且不改变存储和归属"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.66dad8726838",
+      "title": "中国神话视频音频交付与导入工作流",
+      "entry": "references/工作流-音频交付与导入.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "接触音同步",
+        "材质接触声与余振",
+        "中国神话视频音频交付与导入工作流",
+        "工作流 音频交付与导入"
+      ],
+      "applies_when": [
+        "按接触帧核对音画同步，材质存疑时比选音效",
+        "编制音频需求、核对声音文件版本或导入镜头"
+      ],
+      "exclude_when": [
+        "只审查画面构图且声音不变"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.cb3c5b958e26",
+      "title": "项目配置与路由",
+      "entry": "references/工作流-项目配置.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "项目配置与路由",
+        "工作流 项目配置"
+      ],
+      "applies_when": [
+        "选择视觉或实现 profile、后端及资产工具路线"
+      ],
+      "exclude_when": [
+        "单次临时试验且不涉及项目配置"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.reference.a09d550356e7",
+      "title": "技能协作与交付契约",
+      "entry": "references/技能协作与交付契约.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce"
+      ],
+      "subjects": [],
+      "aliases": [
+        "技能协作与交付契约",
+        "技能协作与交付契约"
+      ],
+      "applies_when": [
+        "确定跨技能交接字段、角色职责或写入权限"
+      ],
+      "exclude_when": [
+        "单个工具的内部参数查询"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-production.visual-style-atlas",
+      "title": "镜头画风选型与关键帧打样",
+      "entry": "references/visual-style-atlas.md",
+      "kind": "style",
+      "tasks": [
+        "create",
+        "produce",
+        "inspect"
+      ],
+      "subjects": [
+        "style"
+      ],
+      "aliases": [
+        "画风选型",
+        "关键帧画风",
+        "现代艺术水粉插画风",
+        "手工织物布偶定格动画风",
+        "手工雕塑黏土定格动画风",
+        "超现实自然主义电影摄影风",
+        "有机生物发光奇幻电影风",
+        "先锋图形艺术动画风",
+        "梦幻繁花艺术插画风",
+        "暗夜荧光森林手绘幻想风",
+        "复古欧洲雕塑感手绘动画风",
+        "东方清透三维艺术动画风",
+        "手工剪纸拼贴动画风",
+        "欧洲民间雕塑绘画风",
+        "复古手绘赛璐璐动画风"
+      ],
+      "applies_when": [
+        "按镜头意图选择美术方向、编写关键帧提示词或复核试片"
+      ],
+      "exclude_when": [
+        "需要已经校准的渲染预设或正式视觉批准"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {}
+}

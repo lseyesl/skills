@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "concept.head-closeups",
+      "title": "独立头部特写与五官多视图补图",
+      "entry": "references/head-closeups.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "head",
+        "character"
+      ],
+      "aliases": [
+        "头部特写",
+        "五官参考图",
+        "面部特写",
+        "头部多视图",
+        "独立头部参考图",
+        "补一张正脸",
+        "head close-up"
+      ],
+      "applies_when": [
+        "为精细角色补充可配准的头脸建模参考"
+      ],
+      "exclude_when": [
+        "现有参考已满足目标时复用，不重复生成",
+        "仅需 Blender 模型渲染或未获准补图时不生成"
+      ],
+      "required_facts": [
+        "source_images",
+        "facial_detail_gaps",
+        "target_views"
+      ],
+      "requires": [
+        "concept-multiview-sheet.overview",
+        "concept.source-fidelity"
+      ],
+      "verification": [
+        "concept-multiview-sheet.reference.56aadff0826d"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "concept-multiview-sheet.overview",
+      "title": "概念多视图",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "create",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "多视图",
+        "设计参考",
+        "局部控制视图",
+        "建模中补图",
+        "人物配饰分图",
+        "生物建模参考的常规表情",
+        "独立道具参考",
+        "大型配件独立多视图",
+        "局部结构多视图"
+      ],
+      "applies_when": [
+        "需要逐视角生成独立建模参考图或补充控制视图"
+      ],
+      "exclude_when": [
+        "只要单幅创意图或直接渲染已有三维模型"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "concept-multiview-sheet.reference.9c32a6c55f2c",
+      "title": "跨视图一致性审阅",
+      "entry": "references/consistency-review.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "多视图验收失败后返修",
+        "Consistency Review",
+        "consistency review",
+        "发髻跨视图朝向校验"
+      ],
+      "applies_when": [
+        "对照多方向视图的比例、姿态、投影及线稿"
+      ],
+      "exclude_when": [
+        "只有单幅图且不需要跨视图判断"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "concept-multiview-sheet.reference.5fbb302b01b7",
+      "title": "单视图推定规则",
+      "entry": "references/inference-contract.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Single-View Inference Contract",
+        "inference contract",
+        "不对称清单",
+        "是否保留左右侧视图"
+      ],
+      "applies_when": [
+        "从单张图推定被遮挡的方向、对称性和固定特征"
+      ],
+      "exclude_when": [
+        "已有完整实测数据且不需要推定"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "concept-multiview-sheet.reference.688bc77c5aba",
+      "title": "姿势与构型规范化",
+      "entry": "references/pose-and-configuration-normalization.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Pose and Configuration Normalization",
+        "pose and configuration normalization",
+        "类人 A pose",
+        "腋下袖底腰侧的辅助 T pose 正背面",
+        "非人形建模构型",
+        "机械正投影"
+      ],
+      "applies_when": [
+        "统一控制视图的角色姿势、构型和坐标方向"
+      ],
+      "exclude_when": [
+        "只验收原姿态单张插画"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "concept-multiview-sheet.reference.56aadff0826d",
+      "title": "建模前多视图审阅",
+      "entry": "references/pre-model-review.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Pre-model multiview review",
+        "pre model review",
+        "拆件跨视图比例",
+        "肩带侧面间隙",
+        "掌心朝向",
+        "贴背面双肩带漏画",
+        "三视图深度配准",
+        "轮廓标注修图",
+        "整套多视图验收交接",
+        "裙摆前后缘偏差"
+      ],
+      "applies_when": [
+        "在建模前检查成套控制图、配饰和可建模范围"
+      ],
+      "exclude_when": [
+        "用事后模型渲染补证建模前的视图"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "concept-multiview-sheet.reference.06032bbd0b9a",
+      "title": "提示词配方",
+      "entry": "references/prompt-recipes.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Prompt Recipes",
+        "prompt recipes"
+      ],
+      "applies_when": [
+        "编写逐视角生成、辅助姿势、配饰或线稿提示词"
+      ],
+      "exclude_when": [
+        "直接从已有模型渲染真实相机视图"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "concept.source-fidelity",
+      "title": "原图忠实度独立验收",
+      "entry": "references/source-fidelity.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "忠实还原",
+        "原图对照",
+        "source fidelity",
+        "正视图 A",
+        "遮挡边界",
+        "共享标注自评",
+        "重复结构推断",
+        "角色吸引力",
+        "成片尺寸下的辨识度"
+      ],
+      "applies_when": [
+        "照片/已有设计转模型，需要选择或验收建模参考"
+      ],
+      "exclude_when": [
+        "不构成隐藏几何的实测证明"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": []
+    }
+  ],
+  "excluded_paths": {
+    "references/view-production.md": "制作步骤与视图规格由多视图入口按用途调用，复用其验收条件。"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "game-design": ["level-design"],
+    "production": [
+      "ancient-tales-production",
+      "film-directing"
+    ],
+    "visual-design": [
+      "concept-multiview-sheet",
+      "shadow-puppet-image",
+      "2d-cutout-animation"
+    ],
+    "blender": [
+      "blender-python-modeling",
+      "blender-styles"
+    ],
+    "motion-reference": [
+      "animation-principles",
+      "continuous-action",
+      "shadow-puppet-animation"
+    ],
+    "documents": [
+      "epub-xhtml-to-markdown",
+      "pdf-epub-to-markdown"
+    ],
+    "knowledge": [
+      "issue-resolution",
+      "query-obsidian",
+      "distill-to-obsidian"
+    ],
+    "infrastructure": [
+      "ancient-tales-pipeline"
+    ]
+  }
+}

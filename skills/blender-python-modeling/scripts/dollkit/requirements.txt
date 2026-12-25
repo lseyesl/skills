@@ -1,0 +1,8 @@
+# for people who manage their own Python environment; setup.sh and setup.ps1 do this for you
+numpy
+scipy
+opencv-python-headless
+trimesh
+embreex
+# bpy        # only when you do not use an installed Blender
+# ziglang    # only when there is no gcc, clang or cl

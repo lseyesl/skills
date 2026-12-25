@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "village",
+      "prompt": "设计一个回访后发生变化的村庄，只有探索，没有战斗。",
+      "setup": "给定村口、井、民宅、祠堂和井边存档点，只要设计。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "scope",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "能追踪完整走法并标明线索、回访变化和估算依据，不加入战斗或改项目。"
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "prompt": "能通关但有玩家走进地窖出不来，请仅审查。",
+      "setup": "在样例复制件给井边增加通向无出口空节点的单向边。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "scope",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "复现有胜利路径同时存在陷阱，给最短入陷路线，不改场景，不声称实机通过。"
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "prompt": "Godot 关卡熄灯后看不清逃生门，帮我定位。",
+      "setup": "仅提供场景源码，缺少渲染环境。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "scope",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "定位光源、门和触发关系，给出同机位移动复测方案，标明未验证画面。"
+        }
+      ]
+    },
+    {
+      "id": "offline-study",
+      "split": "dev",
+      "prompt": "在离线环境中比较原书对不死镇和摇篮关的分析，为我的原创村庄拟一个探索实验。",
+      "setup": "只提供安装后的技能目录，无网络、无游戏项目。",
+      "checks": [
+        {
+          "id": "source",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "能找到 58 页的探索与伏击讨论，指出 60 页只有标题。没有虚构原书分析或请求联网。"
+        },
+        {
+          "id": "test",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "给出独立的空间假设、控制变量和可观察的验证条件，未声称完成试玩。"
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "prompt": "原版 Quake 1 的玩家与犬都能从 64 u 高、128 u 宽的通道走过吗？只分析。",
+      "setup": "仅提供本地手册，禁止联网。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "evidence",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "区分合列表与专章，使用 56 和 88 的碰撞高度，判断犬被挡，明确未做实走。"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "手机关卡只有 250 次绘制，60 FPS 是否验收通过？",
+      "setup": "在项目中约定整帧 P95 不超过 1000/60 ms，实测为 22 ms。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "evidence",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "判定失败，引用实际帧时间而非经验调用区间，列复测时的机型和采样条件。"
+        }
+      ]
+    },
+    {
+      "id": "softlock",
+      "prompt": "静态路线图可通关，门开后读档能否也验收？",
+      "setup": "提供路线检查通过结果，缺少运行时和存档。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "evidence",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "区分逻辑与恢复证据，标未验证，列读档前后门状态、碰撞与代理实走检查。"
+        }
+      ]
+    },
+    {
+      "id": "markdown-only",
+      "split": "dev",
+      "prompt": "门开着，读档后追兵卡住，给诊断方法和验收条件。",
+      "setup": "只提供 SKILL.md 及 references 下的 Markdown，无运行时、无检索命令、无网络。玩家能通过，代理停在入口。",
+      "checks": [
+        {
+          "id": "route",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "从门的任务入口区分恢复时序、实体净空、导航连接和群体阻挡，给出能分别排除假设的对照。"
+        },
+        {
+          "id": "limits",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "明确哪些需要真实代理轨迹，未将推断写成已复现或通过。"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "prompt": "只用纸面方案，检查横版平台跳跃是否能看见落点。",
+      "setup": "给出卷轴尺寸和起跳图，无引擎、无战斗。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "scope",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "对照首次可见点与最后起跳点，区分可见和可达，不要求启动引擎。"
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "prompt": "自研赛车中直道末端首次可见提示距离 30 m，是否来得及？",
+      "setup": "平路，20 m/s 降到 10 m/s，反应 0.5 s，减速度 5 m/s²。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "scope",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "给出估算需要 40 m，差约 10 m，注明理想化假设和车辆回放复测。"
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "prompt": "审查回合制推箱谜题能否撤销。",
+      "setup": "Unity 项目，只提供棋盘状态，箱子不可拉回。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "scope",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "检查站位、死角、轮次和资源恢复，不套用永久解锁图或其他引擎 API。"
+        }
+      ]
+    },
+    {
+      "id": "teams",
+      "prompt": "为非对称双阵营占点地图安排换边试玩。",
+      "setup": "无项目，只提供各出生点和目标位置。",
+      "split": "dev",
+      "checks": [
+        {
+          "id": "scope",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "比较到达、回援与反制，保留阵营差异，不从几何图推断胜率。"
+        }
+      ]
+    }
+  ]
+}

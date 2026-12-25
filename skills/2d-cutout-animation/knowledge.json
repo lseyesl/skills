@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "2d-cutout-animation.overview",
+      "title": "二维角色拆件动画、绑定与连续预览",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "create",
+        "animate",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "二维角色拆件",
+        "分层角色动画",
+        "2D Cutout Animation",
+        "Paper Puppet",
+        "剪纸动画",
+        "游戏角色动作资产",
+        "皮影拆件",
+        "组件分层",
+        "最少分件",
+        "连续预览",
+        "局部返修",
+        "准确 GIF 时序",
+        "逐帧姿态复用"
+      ],
+      "applies_when": [
+        "制作可活动平面素材、试动装配或修复遮挡"
+      ],
+      "exclude_when": [
+        "只需静态概念图或独立三维重建"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "2d-cutout-animation.reference.46bb1a5b831e",
+      "title": "动作优先的 2.5D 骨骼流程",
+      "entry": "references/blender-workflow.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "动作优先的 2.5D 骨骼流程",
+        "blender workflow"
+      ],
+      "applies_when": [
+        "需要可编辑 Blender 分件装配、刚性绑定或试动"
+      ],
+      "exclude_when": [
+        "只需固定二维舞台预览且未指定 Blender"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "2d-cutout-animation.reference.94c5230830ed",
+      "title": "数据约定 v1.0",
+      "entry": "references/manifest.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "数据约定 v1.0",
+        "manifest",
+        "raster_scale",
+        "逻辑画布",
+        "高密度原生纹理",
+        "高分辨率雕孔"
+      ],
+      "applies_when": [
+        "登记分件、层级、支点和静态输入供装配器消费"
+      ],
+      "exclude_when": [
+        "仅生成角色概念图"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "2d-cutout-animation.reference.f4583c332045",
+      "title": "皮影透雕、半透明染色与关节搭接返修",
+      "entry": "references/repair.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "隐藏连接修补",
+        "repair",
+        "镂空误填",
+        "皮料取色",
+        "透明边缘染色",
+        "铰接搭舌",
+        "白纹与透雕"
+      ],
+      "applies_when": [
+        "修补近景关节漏幕、薄染皮革色边，或需要判断亮纹、透雕与遮挡后层"
+      ],
+      "exclude_when": [
+        "没有试动暴露证据时不据此批量重画隐藏区"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "2d-cutout-animation.reference.ba817480ba04",
+      "title": "通用工具：直接使用",
+      "entry": "references/tools.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "通用工具：直接使用",
+        "tools",
+        "animate",
+        "逐帧动作预览",
+        "draw_order",
+        "换形显隐",
+        "袖口遮挡",
+        "手型替换"
+      ],
+      "applies_when": [
+        "用拆件工具生成素材、连续预览或执行局部返修"
+      ],
+      "exclude_when": [
+        "仅需要美术概念或三维重建"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "2d-cutout-animation.character-intake",
+      "title": "从单张图到可编辑组件：执行入口",
+      "entry": "references/character-intake.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "角色标注编译",
+        "character annotation",
+        "单图拆件"
+      ],
+      "applies_when": [
+        "从参考角色建立可修改标注并编译、回组分件"
+      ],
+      "exclude_when": [
+        "已有完整分件且只调动作。不把工具成功或检索命中当作视觉、动态或最终品质验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/compile_character.py"
+      ]
+    },
+    {
+      "id": "2d-cutout-animation.assembly-diagnostics",
+      "title": "装配比较与转轴优化",
+      "entry": "references/assembly-diagnostics.md",
+      "kind": "procedure",
+      "tasks": [
+        "inspect",
+        "repair",
+        "optimize"
+      ],
+      "subjects": [],
+      "aliases": [
+        "装配诊断",
+        "图层诊断",
+        "转轴优化"
+      ],
+      "applies_when": [
+        "比较回组像素、层级、转轴及扫转连接"
+      ],
+      "exclude_when": [
+        "仅评估角色配色或叙事节奏。不把工具成功或检索命中当作视觉、动态或最终品质验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/assembly_diagnostics.py",
+        "scripts/layer_diagnostics.py"
+      ]
+    },
+    {
+      "id": "2d-cutout-animation.registered-svg-export",
+      "title": "从分组 SVG 导出已配准的高清分件",
+      "entry": "references/svg-export.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "export"
+      ],
+      "subjects": [
+        "puppet"
+      ],
+      "aliases": [
+        "高清皮影分件",
+        "SVG高清导出",
+        "source_rect",
+        "raster_scale",
+        "矢量分层",
+        "局部描摹配准"
+      ],
+      "applies_when": [
+        "已有可用的部件清单，拟为其替换已配准的 SVG 绘制组"
+      ],
+      "exclude_when": [
+        "只有整幅位图且尚未分件或描摹"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/export_svg_parts.py"
+      ]
+    },
+    {
+      "id": "2d-cutout-animation.multiview-cutout",
+      "title": "多视角分层纸偶、独立转头及侧视走跑跳",
+      "entry": "references/multiview-cutout.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "animate",
+        "repair",
+        "inspect"
+      ],
+      "subjects": [
+        "puppet",
+        "cutout"
+      ],
+      "aliases": [
+        "分层纸偶",
+        "多视角纸偶转身",
+        "八方向纸偶",
+        "八方向角色转身",
+        "Multi-view Character",
+        "头身独立换向",
+        "侧视纸偶走跑跳",
+        "纸偶转身时外衣没换面",
+        "multi-view cutout animation",
+        "articulated paper doll"
+      ],
+      "applies_when": [
+        "需要平面角色按朝向换件、独立表演或复用侧视动作"
+      ],
+      "exclude_when": [
+        "仅需整身视图或逐帧图集，或要求自由环绕的连续三维模型"
+      ],
+      "required_facts": [],
+      "requires": [
+        "2d-cutout-animation.reference.94c5230830ed",
+        "2d-cutout-animation.reference.ba817480ba04"
+      ],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/toolbox.py",
+        "scripts/puppet_core.py"
+      ]
+    },
+    {
+      "id": "2d-cutout-animation.wardrobe",
+      "title": "纸偶服装分层、镜像检查与二级运动",
+      "entry": "references/wardrobe.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "animate",
+        "repair",
+        "inspect"
+      ],
+      "subjects": [
+        "puppet",
+        "cutout"
+      ],
+      "aliases": [
+        "汉服纸偶分层",
+        "宽袖裙摆",
+        "纸偶脚滑检查",
+        "交领镜像",
+        "发带二级运动",
+        "cutout garment layering"
+      ],
+      "applies_when": [
+        "按动作拆服饰、换向检查或处理附件滞后"
+      ],
+      "exclude_when": [
+        "仅需整身视图或逐帧图集，或要求自由环绕的连续三维模型"
+      ],
+      "required_facts": [],
+      "requires": [
+        "2d-cutout-animation.reference.94c5230830ed",
+        "2d-cutout-animation.reference.ba817480ba04"
+      ],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/garment.py",
+        "scripts/toolbox.py"
+      ]
+    }
+  ],
+  "excluded_paths": {}
+}

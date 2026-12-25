@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "epub-xhtml-to-markdown.overview",
+      "title": "流式 EPUB 转换",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "convert"
+      ],
+      "subjects": [],
+      "aliases": [
+        "EPUB",
+        "XHTML",
+        "Markdown"
+      ],
+      "applies_when": [
+        "直接读取流式 EPUB 的 XHTML 分章转换并生成总装笔记"
+      ],
+      "exclude_when": [
+        "需要 OCR、复杂版面重建或正文加密不可读"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {
+    "references/converter.md": "转换器参数及文件布局由入口统一选择，不独立触发转换。"
+  }
+}

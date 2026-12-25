@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "shadow-puppet-animation.overview",
+      "title": "皮影动画制作",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "create",
+        "animate",
+        "repair",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "皮影动画",
+        "皮影镜头",
+        "样片盲看",
+        "shadow puppet animation",
+        "道具挂接",
+        "接触释放"
+      ],
+      "applies_when": [
+        "制作或审阅皮影镜头与连续表演"
+      ],
+      "exclude_when": [
+        "仅制作静态图或无镜头表演要求的独立拆件。不把工具成功或检索命中当作视觉、动态或最终品质验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "shadow-puppet-animation.reference-study",
+      "title": "双参考研究：可见证据与制作推演",
+      "entry": "references/reference-study.md",
+      "kind": "knowledge",
+      "tasks": [
+        "inspect",
+        "animate"
+      ],
+      "subjects": [],
+      "aliases": [
+        "皮影参考分析",
+        "双参考研究"
+      ],
+      "applies_when": [
+        "按来源时间码比较两部皮影参考片的表演与切点"
+      ],
+      "exclude_when": [
+        "只检查分件文件格式。不把工具成功或检索命中当作视觉、动态或最终品质验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "shadow-puppet-animation.art-assets",
+      "title": "资产设计与生成",
+      "entry": "references/art-assets.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "animate",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "皮影样片盲看",
+        "皮影服装",
+        "皮影场景道具",
+        "皮影透色色板",
+        "换手路径遮挡",
+        "水墨水彩幕景",
+        "皮影美术返修",
+        "衣片透光",
+        "裸露轴点",
+        "皮影侧脸刻线"
+      ],
+      "applies_when": [
+        "核对皮影剪影与道具交接，或开展正式观众测试",
+        "为皮影镜头设计角色服装、袖片、背景与活动道具"
+      ],
+      "exclude_when": [
+        "只调整剪辑时长。不把工具成功或检索命中当作视觉、动态或最终品质验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "shadow-puppet-animation.motion-direction",
+      "title": "动作与运动逻辑",
+      "entry": "references/motion-direction.md",
+      "kind": "knowledge",
+      "tasks": [
+        "animate",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "皮影动作逻辑",
+        "幕面四肢剪影",
+        "皮影表演"
+      ],
+      "applies_when": [
+        "设计皮影角色表演、接触因果与时间安排"
+      ],
+      "exclude_when": [
+        "仅制作静态角色图。不把工具成功或检索命中当作视觉、动态或最终品质验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/planar_ik.py"
+      ]
+    },
+    {
+      "id": "shadow-puppet-animation.contact-audit",
+      "title": "接触量测与复现测试",
+      "entry": "references/contact-audit.md",
+      "kind": "knowledge",
+      "tasks": [
+        "inspect",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "皮影接触量测",
+        "支撑锚点",
+        "滑步检查"
+      ],
+      "applies_when": [
+        "对齐镜头事件并测量手与道具挂接、释放和接触"
+      ],
+      "exclude_when": [
+        "没有接触事件或可比锚点。不把工具成功或检索命中当作视觉、动态或最终品质验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/audit_contacts.py"
+      ]
+    },
+    {
+      "id": "shadow-puppet-animation.quality-review",
+      "title": "镜头与质量验收",
+      "entry": "references/quality-review.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "皮影质量验收",
+        "原速审阅",
+        "同帧美术复核"
+      ],
+      "applies_when": [
+        "审阅连续皮影镜头或用同帧对照检查美术返修"
+      ],
+      "exclude_when": [
+        "仅查看命令退出码。不把工具成功或检索命中当作视觉、动态或最终品质验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/compare_art.py"
+      ]
+    },
+    {
+      "id": "shadow-puppet-animation.shot-record",
+      "title": "可执行皮影镜头与事件记录",
+      "entry": "references/shot-record.md",
+      "kind": "procedure",
+      "tasks": [
+        "animate",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "交接动作层序复测",
+        "皮影镜头记录",
+        "原创皮影样片",
+        "可编辑镜头",
+        "城门应灯",
+        "皮影排演",
+        "交灯",
+        "皮影特写",
+        "镜头推近",
+        "SVG 镜头放大倍率",
+        "高密度分件"
+      ],
+      "applies_when": [
+        "从原生分件、镜头配置和轨迹重放或交接皮影镜头"
+      ],
+      "exclude_when": [
+        "仅设计未进入镜头的概念图。不把工具成功或检索命中当作视觉、动态或最终品质验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/rehearse_shot.py",
+        "scripts/audit_contacts.py"
+      ]
+    }
+  ],
+  "excluded_paths": {}
+}

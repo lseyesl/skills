@@ -1,0 +1,4 @@
+[
+  {"node": "lamp", "point": [307, 196], "target": {"node": "grip", "point": [307, 196]}, "frames": [1, 72], "id": "giver-holds", "tolerance_px": 0.5, "require_drawn": ["near-hand", "lantern"]},
+  {"node": "lamp", "point": [313, 198], "target": {"node": "guard_grip", "point": [333, 182]}, "frames": [64, 106], "id": "receiver-holds", "tolerance_px": 0.5, "require_drawn": ["guard-fingers", "lantern"]}
+]

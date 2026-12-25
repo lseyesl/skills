@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "pending",
+  "scope": "填写实际核对过的原图可见特征与区域；隐藏部分的尺寸尚未测量",
+  "reviewer": null,
+  "source_images": [{"path": "source.png", "sha256": null}],
+  "generated_images": [{"path": "render-only-sheet.png", "sha256": null}],
+  "invariants": [
+    {
+      "id": "replace-with-observed-critical-feature",
+      "evidence_type": "observed",
+      "critical": true,
+      "status": "unknown",
+      "source_region": "填写原图及对应区域",
+      "generated_region": "填写视角可比的生成面板及对应区域",
+      "finding": "",
+      "evidence": [{"path": "render-only-sheet.png", "sha256": null}]
+    }
+  ],
+  "inferred_hidden_regions": [],
+  "unresolved_issues": ["尚未对照原始参考图审阅"],
+  "construction_readiness": "待审。原图忠实度和跨视图一致性分别检查。"
+}

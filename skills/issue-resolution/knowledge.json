@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "issue-resolution.overview",
+      "title": "从用户反馈查找、定位、复现、修复与验证",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": ["inspect", "repair"],
+      "subjects": ["troubleshooting"],
+      "aliases": ["通用纠错", "这里不对", "有个地方不对", "帮我找一下原因", "跨领域问题排查", "查找定位复现修改验证", "问题复现与回归验证", "issue triage and resolution"],
+      "applies_when": ["已有可调查的产物、操作或现象，需要确定偏差发生处、选择专业参考或核验修复"],
+      "exclude_when": ["从零创作且没有待诊断的现象", "只查询已有知识或比较尚未实现的方案"],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {}
+}

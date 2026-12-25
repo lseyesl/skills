@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "query-obsidian.overview",
+      "title": "查询 Obsidian 知识",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "query"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Obsidian",
+        "知识检索",
+        "笔记查询",
+        "逐节证据引用",
+        "查一下知识库"
+      ],
+      "applies_when": [
+        "基于已有笔记查询并引用证据"
+      ],
+      "exclude_when": [
+        "单纯写入、普通代码搜索或外部调研"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "query-obsidian.reference.31268bf73b3c",
+      "title": "Obsidian 笔记库位置",
+      "entry": "references/vault-locations.md",
+      "kind": "knowledge",
+      "tasks": [
+        "query"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Obsidian vault locations",
+        "vault locations"
+      ],
+      "applies_when": [
+        "未指定目标且设备环境变量未设置时查找候选笔记库"
+      ],
+      "exclude_when": [
+        "已给定任务路径或隔离测试候选列表"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {
+    "references/retrieval.md": "查询入口下的关键词选择、来源回退和引用范例，不单独触发查询。"
+  }
+}

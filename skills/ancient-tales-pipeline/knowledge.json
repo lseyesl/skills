@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "ancient-tales-pipeline.overview",
+      "title": "技能安装与资产管理",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "install"
+      ],
+      "subjects": [],
+      "aliases": [
+        "安装",
+        "锁定",
+        "依赖",
+        "HF",
+        "按路径恢复",
+        "离线预演"
+      ],
+      "applies_when": [
+        "锁定、安装或检查共享技能，或管理已启用 HF 的制作资产"
+      ],
+      "exclude_when": [
+        "故事创作、阶段推进或资产批准"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "ancient-tales-pipeline.reference.8eda25d5c34d",
+      "title": "资产校验契约",
+      "entry": "references/资产校验契约.md",
+      "kind": "knowledge",
+      "tasks": [
+        "install"
+      ],
+      "subjects": [],
+      "aliases": [
+        "资产校验契约",
+        "资产校验契约"
+      ],
+      "applies_when": [
+        "核对制作清单的文件哈希、身份和批准回执或迁移旧清单"
+      ],
+      "exclude_when": [
+        "判断美术质量或代签批准"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {}
+}

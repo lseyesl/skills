@@ -1,0 +1,3204 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "blender.character-method-selection",
+      "title": "角色宿主与部件选型",
+      "entry": "references/procedures/characters/character-method-selection.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "角色建模方案选择",
+        "混合宿主建模",
+        "GNM 与 DollKit 分工"
+      ],
+      "applies_when": [
+        "按比例、结构或指定来源选择人物方案"
+      ],
+      "exclude_when": [
+        "只要动画节奏或纯二维"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.modeling-inputs"
+      ],
+      "verification": [
+        "blender.acceptance.character-export"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit",
+      "title": "DollKit 多视图角色建模与换装",
+      "entry": "references/procedures/characters/dollkit.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "export"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "DollKit",
+        "dollkit 建模",
+        "角色三视图做可换装模型",
+        "Q 版分件角色",
+        "手捏黏土女孩多视图",
+        "模块化换装人偶",
+        "dress-up avatar"
+      ],
+      "applies_when": [
+        "指定 DollKit，或需要程序化还原夸张分件角色"
+      ],
+      "exclude_when": [
+        "纯二维、仅编辑 GNM 参数或仅推理独立图生网格"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.character-method-selection"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.acceptance.dollkit",
+      "title": "DollKit 动态衣层与换装回读",
+      "entry": "references/acceptance/dollkit.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect",
+        "repair",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "DollKit 动作验收",
+        "动态衣层深穿透",
+        "换装隐藏规则",
+        "分件骨序不一致"
+      ],
+      "applies_when": [
+        "可动衣层或模块包复查"
+      ],
+      "exclude_when": [
+        "不涉及三维角色"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "blender.acceptance.character-export",
+        "blender-python-modeling.shot-checks"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.reference-art",
+      "title": "DollKit 设定图视角与不对称配件",
+      "entry": "references/dollkit/reference-art.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "设定图视角与不对称配件",
+        "DollKit reference-art"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：设定图视角与不对称配件"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.measuring",
+      "title": "DollKit 像素截面量测与相机校准",
+      "entry": "references/dollkit/measuring.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "像素截面量测与相机校准",
+        "DollKit measuring"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：像素截面量测与相机校准"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.face",
+      "title": "DollKit 眼窝球面与下巴七视角",
+      "entry": "references/dollkit/face.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "眼窝球面与下巴七视角",
+        "DollKit face"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：眼窝球面与下巴七视角"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.hair",
+      "title": "DollKit 发量体与宽片发束",
+      "entry": "references/dollkit/hair.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "发量体与宽片发束",
+        "DollKit hair"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：发量体与宽片发束"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.cloth",
+      "title": "DollKit 袖窿接缝与垂坠衣片",
+      "entry": "references/dollkit/cloth.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "袖窿接缝与垂坠衣片",
+        "DollKit cloth"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：袖窿接缝与垂坠衣片"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.hands-props",
+      "title": "DollKit 手指与持物分件",
+      "entry": "references/dollkit/hands-props.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "手指与持物分件",
+        "DollKit hands-props"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：手指与持物分件"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.painting",
+      "title": "DollKit 分件染色与纹理图集",
+      "entry": "references/dollkit/painting.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "分件染色与纹理图集",
+        "DollKit painting"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：分件染色与纹理图集"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.rig-export",
+      "title": "DollKit 共用骨架与分件清单",
+      "entry": "references/dollkit/rig-export.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "export"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "共用骨架与分件清单",
+        "DollKit rig-export"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：共用骨架与分件清单"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.motion",
+      "title": "DollKit 手腕扭转与翻肢修复",
+      "entry": "references/dollkit/motion.md",
+      "kind": "knowledge",
+      "tasks": [
+        "animate",
+        "repair"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "手腕扭转与翻肢修复",
+        "DollKit motion"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：手腕扭转与翻肢修复"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.lighter-levels",
+      "title": "DollKit 轻量版内衬和黑面",
+      "entry": "references/dollkit/lighter-levels.md",
+      "kind": "knowledge",
+      "tasks": [
+        "optimize",
+        "repair"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "轻量版内衬和黑面",
+        "DollKit lighter-levels"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：轻量版内衬和黑面"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.pitfalls",
+      "title": "DollKit 分件常见故障",
+      "entry": "references/dollkit/pitfalls.md",
+      "kind": "knowledge",
+      "tasks": [
+        "repair",
+        "inspect"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "分件常见故障",
+        "DollKit pitfalls"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：分件常见故障"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.dollkit.review",
+      "title": "DollKit 旋转台与搭配复看",
+      "entry": "references/dollkit/review.md",
+      "kind": "knowledge",
+      "tasks": [
+        "inspect",
+        "export"
+      ],
+      "subjects": [
+        "character",
+        "dollkit"
+      ],
+      "aliases": [
+        "旋转台与搭配复看",
+        "DollKit review"
+      ],
+      "applies_when": [
+        "DollKit 专项处理：旋转台与搭配复看"
+      ],
+      "exclude_when": [
+        "其他后端未确认几何、动作或命名适用性"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.dollkit"
+      ],
+      "verification": [
+        "blender.acceptance.dollkit"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.modeling-inputs",
+      "title": "文字原创、图片还原与三维参考建模",
+      "entry": "references/modeling-inputs.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "modeling"
+      ],
+      "aliases": [
+        "纯提示词建模",
+        "无图建模",
+        "纯文字建模",
+        "不使用图片参考",
+        "文字原创",
+        "图片还原建模",
+        "三维参考建模",
+        "根据 GLB 修改衣服",
+        "网格截面拟合",
+        "OBJ 参考",
+        "FBX 参考",
+        "混合输入",
+        "text to mesh"
+      ],
+      "applies_when": [
+        "新建或返修需要按文字、图片或三维几何选择造型约束与验收方式"
+      ],
+      "exclude_when": [
+        "仅查看或转换文件格式，不涉及造型"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "blender.verification"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-python-modeling.shot-checks",
+      "title": "求值后接触与控制器检查",
+      "entry": "references/shot-checks.md",
+      "kind": "procedure",
+      "tasks": [
+        "animate",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "shot-checks"
+      ],
+      "aliases": [
+        "移动平台脚滑",
+        "手掌法线翻转",
+        "IK/FK 切换跳变"
+      ],
+      "applies_when": [
+        "已有三维测试动作、采样范围与独立目标"
+      ],
+      "exclude_when": [
+        "二维幕面或任意网格碰撞证明"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.model-trials",
+      "title": "建模候选与快照回退",
+      "entry": "references/model-trials.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "optimize"
+      ],
+      "subjects": [
+        "modeling"
+      ],
+      "aliases": [
+        "快照回滚",
+        "多候选对比",
+        "保护原生拓扑",
+        "隔离试改"
+      ],
+      "applies_when": [
+        "已保存模型需分支试改和固定机位审阅"
+      ],
+      "exclude_when": [
+        "直接覆盖实时场景",
+        "未审查的外部脚本"
+      ],
+      "required_facts": [
+        "baseline",
+        "protected_meshes",
+        "review_cameras"
+      ],
+      "requires": [],
+      "verification": [
+        "blender.local-feature-review"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/model_trials.py",
+        "scripts/render_feature_review.py",
+        "scripts/stage_guard.py"
+      ]
+    },
+    {
+      "id": "blender.wardrobe",
+      "title": "GNM Body 纸模衣饰、发髻、鞋履与穿插检查",
+      "entry": "references/procedures/characters/wardrobe.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "animate"
+      ],
+      "subjects": [
+        "character",
+        "modeling"
+      ],
+      "aliases": [
+        "纸模衣饰",
+        "交领宽袖褶裙",
+        "发髻发簪",
+        "纸模绣鞋",
+        "裙袖穿插",
+        "GNM Body 衣服头发头饰鞋子"
+      ],
+      "applies_when": [
+        "原生 Body V4 已绑定，造型适合分层纸模衣裙"
+      ],
+      "exclude_when": [
+        "独立头模、自建身体、拓扑已替换或需要写实布料解算"
+      ],
+      "required_facts": [
+        "source_snapshot",
+        "costume_reference",
+        "motion_range"
+      ],
+      "requires": [
+        "blender.character-references"
+      ],
+      "verification": [
+        "blender.acceptance.blockout",
+        "blender.local-feature-review"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/wardrobe.py",
+        "scripts/wardrobe_accessories.py",
+        "scripts/wardrobe_build.py",
+        "scripts/wardrobe_checks.py",
+        "scripts/wardrobe_garments.py",
+        "scripts/wardrobe_hair.py",
+        "scripts/wardrobe_shoes.py",
+        "scripts/garment_fit.py",
+        "scripts/check_rig_deformation.py",
+        "scripts/character_asset_output.py"
+      ]
+    },
+    {
+      "id": "blender.gnm-parameters",
+      "title": "GNM 原生身份参数拟合与表情预览",
+      "entry": "references/procedures/characters/gnm-parameters.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "head",
+        "character",
+        "modeling"
+      ],
+      "aliases": [
+        "GNM 参数化拟合",
+        "身份参数迭代",
+        "GNM Prediction",
+        "GNM semantic sampler",
+        "GNM 表情参数",
+        "GNM 参数化 NPC 脸型与体型",
+        "脸型与参考图不匹配",
+        "照片脸型差异",
+        "基模捏脸不像参考",
+        "调完五官还是不像原图",
+        "半写实人脸还原",
+        "写实肖像拟合",
+        "五官比例与参考不符"
+      ],
+      "applies_when": [
+        "独立头像或已有角色局部返修，校准后确认结构适用，优先比较 Head 候选与原脸",
+        "已有骨架与权重的 NPC 需要体型变体"
+      ],
+      "exclude_when": [
+        "使用 GNM Body 整身时直接调整 Body 面部残差",
+        "贴片五官或抽象造型与解剖结构冲突",
+        "明显非正面图不使用正交拟合",
+        "仅需视角、材质、插件控件或绑定修复"
+      ],
+      "required_facts": [
+        "head_method",
+        "reference_view",
+        "model_version",
+        "landmark_correspondence",
+        "topology_constraints"
+      ],
+      "requires": [
+        "blender.reference-preparation",
+        "blender.head-modeling"
+      ],
+      "verification": [
+        "blender.acceptance.blockout",
+        "blender.local-feature-review"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/gnm_head.py",
+        "scripts/gnm_preview.py",
+        "scripts/gnm_keys.py",
+        "scripts/gnm_batch.py",
+        "scripts/gnm_npc.py",
+        "scripts/gnm_facets.py"
+      ]
+    },
+    {
+      "id": "blender.gnm-triposg",
+      "title": "GNM 与 TripoSG 联合建模、服装发型分件和动画试穿",
+      "entry": "references/procedures/characters/gnm-triposg.md",
+      "kind": "procedure",
+      "tasks": ["create", "inspect", "repair", "animate", "export"],
+      "subjects": ["character", "modeling"],
+      "aliases": [
+        "GNM 和 TripoSG 配合建模",
+        "ComfyUI TripoSG",
+        "GNM 建立 Q 版身体，TripoSG 生成衣服和头发",
+        "TripoSG 衣服碎成很多块",
+        "抬手带起腰带",
+        "生成发型绑定头骨",
+        "遮罩后检查穿模"
+      ],
+      "applies_when": ["需要把生成的衣服或头发适配到 GNM 角色，或诊断这些分件的网格和动作"],
+      "exclude_when": ["仅生成身体或独立头像", "只做二维设计、静态整身图生模型或已有服装的布料解算"],
+      "required_facts": ["intended_use", "target_pose", "topology_constraints", "target_format"],
+      "requires": ["blender.character-references", "blender.rigging-and-skinning"],
+      "verification": ["blender.acceptance.blockout", "blender.acceptance.character-export"],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/gnm_triposg.py",
+        "templates/triposg-part.json",
+        "scripts/domain_checks.py",
+        "scripts/gnm_drape_checks.py"
+      ]
+    },
+    {
+      "id": "blender.gnm-vr-hands",
+      "title": "GNM VR 手部与衣袖提取、减面合批和握持穿模检测",
+      "entry": "references/procedures/characters/gnm-vr-hands.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "optimize",
+        "animate",
+        "inspect",
+        "export"
+      ],
+      "subjects": [
+        "hand",
+        "character"
+      ],
+      "aliases": [
+        "VR 手部提取",
+        "第一人称袖管",
+        "手部减面合批",
+        "握铃虎口黑线",
+        "执笔穿袖",
+        "握持穿模",
+        "XR hands and sleeves"
+      ],
+      "applies_when": [
+        "已有蒙皮角色需要近景手部与袖口，或接触姿势在减面后失真"
+      ],
+      "exclude_when": [
+        "纯控制器按键映射、全身服装制作或静态手部从零建模"
+      ],
+      "required_facts": [
+        "target_format",
+        "target_pose",
+        "topology_constraints"
+      ],
+      "requires": [
+        "blender.hand-deformation"
+      ],
+      "verification": [
+        "blender.acceptance.hand-poses",
+        "blender.acceptance.character-export"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.gnm-wardrobe",
+      "title": "GNM 模块化服装、辅助骨骼与动态穿模检测",
+      "entry": "references/procedures/characters/gnm-wardrobe.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "animate",
+        "inspect",
+        "export"
+      ],
+      "subjects": [
+        "character"
+      ],
+      "aliases": [
+        "模块化服装体型适配、遮挡裁面与合并导出",
+        "宽袖和长袍动态垂坠",
+        "围裙坐姿偏硬",
+        "腰部折痕",
+        "袖口穿身",
+        "辅助骨骼蒙皮",
+        "服装穿模检测"
+      ],
+      "applies_when": [
+        "已有骨架和权重的 NPC 需要服装适配、烘焙垂坠或排查动作穿插"
+      ],
+      "exclude_when": [
+        "原生 Body V4 纸模制衣或布料物理解算故障"
+      ],
+      "required_facts": [
+        "target_format",
+        "target_pose",
+        "topology_constraints"
+      ],
+      "requires": [
+        "blender.rigging-and-skinning"
+      ],
+      "verification": [
+        "blender.acceptance.character-export"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/gnm_npc.py",
+        "scripts/gnm_wardrobe.py",
+        "scripts/gnm_drape.py",
+        "scripts/gnm_drape_checks.py",
+        "scripts/gnm_crossings.gd"
+      ]
+    },
+    {
+      "id": "blender.head-modeling",
+      "title": "角色头部建模与 GNM 适用性判断",
+      "entry": "references/procedures/characters/head-modeling.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "head",
+        "character",
+        "modeling"
+      ],
+      "aliases": [
+        "GNM",
+        "GNM Head",
+        "头部建模",
+        "脸型修复",
+        "参数化人头",
+        "橡皮泥贴片五官",
+        "纸模人头折面",
+        "头模风格化",
+        "head modeling"
+      ],
+      "applies_when": [
+        "头部新建或返修，先区分整身与局部。真实解剖适用的人脸还原优先采用 GNM，贴片结构优先直接建模"
+      ],
+      "exclude_when": [
+        "只修材质或已有绑定，无需重新选择头部结构"
+      ],
+      "required_facts": [
+        "intended_use",
+        "head_proportions",
+        "facial_structure",
+        "style_constraints",
+        "reconstruction_cost"
+      ],
+      "requires": [
+        "blender.blockout-and-refinement"
+      ],
+      "verification": [
+        "blender.acceptance.blockout"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.head-integration",
+      "title": "保留原角色风格的换头与头颈返修",
+      "entry": "references/procedures/characters/head-integration.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "head",
+        "character",
+        "modeling"
+      ],
+      "aliases": [
+        "表情头接回身体",
+        "GNM 换头",
+        "低多边形手绘脸",
+        "换头后脸变胖",
+        "眉毛胡须色差",
+        "胡子形状不对",
+        "发型走样",
+        "发髻被遮挡",
+        "发髻束带遮挡",
+        "脖子发黑",
+        "黑色高领",
+        "后颈突出",
+        "后颈凸起",
+        "耳后接缝",
+        "头身焊接",
+        "头部和身体焊接成一体",
+        "清理重复耳朵和颈部",
+        "双层脖子",
+        "换头保留表情形态键",
+        "转头时脖子裂开",
+        "头颈穿插",
+        "发际线漏底",
+        "发壳和额头之间透出背景",
+        "头颈色差",
+        "脖子一圈暗边",
+        "颈部动态自交",
+        "低头张嘴时下巴穿插",
+        "neck seam"
+      ],
+      "applies_when": [
+        "已有角色换头或局部返修，需要保留身份、原有轮廓、贴图或表情"
+      ],
+      "exclude_when": [
+        "从零选择整身底模",
+        "仅拟合人脸身份参数或重置插件控件"
+      ],
+      "required_facts": [
+        "intended_use",
+        "reference_view",
+        "style_constraints",
+        "topology_constraints"
+      ],
+      "requires": [],
+      "verification": [
+        "blender.local-feature-review",
+        "blender.acceptance.character-export"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-python-modeling.overview",
+      "title": "Blender 建模与场景",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Blender",
+        "建模",
+        "场景",
+        "局部返修预览",
+        "专业资源触发表"
+      ],
+      "applies_when": [
+        "使用 bpy 创建、检查、修复或导出 Blender 场景与三维资产"
+      ],
+      "exclude_when": [
+        "纯二维生成或 Blender 本体安装故障"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.character-references",
+      "title": "GNM Body V4 全身基模、原生手部、骨架与蒙皮",
+      "entry": "references/procedures/characters/character-references.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "animate"
+      ],
+      "subjects": [
+        "character",
+        "hand",
+        "modeling",
+        "head"
+      ],
+      "aliases": [
+        "GNM Body 面部残差与脸型参考拟合",
+        "GNM Body",
+        "GNM Body V4",
+        "GNM Body 原生绑定",
+        "GNM Body 全身建模",
+        "GNM Body 手型",
+        "人体底模",
+        "整身角色头部拟合",
+        "GNM 全身角色",
+        "类人模型",
+        "完整参考模型",
+        "人体参数化基模",
+        "全身蒙皮权重"
+      ],
+      "applies_when": [
+        "新建或重制整身时判断人体结构适用性，生成统一网格，调整原生手型与脸型，回读骨架和形变"
+      ],
+      "exclude_when": [
+        "仅需生成连贯跑跳动作序列"
+      ],
+      "required_facts": [
+        "intended_use"
+      ],
+      "requires": [],
+      "verification": [
+        "blender.acceptance.blockout",
+        "blender.acceptance.hand-poses",
+        "blender.acceptance.joint-correctives"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/gnm_body.py",
+        "scripts/gnm_body_rig.py",
+        "scripts/gnm_keys.py",
+        "scripts/character_asset_output.py"
+      ]
+    },
+    {
+      "id": "blender.hand-construction",
+      "title": "静态与可变形人手制作、手型风格化与静止堆指修正",
+      "entry": "references/procedures/characters/hand-construction.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair"
+      ],
+      "subjects": [
+        "hand"
+      ],
+      "aliases": [
+        "人手",
+        "手掌",
+        "finger",
+        "hand topology",
+        "手指建模",
+        "掌指比例",
+        "静止手指堆叠",
+        "指根拥挤",
+        "手指穿插"
+      ],
+      "applies_when": [
+        "新建有独立手指的手，或静止姿态已有指根拥挤、指节穿插"
+      ],
+      "exclude_when": [
+        "仅由蒙皮或动作导致的异常进入手部形变诊断"
+      ],
+      "required_facts": [
+        "intended_use"
+      ],
+      "requires": [],
+      "verification": [
+        "blender.acceptance.hand-poses"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/domain_checks.py"
+      ]
+    },
+    {
+      "id": "blender.hand-deformation",
+      "title": "握拳塌陷与手指扭曲诊断",
+      "entry": "references/procedures/characters/hand-deformation.md",
+      "kind": "procedure",
+      "tasks": [
+        "repair",
+        "optimize"
+      ],
+      "subjects": [
+        "hand"
+      ],
+      "aliases": [
+        "握拳塌陷",
+        "手指扭曲",
+        "finger collapse",
+        "hand deformation"
+      ],
+      "applies_when": [
+        "静止网格正常但握拳、弯指或摆姿后塌陷"
+      ],
+      "exclude_when": [
+        "静止时已有指根或布线错误，先查手部制作"
+      ],
+      "required_facts": [
+        "rest_mesh_ok",
+        "intended_use",
+        "asset_exists"
+      ],
+      "requires": [],
+      "verification": [
+        "blender.acceptance.hand-poses"
+      ],
+      "conditions": {
+        "asset_exists": true
+      },
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/domain_checks.py"
+      ]
+    },
+    {
+      "id": "blender.wheel-construction",
+      "title": "汽车车轮制作",
+      "entry": "references/procedures/vehicles/wheel-construction.md",
+      "kind": "procedure",
+      "tasks": [
+        "create"
+      ],
+      "subjects": [
+        "wheel"
+      ],
+      "aliases": [
+        "汽车轮胎",
+        "轮毂",
+        "wheel tire tyre",
+        "铸造轮毂",
+        "五组双辐"
+      ],
+      "applies_when": [
+        "新建车轮并确定滚动轴、轮毂与轮胎结构"
+      ],
+      "exclude_when": [
+        "只排查已有车轮偏心、打滑或摆动"
+      ],
+      "required_facts": [
+        "intended_use"
+      ],
+      "requires": [],
+      "verification": [
+        "blender.acceptance.wheel-motion"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/domain_checks.py",
+        "scripts/production_checks.py"
+      ]
+    },
+    {
+      "id": "blender.wheel-motion",
+      "title": "车轮偏心与滚动诊断",
+      "entry": "references/procedures/vehicles/wheel-motion.md",
+      "kind": "procedure",
+      "tasks": [
+        "repair",
+        "animate",
+        "optimize"
+      ],
+      "subjects": [
+        "wheel"
+      ],
+      "aliases": [
+        "车轮偏心",
+        "轮子打滑",
+        "wheel wobble rolling"
+      ],
+      "applies_when": [
+        "已有车轮在旋转、滚动时偏心、摆动或打滑"
+      ],
+      "exclude_when": [
+        "仅绘制无运动目标的静态轮胎"
+      ],
+      "required_facts": [
+        "rolling_mode",
+        "axis",
+        "asset_exists"
+      ],
+      "requires": [],
+      "verification": [
+        "blender.acceptance.wheel-motion"
+      ],
+      "conditions": {
+        "asset_exists": true
+      },
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/domain_checks.py"
+      ]
+    },
+    {
+      "id": "blender.rigging-and-skinning",
+      "title": "角色绑定与蒙皮交付",
+      "entry": "references/procedures/characters/rigging-and-skinning.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "character"
+      ],
+      "aliases": [
+        "骨骼",
+        "蒙皮",
+        "绑定",
+        "skinning rig export",
+        "export animated rig to gltf",
+        "骨架",
+        "添加骨架",
+        "骨骼分析",
+        "动作匹配与权重复测",
+        "动画控制器验收",
+        "T Pose 腋下串权",
+        "裸身关节与衣层验收",
+        "rigging",
+        "armature"
+      ],
+      "applies_when": [
+        "建立或修复骨骼层级、蒙皮权重、变形及骨骼导出"
+      ],
+      "exclude_when": [
+        "只有静态外形且无变形要求"
+      ],
+      "required_facts": [
+        "intended_use",
+        "target_format"
+      ],
+      "requires": [
+        "blender.character-delivery"
+      ],
+      "verification": [
+        "blender.acceptance.character-export"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/domain_checks.py",
+        "scripts/character_rig.py",
+        "scripts/check_rig_deformation.py",
+        "scripts/asset_delivery.py",
+        "scripts/isolated_delivery.py"
+      ]
+    },
+    {
+      "id": "blender.character-delivery",
+      "title": "角色交付通用契约",
+      "entry": "references/character-delivery.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "repair",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "character"
+      ],
+      "aliases": [
+        "角色交付",
+        "rest pose",
+        "weights"
+      ],
+      "applies_when": [
+        "需要可变形角色或骨骼导出"
+      ],
+      "exclude_when": [
+        "明确仅制作静态雕塑"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.acceptance.hand-poses",
+      "title": "手部姿势验收",
+      "entry": "references/acceptance/hand-poses.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "手部姿势验收"
+      ],
+      "applies_when": [
+        "检查静止、握持和弯曲姿势的指间遮挡、接触和穿插"
+      ],
+      "exclude_when": [
+        "不能替代未执行的视觉或目标平台验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/domain_checks.py"
+      ]
+    },
+    {
+      "id": "blender.acceptance.wheel-motion",
+      "title": "车轮运动验收",
+      "entry": "references/acceptance/wheel-motion.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "车轮运动验收"
+      ],
+      "applies_when": [
+        "检查车轮转轴稳定性与滚动距离、转角的对应关系"
+      ],
+      "exclude_when": [
+        "不能替代未执行的视觉或目标平台验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/domain_checks.py"
+      ]
+    },
+    {
+      "id": "blender.acceptance.character-export",
+      "title": "角色导出验收",
+      "entry": "references/acceptance/character-export.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "角色导出验收"
+      ],
+      "applies_when": [
+        "角色导出后复查骨架、网格、权重与动画回读"
+      ],
+      "exclude_when": [
+        "不能替代未执行的视觉或目标平台验收"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/domain_checks.py",
+        "scripts/character_rig.py",
+        "scripts/asset_delivery.py",
+        "scripts/isolated_delivery.py"
+      ]
+    },
+    {
+      "id": "blender.animation-and-rigging",
+      "title": "动画与骨骼绑定",
+      "entry": "references/animation-and-rigging.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "character"
+      ],
+      "aliases": [
+        "Animation and Rigging Recipes",
+        "animation and rigging",
+        "关键帧",
+        "IK",
+        "骨架",
+        "绑定",
+        "animation constraints"
+      ],
+      "applies_when": [
+        "为对象或角色设置骨骼、约束、关键帧、驱动或烘焙运动"
+      ],
+      "exclude_when": [
+        "仅生成无运动要求的静态网格"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.asset-libraries",
+      "title": "资产库与复用",
+      "entry": "references/asset-libraries.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "library"
+      ],
+      "aliases": [
+        "Asset Libraries and Reuse",
+        "asset libraries",
+        "Asset Browser",
+        "资产浏览器",
+        "链接资产"
+      ],
+      "applies_when": [
+        "选择追加、链接、库覆盖或打包可复用 Blender 资产"
+      ],
+      "exclude_when": [
+        "只做项目外的文件同步"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.compatibility",
+      "title": "Blender 版本兼容性",
+      "entry": "references/compatibility.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "compatibility"
+      ],
+      "aliases": [
+        "Blender Version Compatibility",
+        "compatibility",
+        "Blender 版本",
+        "API compatibility"
+      ],
+      "applies_when": [
+        "核对不同 Blender 版本的 API、节点插口和功能可用性"
+      ],
+      "exclude_when": [
+        "处理与 Blender 版本无关的造型偏差"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.compositing-and-passes",
+      "title": "合成与渲染通道",
+      "entry": "references/compositing-and-passes.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "compositing"
+      ],
+      "aliases": [
+        "Compositing and Render Passes",
+        "compositing and passes",
+        "Cryptomatte",
+        "合成",
+        "EXR",
+        "render passes"
+      ],
+      "applies_when": [
+        "配置渲染通道、遮罩、合成节点和文件输出"
+      ],
+      "exclude_when": [
+        "只调整几何且不涉及渲染通道"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.export-and-packaging",
+      "title": "导出与资产打包",
+      "entry": "references/export-and-packaging.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "export"
+      ],
+      "aliases": [
+        "Export and Asset Packaging",
+        "export and packaging",
+        "GLB",
+        "glTF",
+        "FBX",
+        "导出",
+        "贴图丢失",
+        "web viewer",
+        "React 展示"
+      ],
+      "applies_when": [
+        "选择交付格式、导出对象和打包依赖并回读"
+      ],
+      "exclude_when": [
+        "只在编辑器中诊断场景不交付文件"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/asset_delivery.py",
+        "scripts/isolated_delivery.py"
+      ]
+    },
+    {
+      "id": "blender.facial-feature-fitting",
+      "title": "类人角色五官三维拟合与白模验收",
+      "entry": "references/procedures/characters/facial-feature-fitting.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "character"
+      ],
+      "aliases": [
+        "facial likeness geometry",
+        "五官不像参考",
+        "眼睑眼球配合",
+        "眼窝深度",
+        "鼻翼唇形",
+        "五官白模",
+        "五官采样点错位",
+        "侧脸不像"
+      ],
+      "applies_when": [
+        "参考身份差异适合 GNM 时优先生成拟合候选，按实际工作网格复验脸型和五官。",
+        "五官拟合点可能落在错误结构，或标点误差下降而独立轮廓变差。"
+      ],
+      "exclude_when": [
+        "参考明确采用画在平面上的五官且仅需调整表面图案。"
+      ],
+      "required_facts": [],
+      "requires": [
+        "blender.reference-preparation",
+        "blender.character-references",
+        "blender.reference-workspace-tool"
+      ],
+      "verification": [
+        "blender.fidelity-and-completion",
+        "blender.local-feature-review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.fidelity-and-completion",
+      "title": "参考还原度与完成条件",
+      "entry": "references/fidelity-and-completion.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Reference Fidelity and Completion Gates",
+        "fidelity and completion",
+        "固定镜头对比与整体精修",
+        "五官发型特征线叠图",
+        "正式贴图前白模验收",
+        "原图直比与阶段返修",
+        "局部未匹配日志",
+        "可见缺陷补图返修",
+        "通用风格样件流程"
+      ],
+      "applies_when": [
+        "对照原图和模块台账判定阶段完成度或优化副本的保真度"
+      ],
+      "exclude_when": [
+        "无参考目标的纯脚本语法检查"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.game-assets",
+      "title": "游戏资产制作",
+      "entry": "references/game-assets.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "game-asset"
+      ],
+      "aliases": [
+        "Game Asset Production",
+        "game assets",
+        "LOD",
+        "减面",
+        "碰撞网格",
+        "游戏资产",
+        "retopology"
+      ],
+      "applies_when": [
+        "按游戏预算设计拓扑、LOD、碰撞和实时资产"
+      ],
+      "exclude_when": [
+        "无实时交付需求的单张离线渲染"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.local-feature-review",
+      "title": "局部形体、浮雕与渲染审阅",
+      "entry": "references/local-feature-review.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "已有模型固定机位迭代",
+        "Local shape, relief and render review",
+        "local feature review",
+        "颜色定位图",
+        "像素回选与局部返修",
+        "多尺度局部复测",
+        "整区域差异扫描",
+        "全视图差异普查",
+        "内部部件差异检查",
+        "部件标签替换",
+        "逐部位返修清单",
+        "局部指标改善但整体形体仍不符",
+        "逐视角形体验收",
+        "可辨特征保护",
+        "跨轮简化累积",
+        "先整体后细节"
+      ],
+      "applies_when": [
+        "已有模型需要固定机位的局部对照、形体诊断或复验时查阅。",
+        "局部调整有改善但任一必查视角仍有差异时，先审无标记对照，按逐视角条件决定条目是否关闭，并在合回整模与导出回读时复查。",
+        "建模、贴图或优化可能改变可辨特征时，跨轮保存原图裁片、保护项及参考／已审版本／候选证据。",
+        "固定采样点易漏检时，对已配准的部件遮罩和特征线扫描连续差异块。",
+        "外轮廓相近但内部发际、胡须、眼裂等仍有偏差时，用配准的语义标签图检查部件替换。",
+        "参考差异涉及相邻部件、一体网格局部区域或遮挡时，用颜色定位对象及面组。"
+      ],
+      "exclude_when": [
+        "没有原始参考或可定位的渲染对照时不能判定局部还原度"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "tool_dependencies": [
+        "scripts/check_multiscale_differences.py",
+        "scripts/check_regional_differences.py",
+        "scripts/check_interior_differences.py"
+      ],
+      "status": "experimental"
+    },
+    {
+      "id": "blender.materials-and-nodes",
+      "title": "材质与节点",
+      "entry": "references/materials-and-nodes.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "material"
+      ],
+      "aliases": [
+        "Materials and Node Recipes",
+        "materials and nodes",
+        "PBR",
+        "Geometry Nodes",
+        "着色器",
+        "材质节点"
+      ],
+      "applies_when": [
+        "构建或修复 Blender 着色节点、PBR 贴图和程序材质"
+      ],
+      "exclude_when": [
+        "只调整拓扑或骨骼"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.mcp-workflow",
+      "title": "本地 Blender MCP 工作流程",
+      "entry": "references/mcp-workflow.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Local Blender MCP Workflow",
+        "mcp workflow",
+        "Blender MCP安装",
+        "缺少MCP",
+        "mcp-for-blender setup",
+        "安装插件"
+      ],
+      "applies_when": [
+        "当前 Blender 窗口、实时场景或视口需要连接、检查或修改"
+      ],
+      "exclude_when": [
+        "获准离线执行的独立副本任务且无需实时连接"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.modeling-recipes",
+      "title": "建模方法",
+      "entry": "references/modeling-recipes.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Modeling Recipes",
+        "modeling recipes"
+      ],
+      "applies_when": [
+        "选择网格、曲线、基础体或低分辨率几何构建方式"
+      ],
+      "exclude_when": [
+        "只处理已有渲染的后期合成"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.output-targets",
+      "title": "按交付目标选择制作方法",
+      "entry": "references/output-targets.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Output-Target Recipes",
+        "output targets"
+      ],
+      "applies_when": [
+        "按静帧、动画、游戏或打印用途选择建模与交付策略"
+      ],
+      "exclude_when": [
+        "只查询某个操作器签名"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.physics-and-simulation",
+      "title": "物理与模拟",
+      "entry": "references/physics-and-simulation.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "physics"
+      ],
+      "aliases": [
+        "Physics and Simulation",
+        "physics and simulation",
+        "布料穿透",
+        "布料碰撞",
+        "cloth collision",
+        "cloth simulation",
+        "fluid cache",
+        "刚体",
+        "布料模拟"
+      ],
+      "applies_when": [
+        "设置或排查刚体、布料、软体、流体等模拟与缓存"
+      ],
+      "exclude_when": [
+        "纯关键帧表演且无物理模拟"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.procedure-selection",
+      "title": "方案选择与执行",
+      "entry": "references/procedure-selection.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "方案选择与执行",
+        "procedure selection"
+      ],
+      "applies_when": [
+        "依据任务对象、已知症状和输入证据选择建模或修复流程"
+      ],
+      "exclude_when": [
+        "只需读取某个已知命令的参数"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.python-modeling",
+      "title": "Blender Python 建模约定",
+      "entry": "references/python-modeling.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Blender Python Modeling Rules",
+        "python modeling"
+      ],
+      "applies_when": [
+        "编写可重跑的 bpy 脚本并管理对象、数据块和上下文"
+      ],
+      "exclude_when": [
+        "纯二维制图或不涉及 Blender 的 Python 程序"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-python-modeling.reference.6dd9c4a1b5a2",
+      "title": "参考拟合的审查与设计",
+      "entry": "references/reference-fitting/architecture.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Reference fitting audit and design",
+        "architecture"
+      ],
+      "applies_when": [
+        "审查参考拟合的模块边界、已有接口与扩展设计"
+      ],
+      "exclude_when": [
+        "仅执行已定义的拟合任务"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender-python-modeling.reference.fbb871ab7c09",
+      "title": "可执行的参考拟合流程（阶段 0–4）",
+      "entry": "references/reference-fitting/workflow.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Executable reference-fitting workflow (Phase 0–4)",
+        "workflow"
+      ],
+      "applies_when": [
+        "固定参考、构造语义证据并执行可重复的参数拟合"
+      ],
+      "exclude_when": [
+        "没有参考目标的自由建模"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.reference-image-analysis",
+      "title": "参考图整体描述与局部几何分析",
+      "entry": "references/reference-image-analysis.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "AI Reference Image Analysis",
+        "reference image analysis",
+        "遮挡误判",
+        "照片黑区",
+        "负空间建模",
+        "隐藏结构补全",
+        "遮挡部件延续",
+        "结构化提示词",
+        "五官还原",
+        "机械装配关系",
+        "复杂曲面",
+        "单图精细还原"
+      ],
+      "applies_when": [
+        "从图像辨认结构、遮挡、伪影与隐藏面的推定依据",
+        "从原图提取构图和关键比例，或按特写修正角色神态、部件连接与曲面轮廓"
+      ],
+      "exclude_when": [
+        "只修复文件打包或导出路径"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "blender.acceptance.blockout"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "assets/reference-interpretation-template.json"
+      ]
+    },
+    {
+      "id": "blender.reference-workspace-tool",
+      "title": "将已导入参考应用于几何",
+      "entry": "references/reference-workspace-tool.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Apply imported references to geometry",
+        "reference workspace tool",
+        "局部修形的控制视图与参考锚点"
+      ],
+      "applies_when": [
+        "导入参考、核对标定并在几何脚本中使用参考坐标"
+      ],
+      "exclude_when": [
+        "仅生成参考图且尚不进入 Blender 场景"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.scene-diagnosis",
+      "title": "场景诊断",
+      "entry": "references/scene-diagnosis.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "场景诊断",
+        "scene diagnosis"
+      ],
+      "applies_when": [
+        "检查已有场景、对象、变换和依赖以定位异常"
+      ],
+      "exclude_when": [
+        "空场景创建且无现有数据需诊断"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/production_workspace.py"
+      ]
+    },
+    {
+      "id": "blender.scene-lighting-rendering",
+      "title": "场景、布光与渲染",
+      "entry": "references/scene-lighting-rendering.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "render"
+      ],
+      "aliases": [
+        "Scene, Lighting, and Rendering Recipes",
+        "scene lighting rendering",
+        "渲染",
+        "相机",
+        "灯光",
+        "Cycles",
+        "EEVEE"
+      ],
+      "applies_when": [
+        "配置摄影机、灯光、世界环境或渲染引擎"
+      ],
+      "exclude_when": [
+        "只修复权重或网格连接"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.staged-execution",
+      "title": "分阶段校验与按需渲染",
+      "entry": "references/staged-execution.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Fail-closed stages and selective rendering",
+        "staged execution",
+        "返修进度恢复",
+        "repair-loop.json"
+      ],
+      "applies_when": [
+        "恢复中断的返修、复验已保存的候选，或在最终交付前核对未关闭条目和实际回读版本。"
+      ],
+      "exclude_when": [
+        "纯说明或单次只读查询无需生成阶段回执"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.task-analysis",
+      "title": "任务分析",
+      "entry": "references/task-analysis.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "任务分析",
+        "task analysis"
+      ],
+      "applies_when": [
+        "明确建模用途、输入、保留项、阶段计划与验收范围"
+      ],
+      "exclude_when": [
+        "仅询问已知工具的用法"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.uv-and-texture-baking",
+      "title": "UV 接缝与贴图烘焙",
+      "entry": "references/uv-and-texture-baking.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [
+        "uv"
+      ],
+      "aliases": [
+        "模型修改后复查贴图",
+        "多视图贴图重影",
+        "眉眼重影与侧面唇线",
+        "UV and Texture Baking",
+        "uv and texture baking",
+        "UV 接缝",
+        "纹理接缝",
+        "UV seam",
+        "UV unwrap",
+        "烘焙",
+        "texel density"
+      ],
+      "applies_when": [
+        "处理 UV 接缝、纹理投影、烘焙或几何变化后的贴图复查"
+      ],
+      "exclude_when": [
+        "只改相机且不涉及表面映射"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.verification",
+      "title": "Blender 结果验证",
+      "entry": "references/verification.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Blender Result Verification",
+        "verification",
+        "退化三角形",
+        "面数超预算",
+        "三角化检查"
+      ],
+      "applies_when": [
+        "核验场景结构、几何、渲染、动画、保存或导出结果"
+      ],
+      "exclude_when": [
+        "仅有设计意向而没有可验收对象"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/production_checks.py",
+        "scripts/asset_delivery.py",
+        "scripts/isolated_delivery.py"
+      ]
+    },
+    {
+      "id": "blender.mesh-recovery",
+      "title": "生成扫描网格恢复与重拓扑",
+      "entry": "references/procedures/modeling/generated-mesh-recovery.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "optimize"
+      ],
+      "subjects": [
+        "mesh"
+      ],
+      "aliases": [
+        "扫描网格",
+        "AI模型清理",
+        "生成模型重拓扑",
+        "scan cleanup",
+        "generated mesh recovery",
+        "non manifold repair"
+      ],
+      "applies_when": [
+        "清理扫描、生成或雕刻得到的高密、破损或不整洁网格"
+      ],
+      "exclude_when": [
+        "只需在两套现成网格之间迁移数据"
+      ],
+      "required_facts": [
+        "intended_use",
+        "smallest_feature",
+        "budget"
+      ],
+      "requires": [
+        "blender.modeling-recipes",
+        "blender.production-sources"
+      ],
+      "verification": [
+        "blender.acceptance.mesh-recovery"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/production_checks.py"
+      ],
+      "source_ids": [
+        "blender-remesh",
+        "retopoflow"
+      ]
+    },
+    {
+      "id": "blender.data-transfer-repair",
+      "title": "重拓扑后的权重 UV 属性迁移",
+      "entry": "references/procedures/modeling/data-transfer-repair.md",
+      "kind": "procedure",
+      "tasks": [
+        "repair",
+        "create"
+      ],
+      "subjects": [
+        "mesh",
+        "character"
+      ],
+      "aliases": [
+        "权重迁移",
+        "属性转移",
+        "UV迁移",
+        "data transfer",
+        "weight transfer",
+        "topology mapping"
+      ],
+      "applies_when": [
+        "在明确的源与目标网格之间迁移权重、UV 或其他属性"
+      ],
+      "exclude_when": [
+        "没有可用源数据时不能据此恢复原值"
+      ],
+      "required_facts": [
+        "source_target_mapping",
+        "data_layers"
+      ],
+      "requires": [
+        "blender.production-sources"
+      ],
+      "verification": [
+        "blender.acceptance.mesh-recovery"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/production_checks.py"
+      ],
+      "source_ids": [
+        "blender-transfer"
+      ]
+    },
+    {
+      "id": "blender.joint-correctives",
+      "title": "关节修正形态键与驱动维护",
+      "entry": "references/procedures/characters/joint-correctives.md",
+      "kind": "procedure",
+      "tasks": [
+        "repair",
+        "animate",
+        "create"
+      ],
+      "subjects": [
+        "character",
+        "hand"
+      ],
+      "aliases": [
+        "修正形态键",
+        "关节修正",
+        "corrective shape keys",
+        "Corrective Smooth",
+        "Pose Shape Keys"
+      ],
+      "applies_when": [
+        "基础绑定与权重已核实，特定关节角度仍失真"
+      ],
+      "exclude_when": [
+        "静止形体、骨骼轴或基础权重尚未修正"
+      ],
+      "required_facts": [
+        "target_pose",
+        "topology_stable",
+        "target_format"
+      ],
+      "requires": [
+        "blender.character-delivery",
+        "blender.production-sources"
+      ],
+      "verification": [
+        "blender.acceptance.joint-correctives"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/production_checks.py"
+      ],
+      "source_ids": [
+        "blender-corrective",
+        "studio-pose-keys"
+      ]
+    },
+    {
+      "id": "blender.normal-bake-repair",
+      "title": "法线贴图接缝与烘焙错误诊断",
+      "entry": "references/procedures/surfacing/normal-bake-repair.md",
+      "kind": "procedure",
+      "tasks": [
+        "repair",
+        "create",
+        "export"
+      ],
+      "subjects": [
+        "uv",
+        "material"
+      ],
+      "aliases": [
+        "法线贴图接缝",
+        "烘焙黑斑",
+        "normal bake seam",
+        "normal map inverted",
+        "切线空间法线反向",
+        "cage ray distance"
+      ],
+      "applies_when": [
+        "高低模烘焙或导出后出现法线贴图接缝、反向或黑斑"
+      ],
+      "exclude_when": [
+        "只规划 UV 接缝，或未接法线图时已有基础几何异常"
+      ],
+      "required_facts": [
+        "triangulation",
+        "uv_layer",
+        "tangent_convention"
+      ],
+      "requires": [
+        "blender.uv-and-texture-baking",
+        "blender.production-sources"
+      ],
+      "verification": [
+        "blender.acceptance.normal-bake"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/production_checks.py"
+      ],
+      "source_ids": [
+        "blender-bake",
+        "blender-colour"
+      ]
+    },
+    {
+      "id": "blender.cloth-collision-repair",
+      "title": "布料穿透悬浮与爆炸诊断",
+      "entry": "references/procedures/simulation/cloth-collision-repair.md",
+      "kind": "procedure",
+      "tasks": [
+        "repair",
+        "animate"
+      ],
+      "subjects": [
+        "physics"
+      ],
+      "aliases": [
+        "布料穿透",
+        "布料爆炸",
+        "布料悬浮",
+        "cloth penetration",
+        "cloth collision repair",
+        "cloth explosion"
+      ],
+      "applies_when": [
+        "布料模拟中发生穿透、碰撞抖动或接触异常"
+      ],
+      "exclude_when": [
+        "静态服装网格缺陷且未使用模拟"
+      ],
+      "required_facts": [
+        "initial_intersection",
+        "collision_collection",
+        "scene_scale"
+      ],
+      "requires": [
+        "blender.physics-and-simulation",
+        "blender.production-sources"
+      ],
+      "verification": [
+        "blender.acceptance.cloth-contact"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/production_checks.py"
+      ],
+      "source_ids": [
+        "blender-cloth"
+      ]
+    },
+    {
+      "id": "blender.gltf-validation",
+      "title": "glTF 导出规范验证与重载验收",
+      "entry": "references/procedures/delivery/gltf-validation.md",
+      "kind": "procedure",
+      "tasks": [
+        "export",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "export"
+      ],
+      "aliases": [
+        "GLB规范验证",
+        "glTF validator",
+        "gltf validation",
+        "export validation",
+        "GLB导出错误"
+      ],
+      "applies_when": [
+        "需要校验 glTF 或 GLB 的结构、扩展、隔离重载与目标端表现"
+      ],
+      "exclude_when": [
+        "只交付 FBX 等其他格式"
+      ],
+      "required_facts": [
+        "consumer_version",
+        "required_extensions"
+      ],
+      "requires": [
+        "blender.export-and-packaging",
+        "blender.production-sources"
+      ],
+      "verification": [
+        "blender.acceptance.gltf-delivery"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/gltf_audit.py",
+        "scripts/validate_gltf.mjs"
+      ],
+      "source_ids": [
+        "khronos-io",
+        "khronos-validator",
+        "khronos-samples"
+      ]
+    },
+    {
+      "id": "blender.realtime-optimization",
+      "title": "源模型冻结、实时资产优化与保真回归",
+      "entry": "references/procedures/delivery/realtime-optimization.md",
+      "kind": "procedure",
+      "tasks": [
+        "optimize"
+      ],
+      "subjects": [
+        "game-asset",
+        "export"
+      ],
+      "aliases": [
+        "GLB减面",
+        "gltfpack",
+        "meshoptimizer",
+        "保留节点优化",
+        "asset optimization",
+        "node preservation",
+        "先还原再减面",
+        "源模型冻结",
+        "优化损失检查"
+      ],
+      "applies_when": [
+        "已核验源模型，要降低派生副本的加载、渲染或内存成本"
+      ],
+      "exclude_when": [
+        "未建立还原度基线时不以减面替代源模型制作"
+      ],
+      "required_facts": [
+        "optimization_goal",
+        "protected_capabilities",
+        "consumer_extensions",
+        "source_fidelity_review",
+        "frozen_source_sha256",
+        "regional_loss_tolerances"
+      ],
+      "requires": [
+        "blender.game-assets",
+        "blender.production-sources"
+      ],
+      "verification": [
+        "blender.acceptance.gltf-delivery"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/production_checks.py"
+      ],
+      "source_ids": [
+        "meshoptimizer"
+      ]
+    },
+    {
+      "id": "blender.acceptance.mesh-recovery",
+      "title": "网格恢复与数据迁移验收",
+      "entry": "references/acceptance/mesh-recovery.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "网格恢复与数据迁移验收"
+      ],
+      "applies_when": [
+        "网格清理或重拓扑后核对表面、结构与迁移属性"
+      ],
+      "exclude_when": [
+        "未执行项不得认证通过"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.acceptance.joint-correctives",
+      "title": "关节修正验收",
+      "entry": "references/acceptance/joint-correctives.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "关节修正验收"
+      ],
+      "applies_when": [
+        "核验修正形变的驱动角度、局部性和相邻姿势"
+      ],
+      "exclude_when": [
+        "未执行项不得认证通过"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.acceptance.normal-bake",
+      "title": "UV与法线烘焙验收",
+      "entry": "references/acceptance/normal-bake.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "UV与法线烘焙验收"
+      ],
+      "applies_when": [
+        "核验烘焙图像、法线方向与接缝在目标环境中的表现"
+      ],
+      "exclude_when": [
+        "未执行项不得认证通过"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.acceptance.cloth-contact",
+      "title": "布料接触验收",
+      "entry": "references/acceptance/cloth-contact.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "布料接触验收"
+      ],
+      "applies_when": [
+        "连续播放或采样检查碰撞、穿透及缓存一致性"
+      ],
+      "exclude_when": [
+        "未执行项不得认证通过"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.acceptance.gltf-delivery",
+      "title": "glTF交付与优化验收",
+      "entry": "references/acceptance/gltf-delivery.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "glTF交付与优化验收"
+      ],
+      "applies_when": [
+        "验证 glTF 格式、回读结果和优化前后成本与保真度"
+      ],
+      "exclude_when": [
+        "未执行项不得认证通过"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.production-sources",
+      "title": "Blender制作来源与采用边界",
+      "entry": "references/sources/production-sources.md",
+      "kind": "knowledge",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [
+        "source"
+      ],
+      "aliases": [
+        "制作规范来源",
+        "production sources"
+      ],
+      "applies_when": [
+        "核对本库制作流程原理与采用限制"
+      ],
+      "exclude_when": [
+        "来源本身不能替代本库实现验证"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.blockout-and-refinement",
+      "title": "基础形体搭建方法与分阶段细化",
+      "entry": "references/procedures/modeling/blockout-and-refinement.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "optimize",
+        "inspect"
+      ],
+      "subjects": [
+        "modeling"
+      ],
+      "aliases": [
+        "基础形体搭建",
+        "低模搭建",
+        "盒式建模",
+        "Cube 细分",
+        "blockout",
+        "box modeling",
+        "blockout refinement",
+        "复用已有模型",
+        "粗模剪影对比",
+        "阶段面数预算",
+        "源模型与交付副本",
+        "还原面数限制"
+      ],
+      "applies_when": [
+        "复杂新建、重大形体修改或已有资产需要确认细化前提"
+      ],
+      "exclude_when": [
+        "无关的小修不强制重新搭建；不能用细分等级代替形体验收"
+      ],
+      "required_facts": [
+        "intended_use",
+        "module_scope"
+      ],
+      "requires": [
+        "blender.modeling-recipes"
+      ],
+      "verification": [
+        "blender.acceptance.blockout"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/blockout_gate.py",
+        "scripts/stage_guard.py",
+        "assets/blender_task_template.py",
+        "scripts/production_workspace.py",
+        "scripts/construction_checks.py",
+        "scripts/production_checks.py"
+      ]
+    },
+    {
+      "id": "blender.acceptance.blockout",
+      "title": "基础形体验收与细化前置条件",
+      "entry": "references/acceptance/blockout.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect"
+      ],
+      "subjects": [
+        "modeling"
+      ],
+      "aliases": [
+        "基础形体验收",
+        "blockout acceptance",
+        "整模总计划、模块施工顺序与组装复验",
+        "逐视角剪影叠图、局部可见性清单与独立实查结论",
+        "逐件交领开口与连续领缘、单层及叠穿遮挡与侧向领宽",
+        "背面折脊、肩领接合与鞋后跟复核",
+        "可辨部件盘点与局部形状验收",
+        "衣下肢体连接与悬空手脚",
+        "人体底模来源、身体拟合与低模派生",
+        "发束网格与发流贴图选型",
+        "双手尺寸与指形",
+        "全身底模来源",
+        "body-base-lineage",
+        "脚袜鞋联合适配"
+      ],
+      "applies_when": [
+        "选定模块进入细化前检查"
+      ],
+      "exclude_when": [
+        "存在对象或成功执行 builder 不构成视觉通过"
+      ],
+      "required_facts": [
+        "module_scope"
+      ],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/blockout_gate.py",
+        "scripts/construction_checks.py",
+        "scripts/production_checks.py"
+      ]
+    },
+    {
+      "id": "blender.production-workspace",
+      "title": "新建空场景、渲染预检与隔离交付",
+      "entry": "references/production-workspace.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "export",
+        "repair"
+      ],
+      "subjects": [
+        "modeling"
+      ],
+      "aliases": [
+        "新建空场景",
+        "默认 Cube 混入",
+        "降噪器不可用",
+        "isolated asset export"
+      ],
+      "applies_when": [
+        "准备隔离的新建场景、编辑指定旧场景或预检渲染与交付副本"
+      ],
+      "exclude_when": [
+        "未知平台、未检查外观或未支持材质/动画不得声明完整交付"
+      ],
+      "required_facts": [
+        "intended_use"
+      ],
+      "requires": [
+        "blender.python-modeling"
+      ],
+      "verification": [
+        "blender.acceptance.usable-asset"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/production_workspace.py",
+        "scripts/asset_delivery.py",
+        "scripts/isolated_delivery.py",
+        "scripts/production_checks.py"
+      ]
+    },
+    {
+      "id": "blender.containers-and-connections",
+      "title": "容器底面与部件连接诊断修复",
+      "entry": "references/procedures/modeling/containers-and-connections.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "repair",
+        "inspect"
+      ],
+      "subjects": [
+        "modeling"
+      ],
+      "aliases": [
+        "杯底漏孔",
+        "把手浮空",
+        "辐条断开",
+        "连接拓扑",
+        "hollow container"
+      ],
+      "applies_when": [
+        "容器底部缺失、把手浮空、辐条断开或模块连接不符"
+      ],
+      "exclude_when": [
+        "未知平台、未检查外观或未支持材质/动画不得声明完整交付"
+      ],
+      "required_facts": [
+        "intended_use"
+      ],
+      "requires": [
+        "blender.blockout-and-refinement"
+      ],
+      "verification": [
+        "blender.acceptance.blockout",
+        "blender.acceptance.usable-asset"
+      ],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/construction_checks.py",
+        "scripts/production_checks.py"
+      ]
+    },
+    {
+      "id": "blender.acceptance.usable-asset",
+      "title": "图片模型的用途与交付分级验收",
+      "entry": "references/acceptance/usable-asset.md",
+      "kind": "acceptance",
+      "tasks": [
+        "inspect",
+        "export"
+      ],
+      "subjects": [
+        "modeling"
+      ],
+      "aliases": [
+        "可用资产验收",
+        "usable asset acceptance",
+        "动画交付门槛"
+      ],
+      "applies_when": [
+        "按展示、复用、绑定或动画用途判定图片模型的实际交付等级"
+      ],
+      "exclude_when": [
+        "未知平台、未检查外观或未支持材质/动画不得声明完整交付"
+      ],
+      "required_facts": [
+        "intended_use"
+      ],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/asset_delivery.py",
+        "scripts/isolated_delivery.py"
+      ]
+    },
+    {
+      "id": "blender.reference-preparation",
+      "title": "建模前参考路线选择与证据门禁",
+      "entry": "references/reference-preparation.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair"
+      ],
+      "subjects": ["head", "character"],
+      "aliases": [
+        "跳过多视图",
+        "单图可见外形预览",
+        "参考准备",
+        "头部参考检查",
+        "全身图五官看不清",
+        "面部精修参考不足",
+        "reference preparation",
+        "concept-multiview-sheet"
+      ],
+      "applies_when": [
+        "照片/已有设计转模型，需要选择或验收建模参考，精修前核对脸部可辨性和缺少的方向"
+      ],
+      "exclude_when": [
+        "不构成隐藏几何的实测证明"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "tool_dependencies": [
+        "scripts/reference_preparation.py"
+      ]
+    },
+    {
+      "id": "blender.inflate-parts",
+      "title": "二维分件转 3D 道具与握持点校准",
+      "entry": "references/procedures/modeling/inflate-parts.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "animate"
+      ],
+      "subjects": [
+        "prop",
+        "mesh"
+      ],
+      "aliases": [
+        "二维分件转3D",
+        "皮影提灯加厚",
+        "PNG轮廓膨胀",
+        "剪纸厚度",
+        "3d-inflate"
+      ],
+      "applies_when": [
+        "正面轮廓和目标厚度足以定义道具截面"
+      ],
+      "exclude_when": [
+        "需要由多视图确定的隐藏结构或真实内腔"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.stylized-trees",
+      "title": "中模半写实半国画树木、LOD、预烘焙与风动",
+      "entry": "references/procedures/modeling/stylized-trees.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "game-asset",
+        "trees",
+        "foliage"
+      ],
+      "aliases": [
+        "风格化树木",
+        "中模半写实半国画",
+        "松树枝干",
+        "垂柳树冠",
+        "柳冠像伞",
+        "银杏叶簇",
+        "老槐树",
+        "树木 LOD",
+        "树木预烘焙",
+        "柳丝断开",
+        "树叶风动",
+        "stylized trees",
+        "foliage LOD",
+        "vertex wind"
+      ],
+      "applies_when": [
+        "制作或修复实时树木模型及其分级、材质和风动"
+      ],
+      "exclude_when": [
+        "仅需二维绘画、关卡布局或纯引擎故障诊断"
+      ],
+      "required_facts": [
+        "target_engine",
+        "view_distance",
+        "performance_budget"
+      ],
+      "requires": [
+        "blender.game-assets"
+      ],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "query_exclusions": [
+    "wheel event",
+    "onwheel",
+    "浏览器滚轮",
+    "鼠标滚轮",
+    "Blender crashes",
+    "Blender installation",
+    "Blender install",
+    "启动崩溃",
+    "安装失败"
+  ],
+  "excluded_paths": {
+    "references/reference-fitting/evals/README.md": "Historical measurement or migration evidence; not an execution guide.",
+    "references/reference-fitting/evals/metrics-table.md": "Historical measurement or migration evidence; not an execution guide.",
+    "references/modeling-stages.md": "入口的分阶段执行细则，检索使用已有粗模、参考拟合、返修及交付条目。"
+  },
+  "context_exclusions": [
+    "React",
+    "JavaScript"
+  ],
+  "domain_terms": [
+    "Blender",
+    "bpy",
+    "GLB",
+    "glTF",
+    "FBX",
+    "建模",
+    "三维模型"
+  ]
+}

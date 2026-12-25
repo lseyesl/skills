@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "animation-principles.overview",
+      "title": "动画原则与动作审查",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "animate",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "动画原则",
+        "审片",
+        "只评价动作节奏",
+        "检查动画节奏"
+      ],
+      "applies_when": [
+        "需挑选或审阅动作姿势、节拍或轨迹"
+      ],
+      "exclude_when": [
+        "仅制作静态资产"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "animation-principles.motion-review",
+      "title": "按帧诊断动作与节奏",
+      "entry": "references/motion-review.md",
+      "kind": "knowledge",
+      "tasks": [
+        "animate",
+        "inspect"
+      ],
+      "subjects": [],
+      "aliases": [
+        "定姿与动画首帧偏差",
+        "重量表现自检",
+        "同物异重",
+        "重量与犹豫",
+        "预备动作",
+        "跟随动作",
+        "帧间距",
+        "运动弧线",
+        "镜头焦点",
+        "关键姿势与逐帧推进",
+        "次要表演的删减测试",
+        "跨帧体积",
+        "材质形变",
+        "表演夸张",
+        "单变量表演对照",
+        "动作表现角色性格",
+        "接触缓冲",
+        "分部位缓入缓出",
+        "挤压与拉伸",
+        "轮廓相切"
+      ],
+      "applies_when": [
+        "检查承重、发力与惯性，轻重有歧义或要求比较时再做同物异重实验",
+        "需挑选或审阅动作姿势、节拍或轨迹"
+      ],
+      "exclude_when": [
+        "仅制作静态资产"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "animation-principles.shot-review",
+      "title": "镜头编排与成片诊断",
+      "entry": "references/shot-review.md",
+      "kind": "knowledge",
+      "tasks": [
+        "animate",
+        "inspect",
+        "produce",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "换装表演复核",
+        "空间层次",
+        "相机运动",
+        "画面转场",
+        "多动作编排",
+        "持续循环",
+        "情绪设计",
+        "按症状排查",
+        "运动不适",
+        "双人递信与道具交接",
+        "换手时看不清道具归属",
+        "切镜后认不出道具去向"
+      ],
+      "applies_when": [
+        "多主体、运镜或剪辑影响事件可读性，或需定位情绪与节奏偏差"
+      ],
+      "exclude_when": [
+        "仅制作静态资产"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {}
+}

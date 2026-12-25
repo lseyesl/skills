@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "task_id": "replace-me",
+  "purpose": "填写建模用途",
+  "route": "generated",
+  "reason": "说明为什么需要生成视图、可以复用已有视图，或为什么当前局部编辑只需单视图",
+  "facts": {"scope": "whole_model", "projection": "unknown", "needs_hidden_shape": true, "needs_pose_normalization": false},
+  "style_selection": {"id": null, "reason": null, "region": null, "shape_cue": null, "surface_cue": null},
+  "selected_skill": "concept-multiview-sheet",
+  "source_images": [{"path": "reference/source.png", "sha256": null}],
+  "construction_images": [{"path": "reference/front.png", "sha256": null}, {"path": "reference/right.png", "sha256": null}],
+  "generation_record": {"path": "reference/generation-record.json", "sha256": null},
+  "source_fidelity_review": {"path": "reference/source-fidelity-review.json", "sha256": null}
+}

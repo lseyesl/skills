@@ -1,0 +1,14 @@
+{
+  "manifest": "manifest.json",
+  "motion": "motion.json",
+  "contacts": "contacts.json",
+  "clip": "lantern-signal",
+  "beats": [
+    {"frame": 1, "label": "Ready"},
+    {"frame": 17, "label": "Prepare"},
+    {"frame": 31, "label": "Lift"},
+    {"frame": 43, "label": "Peak"},
+    {"frame": 55, "label": "Answer"},
+    {"frame": 72, "label": "Hold"}
+  ]
+}

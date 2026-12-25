@@ -1,0 +1,93 @@
+# 参考建模与分阶段交付
+
+先按[设计来源](modeling-inputs.md)分配约束。以下原图、多视图、图片工作区及还原台账要求适用于图片还原部分。文字原创和三维拟合仍检查粗模、连接及交付约束。
+
+看图试形和单镜头还原按[整体与局部分析](reference-image-analysis.md#visual-brief)核验实际渲染，局部返修只复查受影响的形体与相邻连接。以下计划、多视图、工作区和台账要求用于正式整模或项目指定的相应阶段。
+
+保留原图可见设计，根据对象、材质及姿态的常规结构补全遮挡部位。用户指定的例外只适用于其声明范围。完整着装角色在粗模清单中逐侧登记袖内与裙内的肢体支撑链，隐藏外衣检查肩到手、髋到脚的实际连接；源模型和交付文件均需保留已验收结构。按[衣下肢体检查](acceptance/blockout.md#covered-limbs)执行。见 [隐藏结构的解读](reference-image-analysis.md#complete-hidden-structure)。
+
+制作正式参考整模前先完成 [参考准备](reference-preparation.md)。正式参考整模在粗模前备齐并审阅多视图；复用合适的已审视图，获准生成时用原图调用 `concept-multiview-sheet` 补足缺失方向。单视图也适用于满足条件的局部编辑。无参考、用户豁免或仅诊断均须如实登记；缺少必要准备时保留未通过状态。
+
+新建整身按[GNM Body 与自建选型](procedures/characters/character-references.md#body-base-workflow)保留原始工作身体快照，再拟合比例、关节与连接。验收后依此制作服装、减面或重拓扑。指定资产与局部返修沿用原身体。分件练习偶、机械关节及不需要人体拓扑的预览按设计自建。
+
+选择有代表性的局部试验，使用已有的分阶段校验流程执行，独立验收并回归检查其他能力。失败时回查与结果相矛盾的诊断。专项流程包括 [手部建模](procedures/characters/hand-construction.md)、[手部形变](procedures/characters/hand-deformation.md)、[车轮建模](procedures/vehicles/wheel-construction.md)、[车轮运动](procedures/vehicles/wheel-motion.md) 和 [骨骼绑定与蒙皮](procedures/characters/rigging-and-skinning.md)。整身先复用工作网格的双手和腕部。逐指建模的角色应在粗模阶段分别检查双手及摆姿后的手指体积，静态角色也适用。这些流程的适用范围仍需实际任务和视觉证据验证。
+
+<a id="blockout-before-refinement"></a>
+
+## 粗模验收后再精修
+
+参考图要求保留类人角色五官身份时，执行[五官几何拟合](procedures/characters/facial-feature-fitting.md)。先核脸型及支撑结构，再按正、侧和可用前斜参考逐项拟合眼眶、眼睑与眼球、鼻翼鼻底、嘴角和唇体。将同名网格锚点、可见性、容差及白模检查写入现有施工计划。几何项通过且与定稿直比后再冻结白模和烘焙。
+
+用采样点驱动建模参数或网格时，先做[锚点核对与独立验收](reference-fitting/workflow.md#landmark-audit-and-independent-checks)。改前核对原图和模型上的双边标点、实际承载表面及点的可信度，改后用预先留出的曲线、轮廓或其它可信视角验收。参数触边或数值改善而形状退化时，回查标点并复测可疑点的影响。
+
+参考驱动的返修按[逐视角形体判定](local-feature-review.md#visual-acceptance-by-view)执行。改前冻结每个必查视角的形状条件。复验先看无标记的参考／基线／候选图并写下残差，再看脚本指标。局部改善可保留为下一轮基线；任一必查条件仍不符或缺证据，条目保持开放。合回整模后按同一条件复查，交付导出件时还要在回读件上复验。
+
+参考驱动的建模和贴图默认保留原图可辨、影响识别的特征。编辑前按[可辨特征保护与跨轮复验](local-feature-review.md#protect-visible-features)记录原图局部证据和已验收版本；每次修改同时对照原图、已验收版本和候选，保护关联部位。整体验收时逐项重看已关闭的特征。受输出规格约束的可辨特征简化，按[简化条件](fidelity-and-completion.md#acceptable-reasons-for-simplification)记录依据、受损细节和同机位证据。
+
+生成的参考图要分别通过原图忠实度和跨视图一致性审阅。使用多视图技能的可见特征台账和原图核对记录。建模前保留原图、提示词、生成图的哈希和局部对照。复用旧参数时仍须检查本次的参考图。
+
+已有透明分件，需要为剪纸、皮影或软饰件增加厚度时，可选[二维分件转 3D 道具](procedures/modeling/inflate-parts.md)，按原图握点挂接并检查摆动。
+
+复杂创建或主要形体修改遵循 [粗模与精修](procedures/modeling/blockout-and-refinement.md)：分解资产，记录各模块的方法和理由，建立低分辨率形体，检查后按部位细化。可选盒式建模、基本体组合、曲面、曲线、雕刻或复用资产。检查实际形体后再决定能否细化。
+
+精修前取得与当前粗模、计划和依赖相符的 [粗模验收](acceptance/blockout.md) 证据。局部任务复用合适的粗模，保留审阅过的源资产或等效的冻结状态。已有拟合流程可用自己的快照和审阅记录完成等效检查。
+
+先按 [参考解读](reference-image-analysis.md#interpret-the-reference-before-tracing-or-choosing-geometry) 区分真实边界、遮挡与反射，说明重复结构的依据。在建模计划中区分交付指标与可选的运行资源限制。先建成忠实于原图的源模型，审阅并冻结后，按 [实时优化](procedures/delivery/realtime-optimization.md) 处理派生交付副本。还原过程中保留可见结构和重要曲率。粗模分辨率、增加面数或施工遮罩吻合度都不能决定最终还原度。在关键阶段执行 [源几何与回读检查](verification.md#source-evaluated-triangles-and-reimport-are-distinct-layers)，独立检查原图忠实度。分别报告源模型的质量和优化副本的质量与成本；外观明显退化时保护项未通过。
+
+## 参考与返修检查
+
+- 先生成设计图再建模时，主动用 `concept-multiview-sheet` 补控制视图并审查姿态、投影。需要完整图集时使用五或六视图。除符合单图预览条件外，单张照片新建整模应在粗模前补方向；简单编辑或用户明确豁免时可跳过。生成的隐藏面标记为推定。存在问题的图集仅供预览，事后模型渲染不能补证建模前的审阅。
+- 第一张建模参考图生成前确定角色用途和绑定／静止姿势。可复用角色或用途未指定时，默认采用解剖结构适合的中立姿态，如人体 A/T 姿势、四足站姿，四肢分开、连接处清晰。坐姿或动作图保留为外观及表演参考，另生成并审查中立姿态的多视图。交给多视图技能时一并传递角色用途与选定姿势。明确要求固定姿势或静态雕塑时，从首图、侧面到粗模均保留该姿势。见 [角色交付](character-delivery.md#reference-and-rest-pose-before-modeling)；仍须实际检查绑定条件。
+- 建模前在 Blender 中搭建参考工作区。各图分别以沿对应轴摆放的图像空物体导入，校准比例和原点，设置透明度、前置显示和按轴可见性。在正面和侧面核查真实叠图；图像分析 JSON 或导入数量不足以证明校准。见 [参考图分析](reference-image-analysis.md)。
+- 导入多张施工视图前检查项目的 `multiview_review`，其中包含源哈希、姿态、比例、投影、结构、外观、轴向，以及 `passed`、`partial` 或 `blocked` 状态。整套 `passed` 后才导入冻结的干净控制图，部分通过时退回多视图流程。工作区工具检查范围和源文件版本，视觉一致性需要审图。见 [建模前审阅](../../concept-multiview-sheet/references/pre-model-review.md)。
+- 根据参考图局部改形时（包括独立 Blender 脚本），先确定要修改的轮廓和相邻接触点。修改前在 `required_landmarks` 声明控制视角与锚点，为本次修改重新设置参考并使用映射坐标驱动形变。交付前在同一叠图核对目标与相邻接触。缺方向时先补参考，生成的遮挡面标为推定。
+- 通用构建器使用 [可执行参考工作区](reference-workspace-tool.md)，通过特征点映射取得坐标或截面，在重建及交付前检查场景状态和审阅记录。模板须显式声明有参考、原创无参考或用户豁免。现有拟合器可继续使用等效的校准像素映射和对照流程。仅导入或打包图片不能证明参考参与了建模。
+- AI 参考图可能出错。依据可靠原图、解剖或机械结构及一致的视图解释伪影，并记录解决办法。重大歧义无法按证据消解时向用户确认，其他部位继续制作。保留身份特征，避免复刻不可能的结构。
+- 参考驱动任务先读 [还原度与完成条件](fidelity-and-completion.md)，精模前建立部位台账，分别跟踪语义模块和识别特征，不按 Blender 对象数推算完成度。
+- 分开验收 `blockout`、`feature-complete` 和 `final`。轮廓相似、主视图美观、物体多或存在占位体都不足以认定最终还原完成。
+- 分别报告匹配、简化、粗模和缺失的模块数。台账覆盖率表示记录数量；认定 `matched` 还需要指定视角的对比证据。
+- 每个实质阶段都要验证预期对象、数据和实际视觉结果。
+- 参考驱动的返修以最新可编辑版本为基线，在派生副本上执行 [固定镜头返修对比](local-feature-review.md#iterate-an-existing-asset)。先用 [全视图差异普查](local-feature-review.md#全视图差异普查) 在每个可配准视角上找未经列举的异常，再对有可辨边界的关键部位运行 [整区域差异扫描](local-feature-review.md#整区域差异扫描)，对轮廓内可辨的发际、胡须、眼裂等运行 [内部部件差异检查](local-feature-review.md#轮廓内部的部件差异)，再逐部位对照参考与渲染，落盘 [逐部位返修清单](local-feature-review.md#reference-difference-list)。整理清单时先分类、合并不同视角下指向同一改动的条目，再按影响和覆盖依赖排序。整理完才按清单执行，每项修改后单独验收，不合格继续本项。清单处理完后整体验收，把发现的不合格项新增或重开到清单，整理后再次执行。相邻部件、遮挡或一体网格局部的差异，使用 [颜色定位流程](local-feature-review.md#color-guided-repair)锁定对象及面组。
+- 多视图共同向同一表面供色时，烘焙前在台账的 `projected_features` 登记高对比特征。修复已有模型上的重复标记时也要补录。按 [多视图投射检查](uv-and-texture-baking.md#multi-view-projection-check) 检查烘焙或重影修复。
+- 批量渲染前通过 [局部形体与细节审阅](local-feature-review.md)，在实际求值的网格和预期照明下检查表面朝向、厚度、连接与标志性浮雕。已有快照时，保留参考裁图与固定镜头的白模／材质对照。先验收一个代表性重复部件，确认实际渲染中能读出对应细节。
+- 即使用户只给图，也应在整模参考通过审阅后、建立 Blender 工作区前确认造型和表面线索，在参考准备中记录 [风格选择与试样](fidelity-and-completion.md#style-sample)。按用户指定或图中可辨的风格查阅 [风格索引](../../blender-styles/SKILL.md)，仅加载选定风格和必要参考；仍须核查比例、几何和交付质量。
+
+<a id="workflow"></a>
+
+## 工作流程
+
+**开始或恢复建模返修循环时，先核对已有施工计划。** 对进入建模返修循环的任务，把计划保存在当前任务目录的 `modeling-plan.json`。参考对照差异和执行顺序保存在计划旁的 `repair-differences.md` 或项目既有的等效清单。每轮编辑前和验证后按[上下文恢复步骤](staged-execution.md#resume-modeling-loop)更新 `repair-loop.json`，引用清单路径和当前条目 ID。上下文压缩、换会话或重开 Blender 后，先核对计划、清单、模型和最近一次验证证据，再执行记录中的下一步。已有计划沿用原路径。
+
+以下完整流程用于生产与复杂标准任务。快速预览只执行适用的参考、实际结构、外观及保存回读检查。
+
+1. **确定交付与总计划。** 新建整模先在任务记录中列出用途、风格目标、参考来源、交付物及阶段里程碑。待审参考和待定风格注明状态，第 3 步再落实风格。 明确场景或模型改动、实际尺度、格式、输出路径、参考图和现有 `.blend` 的保留要求。角色在生成参考前确定静态、复用或绑定用途及静止姿态；同时需要固定展示姿势时另行保留。可推定普通美术细节，影响结果的尺寸和破坏性改动须有依据。
+2. **分析参考。** 阅读 [参考图分析](reference-image-analysis.md) 和 [还原度与完成条件](fidelity-and-completion.md)。提取归一化剪影和各视角比例，登记可见模块、重复数量、刻意的不对称及识别特征。逐区确认可靠证据、AI 伪影和跨视图冲突，记录推定依据。重大选择仍无法判断时再询问用户。缺乏尺度锚点时采用归一化尺度，实际尺寸标为未知。
+3. **确认整模风格。** 参考驱动的新建整模在所需视图通过审阅后，依据用户目标和原图确认主风格，在参考准备记录中填写 `style_selection`。用户已指定的风格从准备参考时就沿用；此处核对并记录依据。索引未收录时填写 `unlisted` 和理由。进入 Blender 完成参考校准后，再按[风格样件流程](fidelity-and-completion.md#style-sample)制作代表部位的小样。
+4. **检查 Blender。** 允许离线执行的独立文件任务可直接用 CLI 在任务副本上运行，核验保存文件及渲染结果。仅实时路径需要以下检查。缺少 MCP 工具且已获配置授权时按 [上游安装步骤](mcp-workflow.md#missing-mcp-install-the-upstream-integration-then-verify) 为实际客户端配置服务端和插件，核验连接后继续原阶段。依次调用 `get_addon_status`、`get_scene_info`，必要时用 `get_object_info` 查具体对象。连接失败按 [MCP工作流程](mcp-workflow.md) 有限重试，先检查进程，必要时用正常界面启动 Blender（可最小化），重试后才请求用户手动启动。不要用 `--background` 或 `-b` 恢复 MCP。若用户只需要脚本，可交付脚本并标明未执行。
+5. **初始化工作区。** 新建时激活任务专属空场景，按 Asset、Coarse、References、Studio 区分对象，移除默认启动对象。编辑时明确已有场景并检查，保留原有数据。确定归属、单位、轴向、范围，保存重开后核对活动场景。见 [制作工作区](production-workspace.md)。
+6. **建立参考工作区。** 将各视图导入专属集合，作为朝向对应正交轴的图像空物体。透明度可从 0.35–0.5 起调，设置前置显示和按面／轴可见性。校准中线、地面、原点、比例和特征点后锁定选择与变换。可靠性不足的视图只作补充。实际查看可见参考的正面和侧面截图，并保留打包的图像及校准、解读记录。仅在无视觉参考或用户明确豁免时跳过；无法运行 Blender 时如实标记未执行。
+7. **编制施工计划。** 新建整模在参考审阅与校准完成后、创建第一块角色或资产网格前，按[两阶段规划](task-analysis.md#construction-plan)写出模块先后和每步通过条件。整身计划先填快照目标路径，再独立生成、验收并冻结身体快照，之后才加载计划和执行粗模。 按模块记录表示方法、选型依据、关联对象、连接、依赖及检查项。参考驱动任务在粗模前根据已审视图生成[逐视角清单](acceptance/blockout.md#reference-checklist)，先逐图盘点可辨部件，再把台账逐项对应到计划的模块、控制视角和可判断对错的局部形状条件。小部件登记同尺度特写，逐项核对轮廓、开口、厚度与相邻部件的连接或遮挡。逐视角写清参考中应露出的形状与遮挡范围。每个控制视角先审整身双色剪影叠图，再审局部对照图，分别记录该镜头实际可见的边界和偏差；发现偏差就修正几何并复拍受影响的视图，再进入精修。角色按[发型、双手与鞋的专项核对](acceptance/blockout.md#hair-hands-footwear)记录粗发束或表面纹理的制作依据、两只手的尺寸与指形、脚袜鞋的共用截面。参考中有交领时，按[交领开口与叠穿](acceptance/blockout.md#crossed-collar)逐件建立开口和连续领缘；内外衣均为交领时先单显各层，再合穿复核胸前遮挡与侧面领宽。有配色目标时提前圈选材质样区，在材质试渲染时比较。完成诊断并按下表选择流程后，再设计层级、建模方法、修改器／节点、材质、灯光和输出约束。写明本轮目标阶段，不因实现困难擅自降低标准。
+8. **编写脚本。** 可从 [任务模板](../assets/blender_task_template.py) 开始，拆分 `build_*`、`update_*`、`validate_*` 和按需使用的 `export_*`。按 [Python建模](python-modeling.md) 使用可靠的 `bpy` 写法，依据校准的特征点和轮廓确定坐标与比例。
+9. **按施工计划分阶段执行。** 按模块依赖和模块内的步骤施工，在当前组装状态验收本步，再进行依赖该结果的工作。 参考角色进入精模前，在已组装粗模上完成 [剪影对比](acceptance/blockout.md#参考角色的粗模剪影)。每个适用控制视角分别检查整身、脸型、颈部和躯干，保存叠图与粗模快照。构建、视觉审阅和精修分开运行，修改前将精修绑定到当前范围的审阅。按对象增加 [连接与空腔检查](procedures/modeling/containers-and-connections.md)。失败时诊断、局部修复、重新审阅，保留尝试并使旧证据失效。实际渲染预检后锁定比较设置。用简短的 `execute_blender_code` 引导代码加载脚本；大型任务按构建、绑定、验证、渲染分阶段检查前序版本和 MCP 原始错误。见 [分阶段执行](staged-execution.md) 和 [MCP工作流程](mcp-workflow.md)。
+10. **编辑 → 验证 → 再编辑。** 每次编辑后，用本版渲染复查施工清单中的通过条件。仍有偏差就从本轮证据选下一种修法并立即执行，直到本阶段逐项通过。结果只改善了一部分时保留有效修改，继续处理同一缺陷；引入回归时退回最佳快照，换用另一种修法。 按 [固定镜头精修](fidelity-and-completion.md#fixed-camera-refinement-loop) 先审 组装后的整模，再选局部修改；扩大到相邻区域，最后整体精修。整模在粗模、局部返修和最终回读时，按[左右前斜 45° 复查](fidelity-and-completion.md#bilateral-45)分别审查两个过渡角。任一侧失败即重开对应部位。保留参考可见的视口截图，检查图像叠加、头部比例和肢体厚度。五官与发型使用 [固定镜头特征对比](fidelity-and-completion.md#fixed-camera-feature-comparison)，候选修改后再复拍。分析工具只作辅助。粗模、贴图前白模和最终导出都要在原图对应姿势和镜头下直接核查可见特征。生成正视图可辅助施工，原图可见特征仍须对照上传原图。新建整模在正式绘制、投射或烘焙贴图前先完成并冻结 [已审白模](fidelity-and-completion.md#clay-review-before-production-texturing)；早期风格试验限于局部。后续编辑几何时执行[模型修改后的贴图复查](uv-and-texture-baking.md#review-textures-after-mesh-edits)。同一候选、同一机位先核白模，再核受影响的着色表面；未解决的外观问题进入下一轮返修。按证据处理 AI 伪影；重大歧义需用户判断。根据实查更新模块状态和脚本。
+   角色组装后复核用途。需要摆姿或动画时，在绑定前完成 [动作分析与测试计划](procedures/characters/rigging-and-skinning.md#动作分析与逐项复测)。类人肢体绑定或返修必须完成[关节与衣层分步验收](procedures/characters/rigging-and-skinning.md#关节与衣层分步验收)。先在隐藏衣物的已拟合身体上用截面确认关节与骨轴，再核对权重和合穿形变。用代表姿势及完整的受影响动作周期复验，保留双侧、分层和失败帧证据。逐个动作记录并操作实际控制器或 FK 骨。静态交付在建模计划中登记范围。
+11. **执行完成验收。** 回读导出文件后，对实际交付件执行 [正式验收命令](fidelity-and-completion.md#final-evidence-file)，依据本版报告决定是否通过。用 `scripts/validate_module_ledger.py` 核查逐项比较和最终证据，查看多视图总览及透视图。验证器检查证据声明，视觉判断仍须审图。禁止仅凭模块存在就批量标记为 `matched`。用户纠正会使受影响的匹配项及最终审阅失效。把可见缺陷列为剩余差异前先执行 [可见缺陷修复](fidelity-and-completion.md#visible-defect-repair)。缺原图哈希会阻断认证，视觉修复仍应继续；缺少视角或细节时调用 `concept-multiview-sheet` 补图，从失败视角检查修改后的网格。局部停滞时记下证据并保留最佳已审版，继续其余部位。最终验收或审图发现新问题时返回第 10 步，再导出并重跑第 11 步。只有具体阻塞使剩余工作无法推进时，才以未完成状态提供最佳已审快照、阻塞证据和恢复条件；粗模与特征完成阶段保留其真实阶段名称。
+12. **保存与导出。** 只写入指定或可明确推导的路径；导出限制在任务场景与对象白名单内，不依赖其他场景的选择。MCP 的 `export_scene` 能执行所需设置时方可使用，否则在支持的材质与动画范围内调用 [隔离交付适配器](production-workspace.md)。保留可编辑源，隔离回读后复查几何、蒙皮和动作片段。静态贴图 GLB 执行 [静态审计](export-and-packaging.md#static-textured-glb-audit)，交付前完成 [资产可用性验收](acceptance/usable-asset.md) 和 [验证](verification.md)。
+
+<a id="loading-a-persistent-script-through-mcp"></a>
+
+## 通过 MCP 加载已保存的脚本
+
+重复拟合角色或参考时使用 [参考拟合流程](reference-fitting/workflow.md) 和 `scripts/fit_character.py`。使用已审语义遮罩、锚点、固定渲染通道、模块指标、可配置构建器、有界候选、锁定、快照与回退。扩展前阅读 [架构审计](reference-fitting/architecture.md)，对象专属坐标放入 JSON，复用已有几何和风格工具。二维阈值或临时肢体测试不足以证明最终三维和动画验收通过。
+
+只通过 `execute_blender_code` 发送以下引导代码，安全替换为实际绝对路径：
+
+```python
+from pathlib import Path
+
+script_path = Path("/absolute/project/scripts/blender/build_asset.py")
+scope = {"__name__": "__main__", "__file__": str(script_path)}
+exec(compile(script_path.read_text(encoding="utf-8"), str(script_path), "exec"), scope)
+```
+
+如果 Blender 无法读取项目路径，将同一脚本拆成若干自包含的小段执行。每段重新导入模块，用稳定名称或归属标记取回对象，不依赖跨调用保留的 Python 全局变量。

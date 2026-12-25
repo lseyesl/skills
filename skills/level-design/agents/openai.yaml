@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏关卡设计"
+  short_description: "按玩法设计与审查关卡，验证空间、规则、节奏和失败恢复"
+  default_prompt: "使用 $level-design 根据当前玩法和交付范围检查关键选择、可行解与失败恢复，说明证据和未验证项。"

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "draft-not-acceptance-evidence",
+  "source": {
+    "blend": null,
+    "sha256": null,
+    "ledger": null,
+    "ledger_sha256": null,
+    "fidelity_review": null,
+    "geometry_report": null,
+    "scope_and_approved_simplifications": []
+  },
+  "candidate": {"blend": null, "export": null, "must_differ_from_source": true},
+  "target": {"consumer": null, "max_triangles": null, "rationale": null},
+  "budget": {"maximum_candidates": null, "maximum_seconds": null},
+  "primary_metric": {"name": "evaluated_triangles", "before": null, "after": null, "minimum_gain": null},
+  "comparison": {"cameras_and_lights": null, "screen_scale": null, "frames": [], "original_source_regions": []},
+  "protected": [
+    {"id": "source_preserved", "criterion": "冻结源文件的哈希保持一致", "status": "unknown", "evidence": []},
+    {"id": "source_fidelity", "criterion": "与原图的局部差异落在事先声明的容差内", "status": "unknown", "evidence": []},
+    {"id": "local_features", "criterion": "优化前列出关键宽度、曲率、开口、文字或胎纹及允许误差", "status": "unknown", "evidence": []},
+    {"id": "geometry", "criterion": "无无效或退化几何，必要连接完整", "status": "unknown", "evidence": []},
+    {"id": "function_and_export", "criterion": "声明的运动、形变、材质及回读表现保持一致", "status": "unknown", "evidence": []}
+  ],
+  "notes": "此模板用于规划。先审阅再冻结源资产，将候选版本分别与冻结源和原图对照。未测项目标记为未知。即使满足成本上限，只要保护项退化就拒绝该候选，并保留所有失败版本。"
+}

@@ -1,0 +1,1197 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "level-design.overview",
+      "title": "游戏关卡设计",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "overview"
+      ],
+      "aliases": [
+        "level design",
+        "关卡设计",
+        "地图设计",
+        "2D 关卡设计",
+        "3D 关卡设计",
+        "跨引擎关卡设计"
+      ],
+      "applies_when": [
+        "从目标设计或审查可玩关卡",
+        "2D 关卡设计、3D 关卡设计、跨引擎关卡设计"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-planning",
+      "title": "立项、调研与世界构建",
+      "entry": "references/planning.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "planning"
+      ],
+      "aliases": [
+        "从零设计",
+        "范围太大",
+        "体验目标无法验证",
+        "阅读地图",
+        "The Level Design Book",
+        "关卡设计定义",
+        "What is level design",
+        "制作流程",
+        "How to make a level",
+        "前期制作",
+        "Pre-production",
+        "调研",
+        "Research",
+        "世界构建",
+        "Worldbuilding",
+        "范围控制",
+        "Scope",
+        "目标与范围",
+        "制作成本"
+      ],
+      "applies_when": [
+        "从零设计，范围太大，体验目标无法验证"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.pacing",
+      "title": "节奏与追逐",
+      "entry": "references/pacing.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "pacing"
+      ],
+      "aliases": [
+        "追逐节奏",
+        "连续高压",
+        "回访没有变化",
+        "开放世界节拍",
+        "节奏",
+        "Pacing",
+        "节奏与回访",
+        "逃离窗口",
+        "竞速",
+        "赛道检查点",
+        "制动点",
+        "赛道捷径"
+      ],
+      "applies_when": [
+        "追逐节奏，连续高压，回访没有变化，开放世界节拍",
+        "竞速、赛道检查点、制动点、赛道捷径"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review",
+        "level-design.encounter"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.layout",
+      "title": "地图布局与主路径",
+      "entry": "references/layout.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "layout"
+      ],
+      "aliases": [
+        "地图动线",
+        "单向落差",
+        "支线绕过主线",
+        "回环捷径",
+        "布局方法",
+        "Layout",
+        "移动流畅度",
+        "Flow",
+        "关键路径",
+        "Critical path",
+        "空间母题",
+        "Parti",
+        "空间类型",
+        "Typology",
+        "拓扑与依赖",
+        "循环与支线",
+        "视线和通行",
+        "关卡布局"
+      ],
+      "applies_when": [
+        "地图动线，单向落差，支线绕过主线，回环捷径"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review",
+        "level-design.book-flow"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-flow",
+      "title": "分路、换线与垂直动线",
+      "entry": "references/flow.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "flow"
+      ],
+      "aliases": [
+        "上下层看不懂",
+        "跨层视线",
+        "抢点回防太快",
+        "交通组织",
+        "Circulation",
+        "垂直动线",
+        "Verticality",
+        "岔路与换层"
+      ],
+      "applies_when": [
+        "上下层看不懂，跨层视线，抢点回防太快"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [
+        "level-design.layout"
+      ],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-mass",
+      "title": "关卡白盒与地形",
+      "entry": "references/blockout.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "blockout"
+      ],
+      "aliases": [
+        "门框卡脚",
+        "台阶与坡地跳跃",
+        "体量与模块拼接",
+        "白盒搭建",
+        "Blockout",
+        "体量",
+        "Massing",
+        "地景",
+        "Landscape",
+        "眺望与庇护",
+        "Prospect-refuge",
+        "尺度指标",
+        "Metrics",
+        "模块套件",
+        "Modular kit design",
+        "角色与开口",
+        "坡面与跳跃",
+        "模块与轮廓",
+        "关卡白盒",
+        "blockout",
+        "2D 平台跳跃",
+        "卷轴视野",
+        "落点可见性"
+      ],
+      "applies_when": [
+        "门框卡脚，台阶与坡地跳跃，体量与模块拼接",
+        "2D 平台跳跃、卷轴视野、落点可见性"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-navigation",
+      "title": "寻路引导与构图",
+      "entry": "references/wayfinding.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "wayfinding"
+      ],
+      "aliases": [
+        "玩家迷路",
+        "找不到出口",
+        "地标被遮",
+        "出生点朝向",
+        "空间构图",
+        "Composition",
+        "寻路引导",
+        "Wayfinding",
+        "迷路诊断",
+        "wayfinding"
+      ],
+      "applies_when": [
+        "玩家迷路，找不到出口，地标被遮，出生点朝向"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-combat",
+      "title": "战斗系统与地图平衡",
+      "entry": "references/combat.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "combat"
+      ],
+      "aliases": [
+        "敌人阵容",
+        "复活压制",
+        "TTK",
+        "优势位无反制",
+        "战斗系统",
+        "Combat",
+        "敌人设计",
+        "Enemy design",
+        "地图平衡",
+        "Map balance",
+        "对抗公平",
+        "阵容",
+        "多人换边",
+        "非对称目标"
+      ],
+      "applies_when": [
+        "敌人阵容，复活压制，TTK，优势位无反制",
+        "多人换边、非对称目标"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.encounter",
+      "title": "遭遇与掩体设计",
+      "entry": "references/encounter.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "encounter"
+      ],
+      "aliases": [
+        "伏击无解",
+        "换位必死",
+        "潜行掩体和敌群组合",
+        "遭遇设计",
+        "Encounter",
+        "掩体",
+        "Cover",
+        "威胁与反制",
+        "掩体与资源",
+        "掩体变化",
+        "encounter design"
+      ],
+      "applies_when": [
+        "伏击无解，换位必死，潜行掩体和敌群组合"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [
+        "level-design.book-combat"
+      ],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.events",
+      "title": "任务、触发与软锁",
+      "entry": "references/events.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "events"
+      ],
+      "aliases": [
+        "钥匙门软锁",
+        "消耗品",
+        "重复奖励",
+        "跳过剧情",
+        "路线检查器",
+        "脚本编排",
+        "Scripting",
+        "事件顺序",
+        "恢复与死局",
+        "机关解谜",
+        "软锁",
+        "回合制",
+        "棋盘解谜",
+        "推箱",
+        "撤销与重置"
+      ],
+      "applies_when": [
+        "钥匙门软锁，消耗品，重复奖励，跳过剧情，路线检查器",
+        "回合制、棋盘解谜、推箱、撤销与重置"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.doors",
+      "title": "开门、锁定与读档",
+      "entry": "references/doors.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "doors"
+      ],
+      "aliases": [
+        "开门后读档追兵卡住",
+        "门与寻路",
+        "开门动画",
+        "堵门",
+        "恢复与死局",
+        "门槛",
+        "Gates",
+        "门的实现",
+        "Doors",
+        "门扇受阻",
+        "读档一致性",
+        "读档",
+        "追兵卡住"
+      ],
+      "applies_when": [
+        "开门后读档追兵卡住，门与寻路，开门动画，堵门，恢复与死局"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [
+        "level-design.events"
+      ],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-logic",
+      "title": "AI 导航与代理通行",
+      "entry": "references/navigation.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "navigation"
+      ],
+      "aliases": [
+        "追兵卡住",
+        "终点误差",
+        "导航网格断开",
+        "NPC 挤门",
+        "AI 导航",
+        "Navigation",
+        "群体通过"
+      ],
+      "applies_when": [
+        "追兵卡住，终点误差，导航网格断开，NPC 挤门"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review",
+        "level-design.doors"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-light",
+      "title": "灯光引导与阴影",
+      "entry": "references/lighting.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "lighting"
+      ],
+      "aliases": [
+        "暗巷灯光引导",
+        "D6 布光",
+        "三点布光",
+        "阴影闪烁",
+        "灯光设计",
+        "Lighting",
+        "Three point lighting",
+        "D6 lighting",
+        "可读性",
+        "动态与兼容",
+        "寻路照明",
+        "灯光引导"
+      ],
+      "applies_when": [
+        "暗巷灯光引导，D6 布光，三点布光，阴影闪烁"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review",
+        "level-design.darkness"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.darkness",
+      "title": "黑暗、夜景与潜行",
+      "entry": "references/darkness.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "darkness"
+      ],
+      "aliases": [
+        "熄灯逃生",
+        "看不清落脚点",
+        "黑暗中被发现",
+        "黑暗设计",
+        "Lighting for darkness",
+        "暗适应与玩法",
+        "感知反馈"
+      ],
+      "applies_when": [
+        "熄灯逃生，看不清落脚点，黑暗中被发现"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [
+        "level-design.book-light"
+      ],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.art",
+      "title": "环境美术与叙事",
+      "entry": "references/art.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "art"
+      ],
+      "aliases": [
+        "环境叙事",
+        "材质接缝",
+        "道具误导",
+        "精装后挡路",
+        "环境美术制作",
+        "Environment Art",
+        "形色心理",
+        "Shape and color psychology",
+        "贴图",
+        "Texturing",
+        "关卡叙事",
+        "Storytelling",
+        "美术回归",
+        "树冠穿屋",
+        "树叶穿模到屋里",
+        "风动遮挡路标",
+        "植被换级跳变",
+        "植被替换与路线复测"
+      ],
+      "applies_when": [
+        "环境叙事，材质接缝，道具误导，精装后挡路",
+        "替换游戏场景树木后排查净空、视线或路线性能"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review",
+        "level-design.book-environment"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-environment",
+      "title": "性能诊断与构建",
+      "entry": "references/optimization.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "optimization"
+      ],
+      "aliases": [
+        "帧时间超标",
+        "绘制调用太多",
+        "遮挡剔除",
+        "填充率",
+        "性能优化",
+        "Optimization",
+        "性能与构建",
+        "瓶颈归因"
+      ],
+      "applies_when": [
+        "帧时间超标，绘制调用太多，遮挡剔除，填充率"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [
+        "level-design.metrics-systems"
+      ],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.godot",
+      "title": "Godot 4 实施",
+      "entry": "references/godot.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "godot"
+      ],
+      "aliases": [
+        "Godot 关卡",
+        "NavigationRegion3D",
+        "Area3D",
+        "碰撞层",
+        "实机复现",
+        "引擎验证",
+        "关卡触发区"
+      ],
+      "applies_when": [
+        "确认使用 Godot 4 的 3D 场景实现、测试或诊断"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求",
+        "其他引擎、2D 工程、无工程的纯设计任务"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review",
+        "level-design.book-logic"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.review",
+      "title": "关卡试玩与统一验收",
+      "entry": "references/review.md",
+      "kind": "acceptance",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "review"
+      ],
+      "aliases": [
+        "关卡试玩",
+        "证据不足",
+        "首玩与复测",
+        "版本发布",
+        "试玩",
+        "Playtesting",
+        "玩家画像",
+        "Player persona",
+        "发布交付",
+        "Release",
+        "样本有效性",
+        "证据范围",
+        "playtesting",
+        "关卡复测"
+      ],
+      "applies_when": [
+        "关卡试玩，证据不足，首玩与复测，版本发布"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-culture",
+      "title": "历史与场所用途",
+      "entry": "references/culture.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "culture"
+      ],
+      "aliases": [
+        "建筑史",
+        "家具史",
+        "零输入关卡",
+        "角色通行权",
+        "关卡文化",
+        "Level design as culture",
+        "关卡设计师的历史",
+        "History of the level designer",
+        "Zero player level design",
+        "文化草稿目录",
+        "(unfinished pages)",
+        "History of architecture",
+        "结构工程入门",
+        "Structural engineering primer",
+        "环境美术史",
+        "History of environment art",
+        "History of furniture",
+        "遭遇设计史",
+        "History of encounter design",
+        "材料可信度",
+        "使用与准入",
+        "规则与表达"
+      ],
+      "applies_when": [
+        "建筑史，家具史，零输入关卡，角色通行权"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-studies",
+      "title": "案例对照",
+      "entry": "references/studies.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "studies"
+      ],
+      "aliases": [
+        "不死镇",
+        "单人",
+        "多人",
+        "现实建筑",
+        "区分观察与推断",
+        "案例研究方法",
+        "How to study a level",
+        "单人案例索引",
+        "Single player studies",
+        "Undead Burg (Dark Souls 1)",
+        "刺客任务",
+        "Assassins (Thief 1)",
+        "摇篮关",
+        "The Cradle (Thief 3)",
+        "萨皮恩扎",
+        "Sapienza (Hitman)",
+        "沉默制图师",
+        "Silent Cartographer (Halo 1)",
+        "多人案例索引",
+        "Multiplayer studies",
+        "Chill Out 竞技场",
+        "Chill Out (Halo 1)",
+        "沙漠地图案例",
+        "de_dust2 (Counter-Strike)",
+        "现实场所研究",
+        "Real world studies",
+        "加州迪士尼乐园",
+        "Disneyland (California, USA)",
+        "拉斯维加斯",
+        "Las Vegas (Nevada, USA)",
+        "案例证据",
+        "反事实对照",
+        "迁移到本项目"
+      ],
+      "applies_when": [
+        "不死镇，单人、多人、现实建筑，区分观察与推断"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-exercises",
+      "title": "教学与设计练习",
+      "entry": "references/exercises.md",
+      "kind": "procedure",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "exercises"
+      ],
+      "aliases": [
+        "现代潜行练习",
+        "白板",
+        "对照训练与讲评",
+        "教学说明",
+        "Notes for educators",
+        "项目练习目录",
+        "Project plans",
+        "经典战斗练习",
+        "Classic Combat",
+        "未完成练习目录",
+        "(Unfinished WIP pages)",
+        "现代战斗练习",
+        "Modern Combat",
+        "Modern Stealth",
+        "直接照明练习",
+        "Exercise: Direct Lighting",
+        "二维白板练习",
+        "Exercise: Whiteboard 2D",
+        "作品集练习",
+        "Level Design Portfolio",
+        "现实场所改编",
+        "Design Test: Adaptation",
+        "平面布局练习",
+        "Exercise: Layout",
+        "高度练习",
+        "Exercise: Verticality",
+        "练习设计",
+        "分项练习",
+        "讲评与复测"
+      ],
+      "applies_when": [
+        "现代潜行练习，白板、对照训练与讲评"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.book-resources",
+      "title": "工具与资源",
+      "entry": "references/resources.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "resources"
+      ],
+      "aliases": [
+        "FGD 实体定义",
+        "MAP",
+        "MDL",
+        "打包",
+        "资产授权",
+        "工具选择",
+        "Tools",
+        "TrenchBroom",
+        "资产资源",
+        "Assets & Resources",
+        "演讲导读",
+        "Recommended talks",
+        "书目导读",
+        "Recommended books",
+        "Quake 资源",
+        "Quake resources",
+        "Quake 打包",
+        "How to package a Quake map/mod",
+        "文件格式索引",
+        "File formats",
+        "FGD file format",
+        "MAP 地图格式",
+        "MAP file format",
+        "MDL 模型格式",
+        "MDL file format",
+        "交流社群",
+        "Communities",
+        "作者与项目",
+        "About this book / authors",
+        "版权与引用",
+        "License / copyright",
+        "工具链",
+        "格式辨识",
+        "依赖与权利"
+      ],
+      "applies_when": [
+        "FGD 实体定义，MAP、MDL、打包、资产授权"
+      ],
+      "exclude_when": [
+        "纯影视、单件资产或与游戏关卡无关的请求"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.metrics-space",
+      "title": "角色、建筑与镜头参数",
+      "entry": "references/metrics/space.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "space",
+        "metrics"
+      ],
+      "aliases": [
+        "门洞净宽",
+        "玩家眼高",
+        "FOV 换算",
+        "楼梯坡度",
+        "单位校验",
+        "建筑白盒尺寸",
+        "台阶坡角",
+        "视场角换算",
+        "FOV"
+      ],
+      "applies_when": [
+        "门洞净宽，玩家眼高，FOV 换算，楼梯坡度"
+      ],
+      "exclude_when": [
+        "把书中示例当成项目默认值或实测结果"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.metrics-classic",
+      "title": "Doom 与 Quake 1 参数",
+      "entry": "references/metrics/classic.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "classic",
+        "metrics"
+      ],
+      "aliases": [
+        "Quake 1 碰撞高度",
+        "怪物通行",
+        "跳距与武器射程",
+        "Doom 指标",
+        "Doom metrics",
+        "Quake 指标",
+        "Quake metrics",
+        "迁移尺度",
+        "Doom 怪物通行",
+        "助跑跳远",
+        "Quake 1 武器射程"
+      ],
+      "applies_when": [
+        "Quake 1 碰撞高度，怪物通行，跳距与武器射程"
+      ],
+      "exclude_when": [
+        "把书中示例当成项目默认值或实测结果"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "level-design.metrics-systems",
+      "title": "遭遇、引导与性能参数",
+      "entry": "references/metrics/systems.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "query"
+      ],
+      "subjects": [
+        "level-design",
+        "systems",
+        "metrics"
+      ],
+      "aliases": [
+        "敌种混编",
+        "提示强度",
+        "Draw Calls",
+        "帧时间预算",
+        "P95",
+        "口径",
+        "寻路提示强度"
+      ],
+      "applies_when": [
+        "敌种混编，提示强度，Draw Calls，帧时间预算，P95"
+      ],
+      "exclude_when": [
+        "把书中示例当成项目默认值或实测结果"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [
+        "level-design.review"
+      ],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {}
+}

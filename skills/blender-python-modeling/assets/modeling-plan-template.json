@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "task_id": "replace-me",
+  "intended_use": "填写交付用途，例如静态展示、动画或机械装配",
+  "full_body_module": "body",
+  "modules": [
+    {
+      "id": "body",
+      "ledger_module_id": null,
+      "method": "reuse",
+      "source_snapshot": "snapshots/body.blend",
+      "reason": "填写完整类人底模的选型依据及实际全身工作网格，其他对象按用途选择方法",
+      "objects": [
+        "replace_with_actual_coarse_object_name"
+      ],
+      "depends_on": [],
+      "connections": "写明各部分是连续表面、独立部件还是附着件，并说明原因",
+      "control_views": [
+        "front",
+        "right",
+        "back"
+      ],
+      "checks": [
+        {
+          "id": "body-base-lineage",
+          "kind": "structural",
+          "criterion": "对照生成或指定的快照与实际工作身体，核对头颈、躯干与骨盆、左右臂和左右腿的底模来源、拟合和派生关系，并保存无衣正侧及关节斜视证据。用于完整类人角色"
+        },
+        {
+          "id": "proportions",
+          "kind": "structural",
+          "criterion": "填写实测尺寸或特征点，以及依据用途确定的容差"
+        },
+        {
+          "id": "silhouette-front",
+          "view": "front",
+          "kind": "visual",
+          "criterion": "在正面整身双色叠图检查肩宽、袖缘、两脚间隙和左右裙摆最宽点。",
+          "silhouette": true
+        },
+        {
+          "id": "silhouette-right",
+          "view": "right",
+          "kind": "visual",
+          "silhouette": true,
+          "criterion": "沿额鼻、下颌、后脑到肩背追踪侧面轮廓，再核裙摆前后缘与鞋尖突出量。"
+        },
+        {
+          "id": "silhouette-back",
+          "view": "back",
+          "kind": "visual",
+          "silhouette": true,
+          "criterion": "从发髻外缘到肩斜、袖底、裙摆及两侧后跟追踪背面外轮廓。"
+        },
+        {
+          "id": "overlap-right",
+          "view": "right",
+          "kind": "visual",
+          "criterion": "填写参考图中前后两个部件、应露出的边界及可见范围；使用固定侧面镜头和分件纯色图复核"
+        },
+        {
+          "id": "face-shape-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "face-shape",
+          "criterion": "同尺度白模核颧宽、下颌转角和颏宽高，并用定稿检查脸型。"
+        },
+        {
+          "id": "face-shape-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "face-shape",
+          "criterion": "同尺度侧视核额头、唇到颏的转折和下颌底线。"
+        },
+        {
+          "id": "eyes-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "eyes",
+          "criterion": "分别对齐左右内外眼角和上下睑弧线，核眼裂宽高。"
+        },
+        {
+          "id": "eyes-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "eyes",
+          "criterion": "侧面和剖面检查近侧眼球深度、上睑覆盖和睑缘贴合。"
+        },
+        {
+          "id": "nose-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "nose",
+          "criterion": "分别核鼻根、鼻尖位置和左右鼻翼宽度。"
+        },
+        {
+          "id": "nose-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "nose",
+          "criterion": "核鼻尖与鼻翼的前后关系和鼻底转折。"
+        },
+        {
+          "id": "mouth-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "mouth",
+          "criterion": "检查左右嘴角、唇峰和闭合线或开口边缘。"
+        },
+        {
+          "id": "mouth-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "mouth",
+          "criterion": "检查上唇和下唇的突出量、嘴角向面颊的过渡及唇到颏的转折。"
+        },
+        {
+          "id": "footwear-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "footwear",
+          "criterion": "在同尺度正面裁图中比较鞋头宽高、左右鞋间隙、鞋口露脚背的范围和薄底贴合边。"
+        },
+        {
+          "id": "footwear-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "footwear",
+          "criterion": "在同尺度侧面裁图中从鞋尖追踪鞋面至鞋口，再看后跟高度与鞋底厚度；记录最明显偏差及其位置。"
+        },
+        {
+          "id": "hair-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "hair",
+          "criterion": "标出分缝、粗发束或连续发面，依据厚度、层间遮挡选择网格或定向贴图，保存白模与参考局部。"
+        },
+        {
+          "id": "hair-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "hair",
+          "criterion": "核发束末端、髻与耳廓的遮挡；连续发面的材质试样另核分缝至发梢的纹理流向。"
+        },
+        {
+          "id": "hand-left-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "hand-left",
+          "criterion": "按本角色参考比较腕线到可见指尖、掌宽与露袖长度，记录该侧实测值和遮挡。"
+        },
+        {
+          "id": "hand-left-palm-side",
+          "kind": "visual",
+          "view": "palm-side",
+          "local_shape": "hand-left",
+          "criterion": "从该手掌侧检查掌厚、拇指朝向、指腹圆度和指间负空间，并对照原姿态解释重合处。"
+        },
+        {
+          "id": "hand-right-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "hand-right",
+          "criterion": "按本角色参考比较腕线到可见指尖、掌宽与露袖长度，记录该侧实测值和遮挡。"
+        },
+        {
+          "id": "hand-right-palm-side",
+          "kind": "visual",
+          "view": "palm-side",
+          "local_shape": "hand-right",
+          "criterion": "从该手掌侧检查掌厚、拇指朝向、指腹圆度和指间负空间，并对照原姿态解释重合处。"
+        },
+        {
+          "id": "foot-sock-shoe-fit",
+          "kind": "structural",
+          "criterion": "逐侧用脚与鞋的共用截面检查脚跟落位、足底支承、前掌宽厚、趾端余量及袜口接合，保存剖视或透明叠图；按结果共同调整脚与鞋。"
+        },
+        {
+          "id": "hair-back",
+          "kind": "visual",
+          "view": "back",
+          "local_shape": "hair",
+          "criterion": "按背面参考从冠顶追踪中轴和分叉到颈上收边，逐条比对构成主要折面的走向与交点；轮廓相符时仍检查内部折面。"
+        },
+        {
+          "id": "upper-back-back",
+          "kind": "visual",
+          "view": "back",
+          "local_shape": "upper-back",
+          "criterion": "从左右后领端追到肩根，再从肩到腰带上缘，观察接合缝、意外透底及内收转折。"
+        },
+        {
+          "id": "footwear-back",
+          "kind": "visual",
+          "view": "back",
+          "local_shape": "footwear",
+          "criterion": "在脚跟高度作背面裁图，比较袜口、后跟宽度与转折、浅底收边；侧面另核鞋口前低后高和露脚背轮廓。"
+        },
+        {
+          "id": "crossed-collar-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "crossed-collar",
+          "criterion": "逐件单显追踪两襟和本层交点，检查领缘连续；同机位合穿核对开口深度、内领露出段与遮挡者，再隐藏外衣确认被遮段在内衣上接续。"
+        },
+        {
+          "id": "crossed-collar-right",
+          "kind": "visual",
+          "view": "right",
+          "local_shape": "crossed-collar",
+          "criterion": "在参考可见段从后颈经肩前追踪近侧领面的内外缘，比较颈根与肩前的投影宽度，核对领面转入胸前的位置。"
+        },
+        {
+          "id": "neck-opening-front",
+          "kind": "visual",
+          "view": "front",
+          "local_shape": "crossed-collar",
+          "criterion": "加领片前用正面纯色图对齐颈根与开口底点，确认两点之间露出的皮肤或内衣与参考相符。"
+        }
+      ],
+      "reference_parts": {
+        "face-shape": ["front", "right"],
+        "eyes": ["front", "right"],
+        "nose": ["front", "right"],
+        "mouth": ["front", "right"],
+        "footwear": [
+          "front",
+          "right",
+          "back"
+        ],
+        "hair": [
+          "front",
+          "right",
+          "back"
+        ],
+        "hand-left": [
+          "front",
+          "palm-side"
+        ],
+        "hand-right": [
+          "front",
+          "palm-side"
+        ],
+        "upper-back": [
+          "back"
+        ],
+        "crossed-collar": [
+          "front",
+          "right"
+        ]
+      },
+      "build_steps": [
+        {
+          "action": "载入已冻结的完整身体快照，在副本拟合全身工作网格，隐藏衣物和存档底模检查实际身体的来源、比例及关节连接，验收后以工作身体的截面和关节定位制作服装和鞋。",
+          "check_ids": [
+            "body-base-lineage",
+            "proportions"
+          ]
+        },
+        {
+          "action": "角色需要精确还原五官时，先校准定稿及控制视图，在白模上拟合脸型和下颌。按实际参考补上可用的左侧和双前斜检查。",
+          "check_ids": [
+            "face-shape-front",
+            "face-shape-right"
+          ]
+        },
+        {
+          "action": "逐项拟合眼眶、眼睑和眼球，修改并复拍后才进入鼻口。",
+          "check_ids": [
+            "eyes-front",
+            "eyes-right"
+          ]
+        },
+        {
+          "action": "分别修鼻和嘴，用固定镜头复核相邻特征，定稿直比及白模通过后再安排烘焙。",
+          "check_ids": [
+            "nose-front",
+            "nose-right",
+            "mouth-front",
+            "mouth-right"
+          ]
+        },
+        {
+          "action": "按参考盘点衣件，逐件裁出开口，在铺设领面前保存正面纯色对照图并检查开口。",
+          "check_ids": [
+            "neck-opening-front"
+          ]
+        },
+        {
+          "action": "开口检查通过后由内到外沿各件完整领口铺设领面，单显各件衣检查本层左右襟，再合穿并组装腰带、袖口与手，复核层间遮挡。",
+          "check_ids": [
+            "crossed-collar-front",
+            "crossed-collar-right",
+            "upper-back-back",
+            "overlap-right",
+            "hand-left-front",
+            "hand-left-palm-side",
+            "hand-right-front",
+            "hand-right-palm-side"
+          ]
+        },
+        {
+          "action": "在头坯上组装发层，复查脸侧与后颈露出范围。",
+          "check_ids": [
+            "hair-front",
+            "hair-right",
+            "hair-back"
+          ]
+        },
+        {
+          "action": "用脚和鞋共用的截面调整足部，再穿上鞋检查各向轮廓。",
+          "check_ids": [
+            "foot-sock-shoe-fit",
+            "footwear-front",
+            "footwear-right",
+            "footwear-back"
+          ]
+        },
+        {
+          "action": "合回整身，用固定相机复核剪影并重查衣襟、手和鞋受邻件遮挡的范围。",
+          "check_ids": [
+            "silhouette-front",
+            "silhouette-right",
+            "silhouette-back",
+            "crossed-collar-front",
+            "crossed-collar-right",
+            "overlap-right",
+            "footwear-front"
+          ]
+        }
+      ]
+    }
+  ],
+  "resource_budget": {
+    "required": false,
+    "max_triangles": null,
+    "blockout_max_triangles": null,
+    "working_max_triangles": null,
+    "min_triangle_area": 5e-13,
+    "require_closed": false,
+    "reason": "max_triangles 是最终交付上限，只在交付和回读时执行。粗模和工作阶段可单独设置资源保护上限。交付前确定所需上限，保留参考图中可见的结构。"
+  }
+}

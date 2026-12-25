@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "layers": [
+    {
+      "manifests": [
+        "manifest.json",
+        "manifest-handoff.json"
+      ],
+      "source": "lantern.svg",
+      "groups": {
+        "stage": "art-stage",
+        "legs": "art-legs",
+        "rear-arm": "art-rear-arm",
+        "robe-skirt": "art-robe-skirt",
+        "bodice": "art-bodice",
+        "profile": "art-profile",
+        "upper-sleeve": "art-upper-sleeve",
+        "lower-sleeve": "art-lower-sleeve",
+        "lantern": "art-lantern",
+        "near-hand": "art-near-hand",
+        "door-light": "art-door-light"
+      }
+    },
+    {
+      "manifests": [
+        "manifest-handoff.json"
+      ],
+      "source": "gatekeeper.svg",
+      "groups": {
+        "guard-legs": "art-guard-legs",
+        "guard-skirt": "art-guard-skirt",
+        "guard-rear-arm": "art-guard-rear-arm",
+        "guard-bodice": "art-guard-bodice",
+        "guard-profile": "art-guard-profile",
+        "guard-upper": "art-guard-upper",
+        "guard-forearm": "art-guard-forearm",
+        "guard-fingers": "art-guard-fingers"
+      }
+    }
+  ]
+}

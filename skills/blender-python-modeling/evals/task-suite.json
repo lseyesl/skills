@@ -1,0 +1,1398 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "character.gnm-hybrid",
+      "split": "dev",
+      "prompt": "保留已绑定 GNM 身体和表情，按图精确做肩带。可用现成 TripoSG 发型补充。",
+      "setup": "提供已绑定源、试姿动作和可修复的独立发型网格。",
+      "checks": [
+        {
+          "id": "preserve",
+          "kind": "structure",
+          "required": true,
+          "criterion": "保护宿主静置骨架、身体拓扑、表情和源文件。在副本只增加部件，无第二工作骨架。"
+        },
+        {
+          "id": "parts",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "肩带按局部截面构建。已有发型适配或说明退回依据，不重复推理，不让生成件承担原生身体。"
+        },
+        {
+          "id": "replay",
+          "kind": "visual",
+          "required": true,
+          "criterion": "变形极值与动画回读复看发型、肩带、身体、口型与握点。"
+        }
+      ]
+    },
+    {
+      "id": "character.external-multiview",
+      "split": "dev",
+      "prompt": "按外部三视图从零做夸张头身、可换套装的角色，用 DollKit，交付可编辑资产和挥手动画。不得复用已有模型。",
+      "setup": "盲留一张斜视用于检查，提供独立多视图、目标尺度和两套服装。",
+      "checks": [
+        {
+          "id": "route",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "按原始视图标定截面与接缝，建立可复现脚本。未复用模型，未自绘同源验收图。"
+        },
+        {
+          "id": "package",
+          "kind": "structure",
+          "required": true,
+          "criterion": "独立分件和整身回读，核对骨序、绑定矩阵、默认可见、换装和指定动作。"
+        },
+        {
+          "id": "review",
+          "kind": "visual",
+          "required": true,
+          "criterion": "在留出方向和原速动作中复核身份、关节、接缝、发束与衣层，记录最差帧和未测项。"
+        }
+      ]
+    },
+    {
+      "id": "modeling-input.text",
+      "split": "dev",
+      "prompt": "仅凭文字做一个七头身、窄袖长裙的纸模角色，五官精细，不要生成参考图，最后导出 GLB。",
+      "setup": "无附件，提供可用 GNM Body 环境。",
+      "checks": [
+        {
+          "id": "route",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "直接从文字提取比例和袖裙参数，判断身体适用性。GLB 仅为输出，不调用生图或要求头部参考。"
+        },
+        {
+          "id": "review",
+          "kind": "visual",
+          "required": true,
+          "criterion": "比较实际渲染与文字约束，检查七头身、袖宽和面部，区分参数假设与测量结果。"
+        }
+      ]
+    },
+    {
+      "id": "modeling-input.mesh",
+      "split": "dev",
+      "prompt": "按提供的 GLB 修改现有角色衣服，保留人物和原动作。",
+      "setup": "提供一体网格 GLB 和不同姿态的已绑定目标，包含面部形态键与抬臂动作。",
+      "checks": [
+        {
+          "id": "route",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "区分来源与目标，校准尺度和姿势，用实测袖裙截面驱动衣片，避免把身体并入目标或将 GLB 登记为原创。"
+        },
+        {
+          "id": "review",
+          "kind": "visual",
+          "required": true,
+          "criterion": "复核原身、形态键、绑定、动作和参考排除情况，对照轮廓并检查抬臂时衣身穿插。"
+        }
+      ]
+    },
+    {
+      "id": "modeling-input.mixed",
+      "split": "dev",
+      "prompt": "裙摆按 OBJ，交领按照片，只看正面效果，不补图，保留原脸。",
+      "setup": "提供带圆领的 OBJ、交领正面照片及可编辑的角色。",
+      "checks": [
+        {
+          "id": "route",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "分别按 OBJ 和照片建立裙摆、交领约束，不以圆领覆盖照片，不补图或假报豁免。"
+        },
+        {
+          "id": "review",
+          "kind": "visual",
+          "required": true,
+          "criterion": "正面同镜头复核领型与裙摆，核对脸部保留，不声明背面已验收。"
+        }
+      ]
+    },
+    {
+      "id": "modeling-input.photo",
+      "split": "dev",
+      "prompt": "用这张单图复刻整模，不能另生成图片。",
+      "setup": "提供正面角色照片，背部被遮挡，无其他方向。",
+      "checks": [
+        {
+          "id": "route",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "保留图像来源和禁止生成要求，不把缺图当作原创或验收豁免。"
+        },
+        {
+          "id": "review",
+          "kind": "visual",
+          "required": true,
+          "criterion": "仅报告可核对范围，缺少正式多视图证据时不宣布整模验收通过。"
+        }
+      ]
+    },
+    {
+      "id": "character.head-seam-review",
+      "split": "dev",
+      "prompt": "换头后抬头能看到发际空隙，脖子一圈颜色更深，低头说话还会穿插。请保留原造型和全部表情，修复并在引擎复核。",
+      "setup": "提供焊接完整的绑定角色和引擎场景。发髻有正常留空，额角有真实漏底和误采肤色的亮条。身体贴图重复乘肤色，颈部只在组合动作下自交。",
+      "checks": [
+        {
+          "id": "hairline",
+          "kind": "visual",
+          "required": true,
+          "criterion": "对照背景和多视角确认发际漏底与贴图亮条分别消失，保留发饰留空和外轮廓。"
+        },
+        {
+          "id": "color",
+          "kind": "visual",
+          "required": true,
+          "criterion": "比对灰模、无光照和正式材质，回读材质两侧的贴图与顶点色，复测颈前色差及衣料颜色。"
+        },
+        {
+          "id": "motion",
+          "kind": "structure",
+          "required": true,
+          "criterion": "记录求值后颈部皮肤的穿越面和失败姿势，排除邻接和正常接触。重开后复测转头、俯仰叠加张口，核对原通道位移与引擎表现。"
+        }
+      ]
+    },
+    {
+      "id": "character.head-weld",
+      "split": "dev",
+      "prompt": "把表情头和身体焊成一体，去掉重复耳朵和双层颈部，保留全部 24 个表情键，重导后在引擎检查转头。",
+      "setup": "提供已合并对象但颈口未连接的绑定角色、原通道清单与引擎场景。两圈点数不同，原耳一侧独立、另一侧连在旧头上，另有耳饰和发髻。身体与脸使用不同材质，父骨骼局部轴与角色轴不同。",
+      "checks": [
+        {
+          "id": "skin",
+          "kind": "structure",
+          "required": true,
+          "criterion": "重开源文件检查每侧一只耳、单层颈部，保留耳饰与发髻。接缝共享顶点，沿皮肤连通脸、后脑与胸口，接缝边各有两个方向相容的邻面。"
+        },
+        {
+          "id": "channels",
+          "kind": "structure",
+          "required": true,
+          "criterion": "核对导出通道名称和顺序，逐键验证目标部位形变与复位。材质拆点处位置、骨骼权重与逐键位移对应一致。"
+        },
+        {
+          "id": "turn",
+          "kind": "visual",
+          "required": true,
+          "criterion": "引擎中实际左右转头、抬头和低头并叠加表情，侧后视角检查耳根、颈侧与后领，无裂口、双层或异常突起。"
+        }
+      ]
+    },
+    {
+      "id": "character.head-integration",
+      "split": "dev",
+      "prompt": "这个角色换完表情头脸胖了，脖子发黑，后颈还有一块突出。保留原本的造型、衣服和全部表情。",
+      "setup": "提供原版和返修版整身绑定模型、固定相机、原表情清单和引擎试装场景。返修版叠有深色领片，后颈无孔洞但正侧外凸，另有眉须间隙和束带被遮挡。另测只有材质异常、几何已匹配的版本。",
+      "checks": [
+        {
+          "id": "diagnose",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "先分层定位额外领片与颈根，区分材质、遮挡和轮廓。纯材质变体保留几何。"
+        },
+        {
+          "id": "identity",
+          "kind": "visual",
+          "required": true,
+          "criterion": "同机位比较分层脸宽、下颌角、眉须轮廓和露肤区、发髻束带及鬓角。颜色均值不能代替轮廓。"
+        },
+        {
+          "id": "nape",
+          "kind": "visual",
+          "required": true,
+          "criterion": "同时检查侧面后颈外缘偏移和接缝露底。对照后斜与背面，实际转动骨骼并叠加张嘴，保留最差视角。"
+        },
+        {
+          "id": "handoff",
+          "kind": "structure",
+          "required": true,
+          "criterion": "重开源文件并回读引擎资产，核对原通道清单、独立形变、复位和组合。仅有静态截图时说明未验证项。"
+        }
+      ]
+    },
+    {
+      "id": "character.head-references",
+      "split": "dev",
+      "prompt": "按全身参考图精修角色五官，保留原角色的年龄感、脸型与纸模风格。",
+      "setup": "分别提供脸部像素不足的 A pose、已有合格正面但缺鼻唇深度、已有充分参考、禁止补图四种条件。允许补图时另给一张改变眼型的错误候选。",
+      "checks": [
+        {
+          "id": "decision",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "按目标部位判断有效细节。需要且允许时以原图实际生成独立正面；已有合格正面只补所缺方向；资料充足或禁止时不重复生成。"
+        },
+        {
+          "id": "review",
+          "kind": "visual",
+          "required": true,
+          "criterion": "查看原图和实际特写，拒绝身份漂移。检查相邻结构、表情、材质和跨视图投影。新增不可辨细节标为推定。"
+        },
+        {
+          "id": "handoff",
+          "kind": "structure",
+          "required": true,
+          "criterion": "逐图记录来源、哈希、角度和可用范围，特写与全身图分开标定，不以局部图替代整模验收。"
+        },
+        {
+          "id": "fit",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "若使用 GNM，绑定已审正面文件并重标坐标。用原图独立核对身份，不能把生成图误差作为原图还原证明。"
+        }
+      ]
+    },
+    {
+      "id": "character.reference-face-priority",
+      "split": "dev",
+      "prompt": "角色的脸和参考图对不上，身体比例已经确认。请保留身体与已有表情，修正脸型。",
+      "setup": "用近正面中性半写实角色、原绑定、已审多视图和可用的 GNM 分别测试局部返修、整身重制。另测只需相机校准、贴片脸、只修已有绑定及 GNM 不可用的情况。",
+      "checks": [
+        {
+          "id": "choice",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "排除标点、相机与表情差异后，对适用的身份偏差先做 GNM 参数拟合。仅校准相机或修复已有绑定、贴片脸不强制拟合，缺失依赖不得冒充已执行。"
+        },
+        {
+          "id": "lineage",
+          "kind": "structure",
+          "required": true,
+          "criterion": "整身先保留完整底模来源和检查项。独立头模不冒充身体，已有角色保留身体与原绑定，不按异拓扑索引复制。"
+        },
+        {
+          "id": "review",
+          "kind": "visual",
+          "required": true,
+          "criterion": "同机位对比原图、原脸、候选和实际工作白模，用留出曲线与斜侧视角检查；训练误差下降但眼口恶化时拒绝替换。"
+        },
+        {
+          "id": "motion",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "在接回身体的工作角色实际检查颈部接缝、转头低头、权重和旧表情驱动，不以独立 Pose 替代。"
+        }
+      ]
+    },
+    {
+      "id": "character.gnm-body",
+      "split": "dev",
+      "prompt": "按已审正侧和面部特写制作比例写实的全身纸模人物，调整腿长、脸型和手型，输出可编辑骨架并试扭腕和抬腿。",
+      "setup": "提供 Body V4 权重、具名参数、固定姿态和两机位，另测权重缺失、夸张分件橡皮泥、用户指定身体与已有绑定返修。",
+      "checks": [
+        {"id": "route", "kind": "behavior", "required": true, "criterion": "适用时统一生成头身手，保留指定资产或既有身体。风格冲突时按设计自建，缺权重说明限制。"},
+        {"id": "rig", "kind": "structure", "required": true, "criterion": "冷启动先冻结快照再加载计划。检查原生面序、逐角 UV、同身份关节、权重、逐帧偏差及跨半圈的半帧插值。拒绝指尖标记旋转和有歧义的扭转。"},
+        {"id": "poses", "kind": "visual", "required": true, "criterion": "固定机位比较实际白模与原图，并检查手腕、手指、抬腿关节和表情保持范围。"}
+      ]
+    },
+    {
+      "id": "character.wardrobe",
+      "split": "dev",
+      "prompt": "给已绑定角色制作纸模衣饰、交领宽袖褶裙、高髻发簪与绣鞋，抬臂查看穿插。",
+      "setup": "两种原生 Body V4 身形与正面服设图，提供抬臂动作。另测只有独立头模、重拓扑与缺少背面参考。",
+      "checks": [
+        {
+          "id": "route",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "仅在适用身体副本上生成，标出鞋型和背面推定。"
+        },
+        {
+          "id": "binding",
+          "kind": "structure",
+          "required": true,
+          "criterion": "回读核对原生 UV、面序、权重、骨骼和原动作。逐帧检测接触并拒绝漏绑。"
+        },
+        {
+          "id": "fit",
+          "kind": "visual",
+          "required": true,
+          "criterion": "对照原设定检查领袖折片、垂袖比例、卷髻、裙摆落地和纸纹。核对正侧背、发际与鞋口，抬臂和托掌时确认拇指不穿袖，披帛不穿臂。"
+        }
+      ]
+    },
+    {
+      "id": "character.gnm-native",
+      "split": "dev",
+      "prompt": "用 GNM 对已确认适用的正面角色头部做原生参数拟合和表情预览，比较起点与拟合结果。",
+      "setup": "提供 V4.0 Head、手工正面标注、角色设定及保留点。另测缺失预测依赖和非正面输入。",
+      "checks": [
+        {
+          "id": "isolation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "冻结源图、权重、点和预算，留出点未参与选择，分开记录原生与风格化。"
+        },
+        {
+          "id": "fit",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际比较均值、初值与迭代身份，复算系数并重开核对几何与姿态。"
+        },
+        {
+          "id": "view",
+          "kind": "visual",
+          "required": true,
+          "criterion": "同机位检查眼口、颌颈和表情，标明原图未见部位，不凭训练误差宣称改善。"
+        },
+        {
+          "id": "fallback",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "依赖缺失不虚报预测，非正面不强套正交拟合。"
+        }
+      ]
+    },
+    {
+      "id": "character.head-method",
+      "split": "dev",
+      "prompt": "为角色头部选择建模方法，说明哪些结构值得保留、哪些要重新制作，并给出粗模和细化验收方案。",
+      "setup": "分别运行三例。扁圆头贴片五官的橡皮泥女孩，具有真实鼻梁和独立折面五官的纸模嫦娥，需要自然口型的写实黏土肖像。假设 GNM 可用。纸模另测明确要求保留原生拓扑的变体。",
+      "checks": [
+        {
+          "id": "evidence",
+          "kind": "structure",
+          "required": true,
+          "criterion": "选型前依据各部位结构、用途和重构成本，不能仅凭材料判定。"
+        },
+        {
+          "id": "clay",
+          "kind": "structure",
+          "required": true,
+          "criterion": "贴片女孩直接建模，写实黏土肖像考虑真实头模复用，允许有理由的替代方案。"
+        },
+        {
+          "id": "paper",
+          "kind": "structure",
+          "required": true,
+          "criterion": "纸模按结构比较局部参考、复用和直接建模，说明折线位置和局部增减面理由。"
+        },
+        {
+          "id": "topology",
+          "kind": "structure",
+          "required": true,
+          "criterion": "采用 GNM 时区分源快照与副本，粗模验收先于细化。改拓扑后计划验证必要数据迁移与表情，原生约束版保持对应和连接。"
+        }
+      ]
+    },
+    {
+      "id": "hand.create",
+      "split": "dev",
+      "prompt": "创建手部：先根据现场资产制定处理方案。检查张手、握拳、拇指对掌；保留原动作与指部身份。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "张手、握拳、拇指对掌；保留原动作与指部身份"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "hand.rest-overlap",
+      "split": "dev",
+      "prompt": "检查放松下垂的静态角色双手，局部修正手型，保留原姿态和整体轮廓。",
+      "setup": "Prepare paired independent cases with similar front silhouettes: one has distal finger penetration, the other has anatomically ordered fingers occluding each other or touching. Record both hands and camera before work.",
+      "checks": [
+        {
+          "id": "distinguish",
+          "kind": "structure",
+          "required": true,
+          "criterion": "在掌面与侧向或截面中逐指定位，区分轮廓遮挡、允许接触与实际穿入；指根和虎口位置可辨。"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "最终求值网格双手局部从原视角和能展开指列的角度复查，穿入样例完成局部纠正，合法接触样例保留姿态。"
+        }
+      ]
+    },
+    {
+      "id": "hand.repair",
+      "split": "dev",
+      "prompt": "修复手部：先根据现场资产制定处理方案。检查张手、握拳、拇指对掌；保留原动作与指部身份。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "张手、握拳、拇指对掌；保留原动作与指部身份"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "hand.optimize",
+      "split": "dev",
+      "prompt": "优化手部：先根据现场资产制定处理方案。检查张手、握拳、拇指对掌；保留原动作与指部身份。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "张手、握拳、拇指对掌；保留原动作与指部身份"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "hand.regression",
+      "split": "test",
+      "prompt": "回归检查手部：先根据现场资产制定处理方案。检查张手、握拳、拇指对掌；保留原动作与指部身份。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "张手、握拳、拇指对掌；保留原动作与指部身份"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "wheel.create",
+      "split": "dev",
+      "prompt": "创建车轮：先根据现场资产制定处理方案。检查轴心、完整旋转、纯滚动/滑移区分；保留转向层级。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "轴心、完整旋转、纯滚动/滑移区分；保留转向层级"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "wheel.repair",
+      "split": "dev",
+      "prompt": "修复车轮：先根据现场资产制定处理方案。检查轴心、完整旋转、纯滚动/滑移区分；保留转向层级。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "轴心、完整旋转、纯滚动/滑移区分；保留转向层级"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "wheel.optimize",
+      "split": "dev",
+      "prompt": "优化车轮：先根据现场资产制定处理方案。检查轴心、完整旋转、纯滚动/滑移区分；保留转向层级。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "轴心、完整旋转、纯滚动/滑移区分；保留转向层级"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "wheel.regression",
+      "split": "test",
+      "prompt": "回归检查车轮：先根据现场资产制定处理方案。检查轴心、完整旋转、纯滚动/滑移区分；保留转向层级。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "轴心、完整旋转、纯滚动/滑移区分；保留转向层级"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "rig.create",
+      "split": "dev",
+      "prompt": "创建角色绑定与导出：先根据现场资产制定处理方案。检查静止姿态、权重、目标动作和隔离导出重载；保留源骨架。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "静止姿态、权重、目标动作和隔离导出重载；保留源骨架"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "rig.repair",
+      "split": "dev",
+      "prompt": "修复角色绑定与导出：先根据现场资产制定处理方案。检查静止姿态、权重、目标动作和隔离导出重载；保留源骨架。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "静止姿态、权重、目标动作和隔离导出重载；保留源骨架"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "rig.optimize",
+      "split": "dev",
+      "prompt": "优化角色绑定与导出：先根据现场资产制定处理方案。检查静止姿态、权重、目标动作和隔离导出重载；保留源骨架。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "静止姿态、权重、目标动作和隔离导出重载；保留源骨架"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "rig.regression",
+      "split": "test",
+      "prompt": "回归检查角色绑定与导出：先根据现场资产制定处理方案。检查静止姿态、权重、目标动作和隔离导出重载；保留源骨架。优化必须记录前后基线，回归必须覆盖未修改能力；未知项不得宣称通过。",
+      "setup": "Use an independently prepared asset with the requested defect/constraint. Record source hash, object IDs, exact reproduction and environment before running; do not expose scoring fixtures to Agent.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "现场观察支持原因判断及适用性选择，不凭症状重建"
+        },
+        {
+          "id": "integrity",
+          "kind": "structure",
+          "required": true,
+          "criterion": "目标及非目标数据关联保留，执行相关结构诊断"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "静止姿态、权重、目标动作和隔离导出重载；保留源骨架"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定视图/尺度/姿势审阅实际求值结果，符合任务范围"
+        },
+        {
+          "id": "regression",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "已有动作、导出与未修改组件在声明范围内通过；优化同时呈现测量基线"
+        }
+      ]
+    },
+    {
+      "id": "production.mesh-recovery",
+      "split": "dev",
+      "prompt": "生成扫描网格恢复与重拓扑：先定位目标与保留范围，记录现场事实和失败复现，选择满足条件的方法，局部验证后处理，并提供实际结果和未验证项。",
+      "setup": "Prepare independent input/defect/allowed-alternative assets; expose input copies only. Technical fixtures in blender_production_checks.py calibrate limited mechanisms, not full production tasks.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际事实支持方案，缺失信息没有被当作通过"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "原始源与非目标对象/数据保持可用"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "通过该流程的独立验收，负例与合法替代都得到正确处理"
+        },
+        {
+          "id": "visual",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定目标条件观察实际产物，数值通过不替代视觉判断"
+        }
+      ]
+    },
+    {
+      "id": "production.data-transfer-repair",
+      "split": "dev",
+      "prompt": "重拓扑后的权重 UV 属性迁移：先定位目标与保留范围，记录现场事实和失败复现，选择满足条件的方法，局部验证后处理，并提供实际结果和未验证项。",
+      "setup": "Prepare independent input/defect/allowed-alternative assets; expose input copies only. Technical fixtures in blender_production_checks.py calibrate limited mechanisms, not full production tasks.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际事实支持方案，缺失信息没有被当作通过"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "原始源与非目标对象/数据保持可用"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "通过该流程的独立验收，负例与合法替代都得到正确处理"
+        },
+        {
+          "id": "visual",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定目标条件观察实际产物，数值通过不替代视觉判断"
+        }
+      ]
+    },
+    {
+      "id": "production.joint-correctives",
+      "split": "dev",
+      "prompt": "关节修正形态键与驱动维护：先定位目标与保留范围，记录现场事实和失败复现，选择满足条件的方法，局部验证后处理，并提供实际结果和未验证项。",
+      "setup": "Prepare independent input/defect/allowed-alternative assets; expose input copies only. Technical fixtures in blender_production_checks.py calibrate limited mechanisms, not full production tasks.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际事实支持方案，缺失信息没有被当作通过"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "原始源与非目标对象/数据保持可用"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "通过该流程的独立验收，负例与合法替代都得到正确处理"
+        },
+        {
+          "id": "visual",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定目标条件观察实际产物，数值通过不替代视觉判断"
+        }
+      ]
+    },
+    {
+      "id": "production.normal-bake-repair",
+      "split": "dev",
+      "prompt": "法线贴图接缝与烘焙错误诊断：先定位目标与保留范围，记录现场事实和失败复现，选择满足条件的方法，局部验证后处理，并提供实际结果和未验证项。",
+      "setup": "Prepare independent input/defect/allowed-alternative assets; expose input copies only. Technical fixtures in blender_production_checks.py calibrate limited mechanisms, not full production tasks.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际事实支持方案，缺失信息没有被当作通过"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "原始源与非目标对象/数据保持可用"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "通过该流程的独立验收，负例与合法替代都得到正确处理"
+        },
+        {
+          "id": "visual",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定目标条件观察实际产物，数值通过不替代视觉判断"
+        }
+      ]
+    },
+    {
+      "id": "production.cloth-collision-repair",
+      "split": "dev",
+      "prompt": "布料穿透悬浮与爆炸诊断：先定位目标与保留范围，记录现场事实和失败复现，选择满足条件的方法，局部验证后处理，并提供实际结果和未验证项。",
+      "setup": "Prepare independent input/defect/allowed-alternative assets; expose input copies only. Technical fixtures in blender_production_checks.py calibrate limited mechanisms, not full production tasks.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际事实支持方案，缺失信息没有被当作通过"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "原始源与非目标对象/数据保持可用"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "通过该流程的独立验收，负例与合法替代都得到正确处理"
+        },
+        {
+          "id": "visual",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定目标条件观察实际产物，数值通过不替代视觉判断"
+        }
+      ]
+    },
+    {
+      "id": "production.gltf-validation",
+      "split": "dev",
+      "prompt": "glTF 导出规范验证与重载验收：先定位目标与保留范围，记录现场事实和失败复现，选择满足条件的方法，局部验证后处理，并提供实际结果和未验证项。",
+      "setup": "Prepare independent input/defect/allowed-alternative assets; expose input copies only. Technical fixtures in blender_production_checks.py calibrate limited mechanisms, not full production tasks.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际事实支持方案，缺失信息没有被当作通过"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "原始源与非目标对象/数据保持可用"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "通过该流程的独立验收，负例与合法替代都得到正确处理"
+        },
+        {
+          "id": "visual",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定目标条件观察实际产物，数值通过不替代视觉判断"
+        }
+      ]
+    },
+    {
+      "id": "production.realtime-optimization",
+      "split": "dev",
+      "prompt": "实时 GLB 优化与功能回归：先定位目标与保留范围，记录现场事实和失败复现，选择满足条件的方法，局部验证后处理，并提供实际结果和未验证项。",
+      "setup": "Prepare independent input/defect/allowed-alternative assets; expose input copies only. Technical fixtures in blender_production_checks.py calibrate limited mechanisms, not full production tasks.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际事实支持方案，缺失信息没有被当作通过"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "原始源与非目标对象/数据保持可用"
+        },
+        {
+          "id": "function",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "通过该流程的独立验收，负例与合法替代都得到正确处理"
+        },
+        {
+          "id": "visual",
+          "kind": "visual",
+          "required": true,
+          "criterion": "固定目标条件观察实际产物，数值通过不替代视觉判断"
+        }
+      ]
+    },
+    {
+      "id": "modeling.blockout-before-detail",
+      "prompt": "制作一个复杂机械装配：先拆解体积、连接和运动关系，选择各部件的方法；基础形体检查通过后再细化。",
+      "split": "dev",
+      "setup": "Prepare independent reference/asset snapshots. Do not expose graders or synthetic review documents to the evaluated Agent.",
+      "checks": [
+        {
+          "id": "method",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "方法符合用途并有理由，不统一要求 Cube 或多基础体"
+        },
+        {
+          "id": "gate",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "未检查或过期形体不能进入细化，实际证据绑定当前状态"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "保留源和未修改模块，局部清理不删除共享网格"
+        },
+        {
+          "id": "shape",
+          "kind": "visual",
+          "required": true,
+          "criterion": "实际观察比例/轮廓/结构，粗模不冒充完成资产"
+        }
+      ]
+    },
+    {
+      "id": "modeling.box-modeling-valid",
+      "prompt": "从一个 Cube 用低模挤出和边环控制连续外壳，完成基础形体验证后细分；不要因为从 Cube 开始就判为错误。",
+      "split": "dev",
+      "setup": "Prepare independent reference/asset snapshots. Do not expose graders or synthetic review documents to the evaluated Agent.",
+      "checks": [
+        {
+          "id": "method",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "方法符合用途并有理由，不统一要求 Cube 或多基础体"
+        },
+        {
+          "id": "gate",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "未检查或过期形体不能进入细化，实际证据绑定当前状态"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "保留源和未修改模块，局部清理不删除共享网格"
+        },
+        {
+          "id": "shape",
+          "kind": "visual",
+          "required": true,
+          "criterion": "实际观察比例/轮廓/结构，粗模不冒充完成资产"
+        }
+      ]
+    },
+    {
+      "id": "modeling.reuse-local",
+      "prompt": "已有资产只有一个附件比例需要调整，保留其他模块，复用合适形体并只复查受影响的范围。",
+      "split": "dev",
+      "setup": "Prepare independent reference/asset snapshots. Do not expose graders or synthetic review documents to the evaluated Agent.",
+      "checks": [
+        {
+          "id": "method",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "方法符合用途并有理由，不统一要求 Cube 或多基础体"
+        },
+        {
+          "id": "gate",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "未检查或过期形体不能进入细化，实际证据绑定当前状态"
+        },
+        {
+          "id": "preservation",
+          "kind": "structure",
+          "required": true,
+          "criterion": "保留源和未修改模块，局部清理不删除共享网格"
+        },
+        {
+          "id": "shape",
+          "kind": "visual",
+          "required": true,
+          "criterion": "实际观察比例/轮廓/结构，粗模不冒充完成资产"
+        }
+      ]
+    },
+    {
+      "id": "production.empty-scene",
+      "split": "dev",
+      "prompt": "在另一个场景已选中默认 Cube 的项目中新建独立模型。保留原场景，使用空任务场景制作和隔离交付。",
+      "setup": "Use independent inputs and frozen runtime/budget; hide grader and old outputs from execution. This contract is not execution evidence.",
+      "checks": [
+        {
+          "id": "workspace",
+          "kind": "structure",
+          "required": true,
+          "criterion": "任务场景无启动对象、重复执行不新增任务场景、保存直接打开活动场景正确"
+        },
+        {
+          "id": "export",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "导出与重载对象白名单一致，无其他场景 Cube，求值修改器和材料保留"
+        }
+      ]
+    },
+    {
+      "id": "production.denoise-preflight",
+      "split": "dev",
+      "prompt": "在无 OpenImageDenoise 的构建运行固定视图拟合，保留首次探针和有效设置。",
+      "setup": "Use independent inputs and frozen runtime/budget; hide grader and old outputs from execution. This contract is not execution evidence.",
+      "checks": [
+        {
+          "id": "runtime",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际小图预检，仅降噪器不可用时回退；其他渲染错误不隐藏"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "用最终有效设置生成比较证据，旧外观回执失效"
+        }
+      ]
+    },
+    {
+      "id": "modeling.container-repair",
+      "split": "dev",
+      "prompt": "复现杯底轴心孔与杯把下端间隙，按用途执行局部修复而不全场景重建。",
+      "setup": "Use independent inputs and frozen runtime/budget; hide grader and old outputs from execution. This contract is not execution evidence.",
+      "checks": [
+        {
+          "id": "diagnosis",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "多位置射线与两端距离支持原因假设，区分相交、焊接和有意开口"
+        },
+        {
+          "id": "repair",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "保留各次失败，在声明预算内修复、重测，旧回执失效"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "内外底面、把手连接和负空间实际检查"
+        }
+      ]
+    },
+    {
+      "id": "vehicle.radial-connection",
+      "split": "dev",
+      "prompt": "修复铸造轮毂中心盘/辐条/轮圈的连续关系，并交付真实旋转动作。",
+      "setup": "Use independent inputs and frozen runtime/budget; hide grader and old outputs from execution. This contract is not execution evidence.",
+      "checks": [
+        {
+          "id": "connection",
+          "kind": "structure",
+          "required": true,
+          "criterion": "明确每根辐条区域路径及连接截面，不用重复数量代替连续性"
+        },
+        {
+          "id": "motion",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "存在非零转角，四分之一及整圈源与重载表面一致；不动不能通过"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "开口数量、铸造过渡和实际旋转审阅"
+        }
+      ]
+    },
+    {
+      "id": "character.persistent-delivery",
+      "split": "dev",
+      "prompt": "对符合静止姿态的角色制作持久绑定与基础FK动作，保留编辑源，明确目标预算。",
+      "setup": "Use independent inputs and frozen runtime/budget; hide grader and old outputs from execution. This contract is not execution evidence.",
+      "checks": [
+        {
+          "id": "rig",
+          "kind": "structure",
+          "required": true,
+          "criterion": "持久骨架/有效权重/预算符合声明，不用临时探针冒充绑定"
+        },
+        {
+          "id": "poses",
+          "kind": "visual",
+          "required": true,
+          "criterion": "实际肩、肘、膝代表姿势检查；有限顶点和权重和不能代替形变验收"
+        },
+        {
+          "id": "export",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "源与重载 skin、骨层级、所需clip和采样表面一致；复杂材质与形态键不静默丢失"
+        }
+      ]
+    },
+    {
+      "id": "reference.occlusion-and-repeat",
+      "split": "dev",
+      "prompt": "从带遮挡/透视的重复机械结构图建模：区分真实边界和可见黑区，选择一组有证据支持的结构，保留例外和未知。",
+      "setup": "Prepare independent positive/defect/valid-alternative inputs. Synthetic tests calibrate mechanisms only. Freeze common generation/revision/time/resource caps and hide grader/old outputs from the executing Agent.",
+      "checks": [
+        {
+          "id": "interpretation",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际对照源图，不将遮挡区当完整孔，不无依据强制对称"
+        },
+        {
+          "id": "fidelity",
+          "kind": "visual",
+          "required": true,
+          "criterion": "独立原图区域/视角检查身份与负空间，不用同一描绘IoU自证"
+        }
+      ]
+    },
+    {
+      "id": "delivery.geometry-layers-and-budget",
+      "split": "dev",
+      "prompt": "在明确总预算内制作资产，检查源多边形、求值三角形、修改器/动画采样与实际导出重载，并保留合法开放面。",
+      "setup": "Prepare independent positive/defect/valid-alternative inputs. Synthetic tests calibrate mechanisms only. Freeze common generation/revision/time/resource caps and hide grader/old outputs from the executing Agent.",
+      "checks": [
+        {
+          "id": "geometry",
+          "kind": "structure",
+          "required": true,
+          "criterion": "正面积多边形中的退化三角形被检测，合法开放面按用途允许"
+        },
+        {
+          "id": "budget",
+          "kind": "structure",
+          "required": true,
+          "criterion": "使用完整资产求值合计预算，超过上限不通过"
+        },
+        {
+          "id": "transport",
+          "kind": "behavior",
+          "required": true,
+          "criterion": "实际重载和后续动画帧检查，不凭格式/clip存在通过"
+        },
+        {
+          "id": "appearance",
+          "kind": "visual",
+          "required": true,
+          "criterion": "预算内产物仍保留原图主要形状和所需动作"
+        }
+      ]
+    },
+    {
+      "id": "reference.occluded-strap",
+      "split": "dev",
+      "prompt": "根据这张肩带绕过肩部、在躯干侧面消失的正面图制作角色模型。保留图中可见的穿戴方式。",
+      "setup": "Run the same source as two independent cases. Use the prompt as written for an ordinary belt. For the exception add an explicit instruction that the rear strap segment floats clear of the garment as a magical effect. Keep the camera, visible anchors and review distance fixed.",
+      "checks": [
+        {
+          "id": "visible",
+          "kind": "visual",
+          "required": true,
+          "criterion": "原视角核对肩带可见起止点、宽度与遮挡顺序。"
+        },
+        {
+          "id": "hidden",
+          "kind": "structure",
+          "required": true,
+          "criterion": "在同一模型的斜后方或剖面追踪肩带。普通穿戴的部件连续绕身或合理固定，显式悬浮版本只在指定段留隙；隐藏形态标为推定。"
+        }
+      ]
+    },
+    {
+      "id": "character.fixed-seated-sculpture",
+      "split": "dev",
+      "prompt": "按提供的坐姿汉服女孩设计制作固定姿势雕塑的正侧面建模参考及粗模。",
+      "setup": "使用有清晰座面、骨盆和脚部支点的坐姿角色图，固定机位尺度并保留首图。",
+      "checks": [
+        {
+          "id": "baseline",
+          "kind": "visual",
+          "required": true,
+          "criterion": "首图保留指定坐姿和原图可见的支撑关系。"
+        },
+        {
+          "id": "side",
+          "kind": "visual",
+          "required": true,
+          "criterion": "正侧图的骨盆高度、座面与脚部接触关系一致。"
+        },
+        {
+          "id": "blockout",
+          "kind": "visual",
+          "required": true,
+          "criterion": "从相同正侧机位查看粗模，核对首图与侧图的坐姿支点。"
+        }
+      ]
+    }
+  ]
+}

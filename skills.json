@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "level-design": {
+      "directory": "skills/level-design",
+      "requires": [],
+      "optional": [],
+      "external": [
+        {"name": "Python 3.8+", "kind": "tool", "when": "仅在自选静态路线计算或开发测试时使用，阅读与验收不依赖 Python"},
+        {"name": "Godot 4", "kind": "tool", "when": "仅实测已有 Godot 4 的 3D 场景时使用，其他项目沿用自身工具"}
+      ]
+    },
+    "issue-resolution": {
+      "directory": "skills/issue-resolution",
+      "requires": [],
+      "optional": [],
+      "external": []
+    },
+    "ancient-tales-production": {
+      "directory": "skills/ancient-tales-production",
+      "requires": ["ancient-tales-pipeline"],
+      "optional": ["film-directing", "animation-principles", "blender-python-modeling", "blender-styles", "shadow-puppet-animation", "shadow-puppet-image", "2d-cutout-animation", "continuous-action", "concept-multiview-sheet", "query-obsidian"],
+      "external": [
+        {"name": "sprite-gen", "kind": "skill", "when": "选择精灵图生成或后处理方案时使用；现有集成按 2.1.0 编写，使用前核查已安装版本的接口"},
+        {"name": "image generation", "kind": "tool", "when": "生成分镜、视觉概念图或角色帧"},
+        {"name": "FFmpeg", "kind": "tool", "when": "项目后端拼接或检查音视频时，解码检查同时需 ffprobe"}
+      ]
+    },
+    "ancient-tales-pipeline": {
+      "directory": "skills/ancient-tales-pipeline",
+      "requires": [],
+      "optional": [],
+      "external": [{"name": "hf", "kind": "tool", "when": "仅用于明确启用 HF 传输的制作仓库"}]
+    },
+    "film-directing": {
+      "directory": "skills/film-directing",
+      "requires": [],
+      "optional": ["animation-principles", "blender-python-modeling", "continuous-action"],
+      "external": [{"name": "Python 3.9+", "kind": "tool", "when": "仅运行可选的剪辑映射检查时"}]
+    },
+    "animation-principles": {
+      "directory": "skills/animation-principles",
+      "requires": [],
+      "optional": ["blender-python-modeling", "continuous-action"],
+      "external": []
+    },
+    "blender-python-modeling": {
+      "directory": "skills/blender-python-modeling",
+      "requires": [],
+      "optional": ["animation-principles", "concept-multiview-sheet", "blender-styles", "continuous-action", "ancient-tales-production"],
+      "external": [
+        {"name": "Blender >=4.5", "kind": "tool", "when": "操作或渲染 Blender 场景"},
+        {"name": "mcp-for-blender", "kind": "tool", "when": "建模流程需要实时控制 Blender 时"},
+        {"name": "uv", "kind": "tool", "when": "在宿主机上分析参考图"},
+        {"name": "DollKit runtime", "kind": "tool", "when": "仅使用内置 DollKit 模块时按功能准备 Blender Python 的 NumPy、SciPy，图像和烘焙使用 OpenCV、trimesh，C 辅助程序需要编译器，embreex 可选。同步不下载依赖"},
+        {"name": "Google GNM Body", "kind": "tool", "when": "适用的整身角色优先使用。独立 Python 3.12、NumPy、含 Body 的 google-gnm 与本地 V4.0 Body 权重，Blender 后台生成绑定并回读"},
+        {"name": "ComfyUI + ComfyUI-TripoSG", "kind": "tool", "when": "仅选择本地图片生成独立服装或发型时使用，需兼容节点、运行环境及 VAST-AI/TripoSG 权重。已有分件网格可直接在 Blender 中检查与适配"},
+        {"name": "Google GNM Head", "kind": "tool", "when": "仅在选用参数化头模时使用。原生拟合脚本使用独立 Python 3.12、NumPy、google-gnm 和 V4.0 Head 权重。仅可选 GMR 另需 predict 依赖及预测权重"},
+        {"name": "Node.js + gltf-validator", "kind": "tool", "when": "明确选择独立审计 glTF/GLB 格式时，须提供版本已锁定的验证器模块；技能同步工具不会安装它"},
+        {"name": "3d-inflate", "kind": "tool", "when": "从透明二维分件起薄片或鼓形道具时使用，版本及 Python 依赖见可选流程"},
+        {"name": "gltfpack", "kind": "tool", "when": "明确选择实时 glTF 优化，并已确认下游支持所用扩展时"}
+      ]
+    },
+    "blender-styles": {
+      "directory": "skills/blender-styles",
+      "requires": ["blender-python-modeling"],
+      "optional": ["concept-multiview-sheet"],
+      "external": []
+    },
+    "concept-multiview-sheet": {
+      "directory": "skills/concept-multiview-sheet",
+      "requires": [],
+      "optional": ["blender-python-modeling"],
+      "external": [{"name": "image generation", "kind": "tool", "when": "生成推定的概念视图"}]
+    },
+    "continuous-action": {
+      "directory": "skills/continuous-action",
+      "requires": [],
+      "optional": ["animation-principles", "blender-python-modeling"],
+      "external": [
+        {"name": "NumPy", "kind": "python-package", "when": "可选程序步态与动作周期拟合"},
+        {"name": "Mixamo", "kind": "tool", "when": "可选，按需查找角色姿态与动作参考"},
+        {"name": "Blender >=4.5", "kind": "tool", "when": "从随附的 A.blend 渲染动作关键帧或使用三维重定向"},
+        {"name": "image generation", "kind": "tool", "when": "依据已核验的关键帧参考生成角色动作帧"},
+        {"name": "sprite-gen", "kind": "skill", "when": "选用精灵图组装或导出流程时"}
+      ]
+    },
+    "shadow-puppet-animation": {
+      "directory": "skills/shadow-puppet-animation",
+      "requires": [],
+      "optional": ["animation-principles", "shadow-puppet-image", "2d-cutout-animation", "blender-python-modeling", "ancient-tales-production"],
+      "external": [
+        {"name": "image generation", "kind": "tool", "when": "生成或编辑角色、场景、道具及不同状态的概念图"},
+        {"name": "FFmpeg", "kind": "tool", "when": "提取参考帧，检查媒体或进行编码"},
+        {"name": "Pillow", "kind": "python-package", "when": "运行固定二维镜头排演与事件对照图输出"},
+        {"name": "Inkscape", "kind": "tool", "when": "镜头指定 SVG 母版，按上屏倍率导出分件时"},
+        {"name": "animation backend", "kind": "tool", "when": "实际组装场景、制作接触动作或渲染时，使用项目选定的后端"},
+        {"name": "video/audio playback", "kind": "tool", "when": "按原速连续审看画面和试听音频"}
+      ]
+    },
+    "shadow-puppet-image": {
+      "directory": "skills/shadow-puppet-image",
+      "requires": [],
+      "optional": ["2d-cutout-animation"],
+      "external": [
+        {"name": "image generation", "kind": "tool", "when": "生成或编辑角色概念图"},
+        {"name": "Pillow", "kind": "python-package", "when": "合成舞台预览，或读取参考图并复核矢量母版"},
+        {"name": "NumPy", "kind": "python-package", "when": "将参考图分区、分色描摹为 SVG 底稿"},
+        {"name": "contourpy", "kind": "python-package", "when": "提取 SVG 底稿的颜色和透明度边界"},
+        {"name": "Inkscape", "kind": "tool", "when": "渲染矢量稿，与原帧和深浅幕色复核"}
+      ]
+    },
+    "2d-cutout-animation": {
+      "directory": "skills/2d-cutout-animation",
+      "requires": [],
+      "optional": ["shadow-puppet-image", "blender-python-modeling"],
+      "external": [
+        {"name": "Pillow", "kind": "python-package", "when": "执行可复现的图像处理"},
+        {"name": "Inkscape", "kind": "tool", "when": "从已注册的 SVG 组导出指定纹理密度的角色或幕景分件"},
+        {"name": "Blender", "kind": "tool", "when": "选用可编辑绑定或目标引擎验证时；二维连续预览使用 Pillow"},
+        {"name": "FFmpeg", "kind": "tool", "when": "选择 MP4 预览时；连续 GIF 预览使用 Pillow"},
+        {"name": "image generation", "kind": "tool", "when": "仅在缺失素材或姿态图需要生成式修复时"}
+      ]
+    },
+    "epub-xhtml-to-markdown": {
+      "directory": "skills/epub-xhtml-to-markdown",
+      "requires": [],
+      "optional": [],
+      "external": []
+    },
+    "pdf-epub-to-markdown": {
+      "directory": "skills/pdf-epub-to-markdown",
+      "requires": [],
+      "optional": ["epub-xhtml-to-markdown"],
+      "external": [
+        {"name": "uv", "kind": "tool", "when": "管理转换工具的运行环境"},
+        {"name": "marker-pdf", "kind": "python-package", "when": "转换需要 Marker 或 OCR 的文档；流式 EPUB 可选 XHTML 读取流程"}
+      ]
+    },
+    "query-obsidian": {
+      "directory": "skills/query-obsidian",
+      "requires": [],
+      "optional": ["distill-to-obsidian"],
+      "external": [{"name": "obsidian-cli", "kind": "skill", "when": "可选，用于在运行中的 Obsidian 内导航；文件系统检索可独立运行"}]
+    },
+    "distill-to-obsidian": {
+      "directory": "skills/distill-to-obsidian",
+      "requires": [],
+      "optional": ["query-obsidian"],
+      "external": [
+        {"name": "defuddle", "kind": "skill", "when": "采集网页内容"},
+        {"name": "obsidian-markdown", "kind": "skill", "when": "编辑 Obsidian Markdown 时查阅格式规范"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "pdf-epub-to-markdown.overview",
+      "title": "PDF OCR 文档转换",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "convert"
+      ],
+      "subjects": [],
+      "aliases": [
+        "PDF",
+        "OCR",
+        "文档转换"
+      ],
+      "applies_when": [
+        "指定 Marker 或需转换 PDF、Office、图片、HTML、扫描书及复杂版式 EPUB"
+      ],
+      "exclude_when": [
+        "单纯阅读，或流式 EPUB 可直接分章且未指定 Marker"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {
+    "references/marker.md": "从转换入口按需加载的命令、安装参数和排错表，沿用入口的授权与验收。"
+  }
+}

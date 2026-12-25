@@ -1,0 +1,5 @@
+[
+  {"id": "grasp-through-lift", "node": "lamp", "point": [307, 196], "target": {"node": "grip", "point": [307, 196]}, "frames": [1, 72], "tolerance_px": 0.5},
+  {"id": "rear-foot", "node": "root", "point": [198, 297], "target": {"point": [198, 297]}, "frames": [1, 72], "tolerance_px": 0.5},
+  {"id": "front-foot", "node": "root", "point": [250, 297], "target": {"point": [250, 297]}, "frames": [1, 72], "tolerance_px": 0.5}
+]

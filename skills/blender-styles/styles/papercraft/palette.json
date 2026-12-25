@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/HKUDS/Game-Anything/blob/main/harness/kits/style-packs/paper-cut-theatre/pack.json",
+  "color_space": "sRGB",
+  "palette": {
+    "sky": "#dbbd93",
+    "surface": "#f7e6c3",
+    "ink": "#382d31",
+    "accent": "#a1432f",
+    "on-accent": "#fff0cc",
+    "danger": "#863c43",
+    "success": "#4f6555",
+    "mid": "#796e7a",
+    "night": "#26242e",
+    "ground": "#b78961"
+  }
+}

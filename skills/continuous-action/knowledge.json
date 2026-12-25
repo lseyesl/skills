@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "continuous-action.retargeting",
+      "title": "步态生成与动作重定向",
+      "entry": "references/retargeting.md",
+      "kind": "procedure",
+      "tasks": [
+        "animate",
+        "repair"
+      ],
+      "subjects": [
+        "retargeting"
+      ],
+      "aliases": [
+        "可换装宿主动作映射",
+        "短腿角色动作重定向",
+        "程序化步态",
+        "步态周期拟合"
+      ],
+      "applies_when": [
+        "控制器映射已知或需选择动作迁移方法"
+      ],
+      "exclude_when": [
+        "只有静态设计或要求从图片自动绑定"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "continuous-action.overview",
+      "title": "动作库与序列参考",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "animate"
+      ],
+      "subjects": [],
+      "aliases": [
+        "动作参考",
+        "关键帧",
+        "连续动作",
+        "非等间隔帧时长",
+        "修复动作连贯性",
+        "Mixamo",
+        "Mixamo 下载与交接",
+        "FBX 动作导入",
+        "女性角色步态",
+        "女性站姿",
+        "女性坐姿"
+      ],
+      "applies_when": [
+        "基于 A.blend 动作库生成或修复连续动作序列",
+        "为角色选择静态姿势或连续动作参考，或在内置片段不匹配时查询 Mixamo"
+      ],
+      "exclude_when": [
+        "只评价动画节奏与姿势"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "continuous-action.reference.6e80733028c6",
+      "title": "A.blend 动作库",
+      "entry": "references/blender-action-library.md",
+      "kind": "knowledge",
+      "tasks": [
+        "animate"
+      ],
+      "subjects": [],
+      "aliases": [
+        "A.blend action library",
+        "blender action library",
+        "Mixamo 补充参考"
+      ],
+      "applies_when": [
+        "读取 A.blend 动作阶段、渲染参考帧或重建动作库",
+        "对照 Mixamo 姿态、步态和起停动作，区分网页候选与可渲染片段"
+      ],
+      "exclude_when": [
+        "只对外部动画提出节奏意见"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {}
+}

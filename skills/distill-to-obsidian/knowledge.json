@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "distill-to-obsidian.overview",
+      "title": "知识蒸馏与沉淀",
+      "entry": "SKILL.md",
+      "kind": "overview",
+      "tasks": [
+        "create"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Obsidian",
+        "蒸馏",
+        "知识沉淀",
+        "重复摄取去重",
+        "保存到我的知识库",
+        "提取到知识库"
+      ],
+      "applies_when": [
+        "明确授权将指定材料提炼并写入知识库"
+      ],
+      "exclude_when": [
+        "只读查询、禁止保存、普通文件保存或临时摘要"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "distill-to-obsidian.reference.31268bf73b3c",
+      "title": "Obsidian 笔记库位置",
+      "entry": "references/vault-locations.md",
+      "kind": "knowledge",
+      "tasks": [
+        "create"
+      ],
+      "subjects": [],
+      "aliases": [
+        "Obsidian vault locations",
+        "vault locations"
+      ],
+      "applies_when": [
+        "未指定目标且设备环境变量未设置时查找候选笔记库"
+      ],
+      "exclude_when": [
+        "已给定任务路径或隔离测试候选列表"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    }
+  ],
+  "excluded_paths": {
+    "references/integration.md": "来源分类与整合范例从已授权的写入入口加载，不作为独立写入指令。"
+  }
+}

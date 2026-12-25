@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "task_id": "replace-with-modeling-plan-task-id",
+  "phase": "triage",
+  "plan": {"path": "modeling-plan.json", "sha256": ""},
+  "difference_list": {"path": "repair-differences.md", "sha256": ""},
+  "baseline": {"path": "initial.blend", "sha256": ""},
+  "verified_baseline": null,
+  "candidate": null,
+  "active_item": null,
+  "open_items": [],
+  "last_check": null,
+  "next_action": "整理清单并录入未关闭条目"
+}

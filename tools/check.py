@@ -145,6 +145,7 @@ def main():
         for test in ('blender-python-modeling/tests/blender_shot_checks.py',
                      'blender-python-modeling/tests/blender_gnm_triposg.py',
                      'continuous-action/tests/blender_gait.py',
+                     'continuous-action/tests/blender_pose_reference.py',
                      'continuous-action/tests/blender_transfer.py'):
             subprocess.run([args.blender, '-b', '--factory-startup', '--disable-autoexec',
                             '--python-exit-code', '2', '-P', str(ROOT / 'skills' / test)],
@@ -182,6 +183,7 @@ def main():
         'skills/blender-python-modeling/tests/test_reference_preparation.py',
         'skills/ancient-tales-pipeline/tests/test_runtime.py',
         'tests/test_library_checks.py',
+        'tests/test_motion_routing.py',
         'skills/ancient-tales-production/tests/test_contract.py',
         'skills/continuous-action/tests/test_runtime_paths.py',
         'skills/epub-xhtml-to-markdown/tests/test_converter.py',

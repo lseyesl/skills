@@ -5,7 +5,7 @@ description: 将短剧本、单场戏或连续段落改编成可拍可剪的文�
 
 # 剧本到分镜
 
-需要执行人形表演时将动作节拍交给 [continuous-action](../continuous-action/references/ajian-motion.md)，按[动画审查](../animation-principles/SKILL.md)复看。只编排分镜时不要加载运动引擎。
+只交文字时只标出动作意图、起止时刻与可见证据。需要实际表演时将节拍、禁用来源和已有资产交给 [continuous-action](../continuous-action/SKILL.md#motion-source)，按[动画审查](../animation-principles/SKILL.md)复看。只编排分镜时不要加载运动引擎。
 
 分镜将用于三维表演时，按[角色覆盖](references/staging-and-coverage.md#character-coverage)写出必须看见的动作与换装连续性。只交文字时在分镜止步。
 

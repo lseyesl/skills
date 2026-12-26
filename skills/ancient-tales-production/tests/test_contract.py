@@ -208,6 +208,32 @@ class ContractTests(unittest.TestCase):
         contract['review']['timeline'][0]['frames'] = 25
         with self.assertRaisesRegex(ValueError, 'duration'): validator.validate_contract(self.root, contract)
 
+    def test_project_motion_and_bake(self):
+        c = self.contract
+        source = self.proof('input.json', {'track':[1,2,3]})
+        receipt = dict(source=source)
+        c.update(route_id='humanoid-motion', asset_unit='editable-motion', motion_mode='external',
+                 motion_evidence=receipt)
+        manifest = dict(schema='project-motion-1', mode='external', origin='project',
+                        source_sha256=source['sha256'], samples=3,
+                        events=[dict(sample=1, name='contact', observation='left planted')])
+        receipt['manifest'] = self.proof('manifest.json', manifest)
+        self.assertFalse(validator.validate_contract(self.root,c)['approval_granted'])
+        manifest['events'][0]['sample'] = 3
+        receipt['manifest'] = self.proof('manifest.json', manifest)
+        with self.assertRaises(ValueError): validator.validate_contract(self.root,c)
+        c.update(route_id='humanoid-bake', asset_unit='baked-motion')
+        receipt.update(host=self.proof('host.json',{}), output=self.proof('take.json',{'action':1}))
+        bake = dict(schema='project-bake-1', channel_readback=True, frames=[1,3], samples=3,
+                    mapping={'body':'Body'}, peak_matrix_delta={'body':.5},
+                    **{k+'_sha256':receipt[k]['sha256'] for k in ('host','source','output')})
+        receipt['manifest'] = self.proof('manifest.json',bake)
+        self.assertFalse(validator.validate_contract(self.root,c)['approval_granted'])
+        bake['peak_matrix_delta']['body'] = 0
+        receipt['manifest'] = self.proof('manifest.json',bake)
+        with self.assertRaises(ValueError): validator.validate_contract(self.root,c)
+        self.assertEqual(validator.routes()['pose-reference']['external'], ['Blender >=4.5'])
+
     def test_motion_bound_receipts(self):
         c = self.contract
         c.update(route_id='humanoid-motion', asset_unit='editable-motion', motion_mode='gait')

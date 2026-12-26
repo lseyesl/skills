@@ -47,7 +47,7 @@
 | 技能 | 适用场景与交付 |
 |---|---|
 | [animation-principles](skills/animation-principles/SKILL.md) | 审查关键姿势、节奏、轨迹与跟随动作，按帧定位偏差并复核调整结果。 |
-| [continuous-action](skills/continuous-action/SKILL.md) | 基于内置 Blender 动作库生成连贯角色动作图或精灵序列，交付参考帧、生成帧、映射与连续性检查。本地可渲染片段以动作目录为准，姿态或步态不匹配时可查 Mixamo 补充参考。支持程序步态、动作重定向及 [Ajian Motion](skills/continuous-action/references/ajian-motion.md) 事件编排、姿势重建、腕指迁移与诊断。 |
+| [continuous-action](skills/continuous-action/SKILL.md) | 按交付物选择项目动作、控制器步态、重定向或 Ajian Motion。支持动作诊断、握持与视线、项目参考帧和精灵序列。 |
 
 这些能力可独立使用，也可按制作契约协作。工具技术通过只作为验收证据，不直接推进影片 Gate 或批准资产。
 
@@ -73,7 +73,7 @@
 |---|---|
 | [ancient-tales-pipeline](skills/ancient-tales-pipeline/SKILL.md) | 锁定、安装与检查共享 Skill；在明确启用的制作项目中索引、上传、恢复 HF 资产，校验身份、文件完整性和批准回执。不承担创作、阶段调度或资产批准。 |
 
-技能库与 Obsidian 的源码、参考图片和动作库由各自 Git 管理；HF 资产操作仅适用于明确配置的独立制作项目。
+技能库与 Obsidian 的源码、参考图片和项目动作由各自 Git 管理；HF 资产操作仅适用于明确配置的独立制作项目。
 
 ## 依赖、安装与验证
 

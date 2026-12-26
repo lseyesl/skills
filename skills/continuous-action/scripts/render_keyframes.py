@@ -1,7 +1,7 @@
-"""Render individual action pose references from A.blend, or an optional sheet.
+"""Render individual action pose references from project.blend, or an optional sheet.
 
-Run: blender -b assets/A.blend -t 2 --python-exit-code 1 --python scripts/render_keyframes.py -- \
-  --action ACTION_ID_FROM_CATALOG --count 8 --view front
+Run: blender -b project.blend -t 2 --python-exit-code 1 --python scripts/render_keyframes.py -- \
+  --catalog phases.json --action walk --count 8 --view front
 
 Without --output, a fresh directory is created under the consuming project's
 .tmp/continuous-action/. Resources remain relative to this Skill.
@@ -11,6 +11,7 @@ import importlib.util
 from array import array
 import json
 import math
+import re
 import sys
 import tempfile
 import traceback
@@ -35,6 +36,9 @@ def shade_far_limbs(meshes, far_side, dim=0.15, cool_strength=1.0):
     """Darken and cool polygons led by far-side limb weights for side-view guides."""
     changed = {}
     for obj in meshes:
+        obj.data = obj.data.copy()
+        if not obj.data.materials:
+            obj.data.materials.append(bpy.data.materials.new("Guide"))
         groups = {group.index: group.name for group in obj.vertex_groups}
         vertex_sides = []
         for vertex in obj.data.vertices:
@@ -42,8 +46,8 @@ def shade_far_limbs(meshes, far_side, dim=0.15, cool_strength=1.0):
             for membership in vertex.groups:
                 name = groups.get(membership.group, "")
                 for side in weights:
-                    if name.startswith(f"mixamorig:{side}") and any(
-                        part in name for part in ("Shoulder", "Arm", "Hand", "Leg", "Foot", "Toe")
+                    if (name.split(":")[-1].lower().startswith(side.lower()) or name.endswith("." + side[0])) and any(
+                        part in name.lower() for part in ("shoulder", "arm", "hand", "leg", "foot", "toe", "thigh", "shin", "elbow", "knee")
                     ):
                         weights[side] += membership.weight
             vertex_sides.append(weights)
@@ -85,10 +89,10 @@ def select_phase_markers(clip, count, overrides):
     """Select named motion events with phase coverage, never uniform time sampling."""
     start, end = clip["frame_start"], clip["frame_end"]
     if clip.get("phase_frame_range") != [start, end]:
-        raise ValueError("phase markers are missing or stale for this action range; review A.catalog.json")
+        raise ValueError("phase markers are missing or stale for this action range; review the project catalog")
     markers = [dict(marker) for marker in clip.get("phase_markers", [])]
     if not markers:
-        raise ValueError("this action has no reviewed phase markers in A.catalog.json")
+        raise ValueError("this action has no reviewed phase markers in the project catalog")
     names = [marker.get("phase") for marker in markers]
     if any(not isinstance(name, str) or not name for name in names) or len(set(names)) != len(names):
         raise ValueError("phase names must be nonempty and unique")
@@ -169,17 +173,16 @@ def compose_reference_sheet(frame_paths, sheet_path, columns):
 
 def main():
     if bpy.app.version < (4, 5, 0):
-        raise RuntimeError(f"A.blend requires Blender >=4.5; running {bpy.app.version_string}")
+        raise RuntimeError(f"project.blend requires Blender >=4.5; running {bpy.app.version_string}")
     skill_dir = Path(__file__).resolve().parents[1]
     paths_spec = importlib.util.spec_from_file_location('action_runtime_paths', skill_dir / 'scripts/runtime_paths.py')
     paths = importlib.util.module_from_spec(paths_spec)
     paths_spec.loader.exec_module(paths)
-    catalog = json.loads((skill_dir / "assets" / "A.catalog.json").read_text())
-    clips = catalog.get("clips")
-    if not isinstance(clips, dict) or not clips:
-        raise RuntimeError("A.catalog.json must contain a nonempty clips object")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--action", required=True, choices=sorted(clips))
+    parser.add_argument("--catalog", required=True, type=Path)
+    parser.add_argument("--action", required=True)
+    parser.add_argument("--center", type=float, nargs=3, default=(0, 0, 1))
+    parser.add_argument("--scale", type=float, default=2.5)
     parser.add_argument("--count", type=int, default=8)
     parser.add_argument("--phase-frame", action="append", default=[], metavar="PHASE=FRAME",
                         help="Move a reviewed phase to a nearby frame after visual QA; may be repeated")
@@ -203,29 +206,66 @@ def main():
         parser.error("--far-limb-dim must be between 0.10 and 0.20")
     if not 0 <= options.far_limb_cool_strength <= 1.5:
         parser.error("--far-limb-cool-strength must be between 0 and 1.5")
+    catalog = json.loads(options.catalog.read_text(encoding="utf-8"))
+    clips = catalog["clips"]
+    if not re.fullmatch(r"[\w-]+", options.action) or options.action not in clips:
+        parser.error("Expected a project clip ID (letters, digits, underscores or hyphens)")
+    if not bpy.data.filepath or not math.isfinite(options.scale) or options.scale <= 0:
+        parser.error("Open a saved project and specify a positive camera scale")
     clip = clips[options.action]
+    if type(clip["loop_hint"]) is not bool or clip["frame_end"] < clip["frame_start"]:
+        parser.error("Invalid loop flag or frame interval")
     try:
         selected_markers = select_phase_markers(clip, options.count, options.phase_frame)
     except ValueError as exc:
         parser.error(str(exc))
     frames = [marker["frame"] for marker in selected_markers]
-    rig = bpy.data.objects[catalog["rig"]]
-    rig.animation_data.action = bpy.data.actions[clip["action"]]
-    rig.animation_data.action_slot = rig.animation_data.action.slots[0]
-    camera = bpy.data.objects["ReferenceCamera"]
-    camera.location = {
-        "front": (0, -4, 1.0), "back": (0, 4, 1.0),
-        "left": (-4, 0, 1.0), "right": (4, 0, 1.0),
-    }[options.view]
+    scene = bpy.context.scene
+    rig = scene.objects[catalog["rig"]]
+    meshes = [scene.objects[name] for name in catalog["meshes"]]
+    action = bpy.data.actions[clip["action"]]
+    if rig.type != "ARMATURE" or not meshes or any(obj.type != "MESH" for obj in meshes):
+        parser.error("Declare one armature and its visible meshes")
+    if clip["frame_start"] < action.frame_range[0] or clip["frame_end"] > action.frame_range[1]:
+        parser.error("Reviewed interval outside Action")
+    slot = next((x for x in action.slots if x.identifier == clip.get("slot")), None)
+    if slot is None and len(action.slots) == 1 and "slot" not in clip:
+        slot = action.slots[0]
+    if not slot or slot.target_id_type != "OBJECT":
+        parser.error("Identify the rig Action slot with clip.slot")
+    anim = rig.animation_data_create()
+    anim.use_nla = False
+    anim.action = action
+    anim.action_slot = slot
+    for obj in scene.objects:
+        if obj.type in {"MESH", "CURVE", "FONT", "SURFACE", "VOLUME"}:
+            obj.hide_render = obj not in meshes
+    for marker in scene.timeline_markers:
+        marker.camera = None
+    camera = bpy.data.objects.new("PoseGuide", bpy.data.cameras.new("PoseGuide"))
+    scene.collection.objects.link(camera)
+    scene.camera = camera
+    camera.data.type = "ORTHO"
+    camera.data.ortho_scale = options.scale
+    camera.data.clip_end = max(100, options.scale * 10)
+    offset = {"front": (0,-1,0), "back": (0,1,0), "left": (-1,0,0), "right": (1,0,0)}[options.view]
+    camera.location = Vector(options.center) + Vector(offset) * (2 * options.scale)
     camera.rotation_euler = (math.pi / 2, 0, {
         "front": 0, "back": math.pi, "left": -math.pi / 2, "right": math.pi / 2,
     }[options.view])
-    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.shading.color_type = "MATERIAL"
+    scene.render.use_compositing = scene.render.use_sequencer = scene.render.use_border = False
+    scene.render.use_multiview = False
+    scene.render.resolution_x = scene.render.resolution_y = 512
+    scene.render.resolution_percentage = 100
+    scene.render.pixel_aspect_x = scene.render.pixel_aspect_y = 1
+    scene.render.film_transparent = True
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     far_side = {"left": "Left", "right": "Right"}.get(options.view)
     shaded_polygons = shade_far_limbs(
-        [bpy.data.objects[name] for name in catalog["meshes"]], far_side,
+        meshes, far_side,
         options.far_limb_dim, options.far_limb_cool_strength
     ) if far_side else {}
     try:
@@ -233,8 +273,8 @@ def main():
                                       prefix=f"{options.action}-{options.view}-")
     except ValueError as exc:
         parser.error(str(exc))
-    manifest = {"source_blend": str(skill_dir / "assets" / "A.blend"), "action": options.action,
-                "source_fbx": clip["source_fbx"], "view": options.view,
+    manifest = {"source_blend": bpy.data.filepath, "rig": rig.name, "slot": slot.identifier, "source_action": action.name, "action": options.action,
+                "source_fbx": clip.get("source_fbx"), "view": options.view,
                 "follow_hips": options.follow_hips,
                 "reference_format": options.format,
                 "sampling": {"method": "reviewed_action_phases", "phase_frame_overrides": options.phase_frame},
@@ -247,7 +287,10 @@ def main():
     camera_start = camera.location.copy()
     camera_right = camera.rotation_euler.to_quaternion() @ Vector((1, 0, 0))
     scene.frame_set(frames[0])
-    hips = next(bone for bone in rig.pose.bones if bone.parent is None)
+    roots = [bone for bone in rig.pose.bones if bone.parent is None]
+    if options.follow_hips and len(roots) != 1 and not catalog.get("hips"):
+        parser.error("Specify hips for a multi-root rig")
+    hips = rig.pose.bones[catalog["hips"]] if catalog.get("hips") else roots[0]
     hips_start = rig.matrix_world @ hips.matrix.translation
     def render_frames(target):
         paths = []

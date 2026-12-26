@@ -4,7 +4,7 @@
 
 可复用的 Agent Skill 源码库。每个入口位于 `skills/<name>/SKILL.md`；用途见 [技能索引](index.md)，必需、可选及外部依赖统一声明在 [skills.json](skills.json)。
 
-本库的源码、参考图片、动作库及其他依赖完整保存于 Git，不上传 HF。Obsidian 同样仅使用自己的 Git；HF 工具只适用于明确启用的独立制作仓库。
+本库的源码、参考图片、动作工具及其他依赖完整保存于 Git，不上传 HF。Obsidian 同样仅使用自己的 Git；HF 工具只适用于明确启用的独立制作仓库。
 
 已有产物出现问题时，可从[问题排查与修复](skills/issue-resolution/SKILL.md)进入。描述看到的现象即可，执行者结合项目和知识索引定位、复现，并按授权修复和复测。
 

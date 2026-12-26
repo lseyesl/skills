@@ -24,7 +24,7 @@ python <skill-dir>/scripts/runtime.py skills check --project <project>
 - `check` 验证安装、哈希、过期安装回执和必需依赖完整性，不要求源库或网络。
 - 默认安装到项目 `.agents/skills/`。首次 update 可用 `--install-dir .claude/skills` 选择另一项目目录；不改客户端全局配置。
 - 只有显式 `--allow-working-tree` 才锁定未提交开发内容。此类锁标为 `working-tree`，只能依赖完全匹配的本地快照。
-- Skill 库的图片、动作库和其他媒体完整保留在自身 Git；Obsidian 也仅使用自身 Git。二者禁止纳入 HF 同步。
+- Skill 库的图片和其他随附媒体完整保留在自身 Git；Obsidian 也仅使用自身 Git。二者禁止纳入 HF 同步。
 
 ## 制作资产
 

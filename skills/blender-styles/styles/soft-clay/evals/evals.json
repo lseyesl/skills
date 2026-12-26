@@ -15,7 +15,7 @@
     {
       "id": 2,
       "prompt": "Apply the same clay tooling to a different Blender project with a new two-color palette, twice the reference scale and portrait EEVEE output. Keep the project independent of any action library.",
-      "expected_output": "Independent scene-scoped materials/world/camera/lights, quadratic light-power scaling, portrait framing, no A.blend or project-specific runtime dependency.",
+      "expected_output": "Independent scene-scoped materials/world/camera/lights, quadratic light-power scaling, portrait framing, no bundled motion file or project-specific runtime dependency.",
       "files": [],
       "assertions": [
         "Scene resources independent",

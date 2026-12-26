@@ -64,3 +64,13 @@ with tempfile.TemporaryDirectory() as d:
     assert scene.frame_end == 24 and height(1) > height(12)
     assert abs(height(1) - height(24)) < .001
     print('RETARGET_ROUNDTRIP_OK')
+    mapping = Path(d)/'roles.json'
+    mapping.write_text(json.dumps({'body':'body'}))
+    for path, source, expected in [(dst, controls, 48), (target, features, 24)]:
+        report = path + '.readback.json'
+        sys.argv = ['blender','--','--host',src,'--output',path,'--source',str(source),
+                    '--map',str(mapping),'--armature',cfg['armature'],'--receipt',report]
+        runpy.run_path(str(script.with_name('readback_motion.py')), run_name='__main__')
+        result = json.loads(Path(report).read_text())
+        assert result['samples'] == expected and result['peak_matrix_delta']['body'] > .001
+    print('PROJECT_READBACK_OK')

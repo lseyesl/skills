@@ -17,7 +17,7 @@ class PrivacyChecks(unittest.TestCase):
         files = [
             ROOT / 'skills/query-obsidian/references/vault-locations.md',
             ROOT / 'skills/distill-to-obsidian/references/vault-locations.md',
-            ROOT / 'skills/continuous-action/assets/A.blend',
+            *(ROOT / 'skills').rglob('*.blend'),
         ]
         for path in files:
             with self.subTest(path=path.name):

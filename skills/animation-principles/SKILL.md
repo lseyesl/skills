@@ -7,7 +7,7 @@ description: 审查角色动作的姿势可读性、预备与收势、节奏与�
 
 三维换装、跨比例转动作或分件跟随，按[角色表演复核](references/shot-review.md#character-performance)分开检查宿主、服饰和最终机位。先回放，量测按症状选用。
 
-接到 [Ajian Motion](../continuous-action/references/ajian-motion.md) 时按[动作报告](references/motion-review.md#ajian)区分源轨迹、宿主回读和最终机位。单纯审片无需启动动作生成。
+仅在要求改动动画时交给[动作选择](../continuous-action/SKILL.md#motion-source)。有 Ajian 输出时按[动作报告](references/motion-review.md#ajian)区分源轨迹、宿主回读和最终机位。单纯审片无需启动动作生成。
 
 按目标力度与风格检查动作。以交付速度回放，在关键事件定位帧号与时长。静帧或分镜只核对姿势和计划节拍，速度与轨迹留待动态验证。
 

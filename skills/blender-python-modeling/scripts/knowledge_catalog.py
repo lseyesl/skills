@@ -39,6 +39,7 @@ def load_catalog(skills_dir):
             for field in ('title', 'entry'):
                 if not isinstance(item.get(field), str) or not item[field].strip():
                     raise ValueError('Missing ' + field + ': ' + ident)
+            strings(item.get('exclude_phrases', []), ident + '.exclude_phrases')
             for field in ('tasks', 'subjects', 'aliases', 'applies_when', 'exclude_when', 'requires', 'verification', 'required_facts'):
                 strings(item.get(field), ident + '.' + field, field in {'tasks', 'applies_when'})
             if not set(item['tasks']) <= TASKS:
@@ -130,6 +131,8 @@ def search(entries, query, task=None, subject=None, facts=None, limit=5):
     if type(limit) is not int or limit < 1: raise ValueError('limit must be a positive integer')
     facts = {k: v for k, v in (facts or {}).items() if v is not None}
     query_terms = tokens(query)
+    compact = lambda text: "".join(text.lower().split())
+    phrase_query = compact(query)
     # Explicitly unsupported Blender setup requests are not routed to creative guides.
     unsupported = ('blender crashes', 'blender installation', 'blender install', 'Blender 启动崩溃', 'Blender 安装失败')
     if task != 'query' and any(tokens(p) <= query_terms for p in unsupported): return []
@@ -139,6 +142,7 @@ def search(entries, query, task=None, subject=None, facts=None, limit=5):
     average_length = sum(map(len, documents.values())) / max(1, len(documents))
     for entry in entries.values():
         if entry['status'] == 'deprecated' or (task and task not in entry['tasks']) or (subject and subject not in entry['subjects']): continue
+        if any(compact(p) in phrase_query for p in entry.get('exclude_phrases', [])): continue
         if any(tokens(phrase) and tokens(phrase) <= query_terms for phrase in entry.get('_query_exclusions', [])): continue
         domain_match = any(tokens(p) and tokens(p) <= query_terms for p in entry.get('_domain_terms', []))
         if not domain_match and any(tokens(p) and tokens(p) <= query_terms for p in entry.get('_context_exclusions', [])): continue

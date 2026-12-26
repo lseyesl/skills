@@ -17,7 +17,12 @@
         "可换装宿主动作映射",
         "短腿角色动作重定向",
         "程序化步态",
-        "步态周期拟合"
+        "步态周期拟合",
+        "脚滑",
+        "重定向 Mixamo FBX",
+        "短腿步态",
+        "跳跃",
+        "控制器"
       ],
       "applies_when": [
         "控制器映射已知或需选择动作迁移方法"
@@ -38,7 +43,11 @@
       "kind": "procedure",
       "tasks": [
         "animate",
-        "repair"
+        "repair",
+        "query",
+        "inspect",
+        "export",
+        "convert"
       ],
       "subjects": [
         "retargeting"
@@ -49,7 +58,30 @@
         "站定关键姿势重建",
         "腕指迁移",
         "动作事件时间轴",
-        "动作告警"
+        "动作告警",
+        "原地挥手",
+        "双脚固定",
+        "向右看",
+        "挥两下",
+        "抬起右手",
+        "移重心",
+        "点头",
+        "打招呼",
+        "跑步动画",
+        "走跑 JSON",
+        "关键姿势",
+        "动作 JSON 转 BVH",
+        "动作诊断",
+        "眼球盯着",
+        "抓杯柄",
+        "拿起杯子",
+        "放回桌上",
+        "握持目标",
+        "NPC 挥手",
+        "挥手两次",
+        "头部朝向",
+        "握杯",
+        "动作导出"
       ],
       "applies_when": [
         "需要可编辑的人形动作、步态或骨骼诊断"
@@ -61,11 +93,25 @@
       "requires": [],
       "verification": [],
       "conditions": {},
-      "status": "experimental"
+      "status": "experimental",
+      "exclude_phrases": [
+        "不用Ajian",
+        "不用阿笺",
+        "不要用Ajian",
+        "不要用阿笺",
+        "不使用Ajian",
+        "不使用阿笺",
+        "禁止使用Ajian",
+        "禁止使用阿笺",
+        "禁用Ajian",
+        "禁用阿笺",
+        "不要使用Ajian",
+        "不要使用阿笺"
+      ]
     },
     {
       "id": "continuous-action.overview",
-      "title": "动作库与序列参考",
+      "title": "角色动作来源与交付物选择",
       "entry": "SKILL.md",
       "kind": "overview",
       "tasks": [
@@ -86,8 +132,7 @@
         "女性坐姿"
       ],
       "applies_when": [
-        "基于 A.blend 动作库生成或修复连续动作序列",
-        "为角色选择静态姿势或连续动作参考，或在内置片段不匹配时查询 Mixamo"
+        "选择合适的动作来源、输出与验收范围"
       ],
       "exclude_when": [
         "只评价动画节奏与姿势"
@@ -99,22 +144,54 @@
       "status": "experimental"
     },
     {
-      "id": "continuous-action.reference.6e80733028c6",
-      "title": "A.blend 动作库",
-      "entry": "references/blender-action-library.md",
+      "id": "continuous-action.pose-references",
+      "title": "项目动作参考帧与精灵图",
+      "entry": "references/pose-references.md",
       "kind": "knowledge",
       "tasks": [
         "animate"
       ],
       "subjects": [],
       "aliases": [
-        "A.blend action library",
-        "blender action library",
-        "Mixamo 补充参考"
+        "精灵图",
+        "渲染参考帧",
+        "侧面行走",
+        "动作阶段表",
+        "Mixamo 补充参考",
+        "Mixamo 下载"
       ],
       "applies_when": [
-        "读取 A.blend 动作阶段、渲染参考帧或重建动作库",
-        "对照 Mixamo 姿态、步态和起停动作，区分网页候选与可渲染片段"
+        "使用项目阶段表渲染姿势、检查源帧对应或查找外部参考"
+      ],
+      "exclude_when": [
+        "只对外部动画提出节奏意见"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "continuous-action.motion-delivery",
+      "title": "宿主回读与游戏交付",
+      "entry": "references/motion-delivery.md",
+      "kind": "knowledge",
+      "tasks": [
+        "inspect",
+        "animate",
+        "export",
+        "repair"
+      ],
+      "subjects": [],
+      "aliases": [
+        "烘焙回读",
+        "游戏动作导出",
+        "GLB 动作重导入",
+        "循环接缝"
+      ],
+      "applies_when": [
+        "核验烘焙角色、换装或游戏动作"
       ],
       "exclude_when": [
         "只对外部动画提出节奏意见"

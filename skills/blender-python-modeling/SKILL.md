@@ -17,7 +17,12 @@ description: "通过可复现的 Python（`bpy`）脚本创建、检查或修改
 
 用户当前指令优先于 Skill 默认流程。遵守授权、原件保护、命名、格式及下游契约。按用途加载资料，以下参考分析方法为实验性。
 
-先按[设计来源](references/modeling-inputs.md)选择流程。混合任务按部件分配约束，区分参考来源、编辑目标与输出格式。
+先判断资产状态，用户指定和禁用的方案优先。
+
+- 已有绑定角色先锁定骨架、静姿、衣层与表情通道。缺眼球、口型或表情节点先做[宿主检查](references/character-delivery.md)，区分源文件缺失和导出丢失。只做动作直接交[动作选择](../continuous-action/SKILL.md#motion-source)，不重建。
+- 新人体基模或参数变体选 GNM，多视图分件换装选 DollKit。混合时明确唯一骨架，TripoSG 仅补指定部件，试穿后复测。只做模型到宿主验收为止。
+
+需要新建或修改几何时按[设计来源](references/modeling-inputs.md)选择流程。混合任务按部件分配约束，区分参考来源、编辑目标与输出格式。
 
 - **文字原创**。无视觉来源时直接把提示词转成比例、形体与材质参数，选择 GNM 或程序化建模，以文字目标和渲染验收。复杂角色也无需默认生图。
 - **三维参考**。按 GLB、OBJ、FBX 或已有网格拟合时，先对齐姿势和尺度，测截面和轮廓，再调整或重建目标部件，复查原绑定与动作。
@@ -55,9 +60,7 @@ description: "通过可复现的 Python（`bpy`）脚本创建、检查或修改
 | 已绑定 NPC 的模块化服装、体型适配、遮挡裁面、合并导出、辅助骨骼、动态垂坠或动作穿模 | [GNM 服装与动作检查](references/procedures/characters/gnm-wardrobe.md)，调用 Blender 辅助骨、动作烘焙与 BVH 脚本，可选 Godot 蒙皮检测（实验） |
 | GNM 参数化 NPC、脸型与体型变体 | [整身身份参数](references/procedures/characters/gnm-parameters.md#npc)，在已适配骨架的角色副本上同步网格、形态键和静置骨骼 |
 | 缺少控制视图、需补 A/T 姿势或隐藏结构 | [多视图设计](../concept-multiview-sheet/SKILL.md)，生成的隐藏面标为推定 |
-| 人形动作配方、站定重建、腕指或握点 | 交 [continuous-action](../continuous-action/references/ajian-motion.md)，按[宿主交付](references/character-delivery.md)保留已有骨架。已绑定角色不触发 GNM、DollKit 或 TripoSG 重建，接回后量测实际换装和镜头 |
-
-| 角色步态、转身、坐姿或连续动作 | [动作参考选择](../continuous-action/SKILL.md#motion-source)，内置片段不匹配时可直接参考 Mixamo。多角度检查沿用同一姿势和时刻 |
+| 人形动作、步态、站定重建、腕指或握点 | [选择动作来源](../continuous-action/SKILL.md#motion-source)，依[宿主交付](references/character-delivery.md)保留已有骨架，多角度检查沿用同一时刻，回读实际换装 |
 
 <a id="core-contract"></a>
 

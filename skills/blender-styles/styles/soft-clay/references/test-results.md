@@ -70,4 +70,4 @@ EEVEE的低采样肖像在接触细节上较弱，且距离较远。地面、后
 
 `blender-python-modeling`提供了通用建模、参考分析、装备、导出以及实时MCP规范。这种风格使用黏土palette/shader、可缩放的工作室装备、时间调整适配器、渲染预设，以及专注于质量控制的工具，这些工具现在都存放在统一的`blender-styles/scripts/`目录中。这些工具不导入来自其他技能的Python代码，因此统一的可执行工具目录保持独立。文档链接提供了更深入的工作流程指导。
 
-`continuous-action` 仍然对它基于`A.blend` keyframe/image-reference 工作流程 `concept-multiview-sheet` 的 2D 设计视图负责。 也不是一种运行时间依赖；这些技能中的任何资产都不会被复制到此视图 。
+`continuous-action` 负责项目动作的关键帧参考，`concept-multiview-sheet` 负责二维设计视图。两者均为可选协作，风格工具不复制或加载其资产。

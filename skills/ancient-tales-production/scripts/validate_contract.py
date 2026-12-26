@@ -111,7 +111,9 @@ def preflight(root, route, contract):
     if not isinstance(capabilities, dict):
         raise ValueError('Capabilities must be an object')
     needed = list(route['external'])
-    if contract['route_id'] == 'humanoid-motion':
+    if contract['route_id'] == 'humanoid-motion' and contract['motion_mode'] in ('native', 'external'):
+        needed = ['NumPy'] if contract['motion_mode'] == 'native' else []
+    elif contract['route_id'] == 'humanoid-motion':
         if contract['motion_mode'] == 'rebuild':
             needed.append('Node.js')
         import numpy, scipy
@@ -164,7 +166,7 @@ def validate_motion(root, contract):
     """Bind source diagnostics or baked channel evidence. Never approve a shot."""
     source = contract['route_id'] == 'humanoid-motion'
     mode = contract.get('motion_mode')
-    if source and mode not in ('gait', 'template', 'rebuild', 'walking-scene', 'import'):
+    if source and mode not in ('gait', 'template', 'rebuild', 'walking-scene', 'import', 'native', 'external'):
         raise ValueError('Select motion_mode')
     receipt = contract.get('motion_evidence')
     if receipt is None and 'review' not in contract and 'assets_manifest' not in contract:
@@ -173,7 +175,18 @@ def validate_motion(root, contract):
         raise ValueError('Missing motion evidence')
     data = json.loads(evidence(root, receipt['manifest']).read_text())
     if not source:
-        for key, field in [('host','host_sha256'), ('features','features_sha256'), ('output','output_sha256')]:
+        input_key = 'features'
+        if data.get('schema') == 'project-bake-1':
+            input_key = 'source'
+            start, end = data['frames']
+            peak = data['peak_matrix_delta']
+            if (type(start) is not int or type(end) is not int or end-start+1 != data['samples']
+                    or not isinstance(data['mapping'], dict) or set(peak) != set(data['mapping'])
+                    or not peak or not all(math.isfinite(v) and v >= 0 for v in peak.values())
+                    or max(peak.values()) <= 1e-7 or data['host_sha256'] == data['output_sha256']):
+                raise ValueError('Invalid project bake samples')
+        for key in ('host', input_key, 'output'):
+            field = key + '_sha256'
             evidence(root, receipt[key])
             if data.get(field) != receipt[key]['sha256']:
                 raise ValueError('Mismatched bake: ' + key)
@@ -183,6 +196,22 @@ def validate_motion(root, contract):
                 raise ValueError('Changed IK plan')
         if data.get('channel_readback') is not True or not data.get('mapping') or data.get('samples',0)<2:
             raise ValueError('Missing channel readback')
+        return
+    if mode in ('native', 'external'):
+        path = evidence(root, receipt['source'])
+        if (data.get('schema') != 'project-motion-1' or data.get('mode') != mode
+                or not path.stat().st_size or data.get('source_sha256') != receipt['source']['sha256']
+                or type(data.get('samples')) is not int or data['samples'] < 2):
+            raise ValueError('Invalid project source')
+        assets.text_field(data, 'origin')
+        events = data.get('events')
+        if not isinstance(events, list) or not events:
+            raise ValueError('Missing source events')
+        for event in events:
+            assets.text_field(event, 'name')
+            assets.text_field(event, 'observation')
+            if type(event.get('sample')) is not int or not 0 <= event['sample'] < data['samples']:
+                raise ValueError('Event outside source')
         return
     if data.get('schema') != 'ajian-motion-1':
         raise ValueError('Unknown motion manifest')

@@ -5,6 +5,8 @@ description: 审查角色动作的姿势可读性、预备与收势、节奏与�
 
 # 动画原则与动作审查
 
+未指定媒介的原速动作审查先用[通用动作复核](references/motion-review.md)，只有明确出现皮影幕面、剪影或分件要求时才加对应专项。完整镜头分别记录源动作、实际角色、成片三个结论。未回读、未原速看或仍有重大遮挡时退回责任阶段，不能以脚本成功签收。
+
 三维换装、跨比例转动作或分件跟随，按[角色表演复核](references/shot-review.md#character-performance)分开检查宿主、服饰和最终机位。先回放，量测按症状选用。
 
 仅在要求改动动画时交给[动作选择](../continuous-action/SKILL.md#motion-source)。有 Ajian 输出时按[动作报告](references/motion-review.md#ajian)区分源轨迹、宿主回读和最终机位。单纯审片无需启动动作生成。

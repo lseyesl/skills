@@ -2,6 +2,59 @@
   "schema_version": 1,
   "entries": [
     {
+      "id": "film-directing.production",
+      "title": "完整动画短片制作与导演验收",
+      "entry": "references/production.md",
+      "kind": "procedure",
+      "tasks": [
+        "produce",
+        "create",
+        "animate"
+      ],
+      "subjects": [
+        "directing",
+        "storyboard"
+      ],
+      "aliases": [
+        "制作动画短片",
+        "动画成片",
+        "从分镜到成片",
+        "动画视频",
+        "制作黏土视频",
+        "动画短视频制作",
+        "人物建模到动作生成",
+        "渲染 MP4",
+        "动画验收",
+        "可编辑 Blender 工程"
+      ],
+      "applies_when": [
+        "要求完成跨阶段动画制作并交付影片"
+      ],
+      "exclude_when": [
+        "只做分镜、模型、动作、格式转换或审片"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "exclude_phrases": [
+        "只写分镜",
+        "只做分镜",
+        "不做动画",
+        "不生成动画",
+        "只审片",
+        "只审",
+        "只检查",
+        "不做成片",
+        "仅审",
+        "仅检查",
+        "只改模型",
+        "不要渲染",
+        "只做动作"
+      ]
+    },
+    {
       "id": "film-directing.edit-timeline",
       "title": "剪辑时间与事件复核",
       "entry": "references/edit-timeline.md",

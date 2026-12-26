@@ -47,4 +47,6 @@ description: 中国神话视频的调研、策划、编剧、导演、美术、�
 
 Skill 库与 Obsidian 的源码及资源均完整保留在各自 Git 中；本技能的 HF 条款仅适用于独立制作仓库。原有 project.json 与 runtime manifest 必须与迁入的历史内容一并核对，发生冲突先审计，不以旧草案覆盖较新的工程事实。
 
+完整动画短片遵循[导演交接](../film-directing/references/production.md)，已有项目沿用其镜号、批准与证据链。
+
 独立人形动作按[技能协作契约](references/技能协作与交付契约.md#humanoid)选择 humanoid-motion 或 humanoid-bake。只交项目姿势 PNG 走 pose-reference，逐帧生图走 library-action，最终黏土镜头仍走 clay-shot。

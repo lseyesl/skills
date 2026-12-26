@@ -124,6 +124,14 @@ def run(scene, plan):
 
 def bind_inputs(scene, path, plan_bytes, plan, result):
     """Bind optional production reports without changing ordinary standalone checks."""
+    if path:
+        digest = hashlib.sha256()
+        with open(path, 'rb') as fp:
+            for block in iter(lambda: fp.read(1048576), b''):
+                digest.update(block)
+        result.update(scene_sha256=digest.hexdigest(),
+                      plan_sha256=hashlib.sha256(plan_bytes).hexdigest(),
+                      source_fps=scene.render.fps / scene.render.fps_base)
     if 'character' not in plan:
         return
     info = plan['character']
@@ -134,13 +142,7 @@ def bind_inputs(scene, path, plan_bytes, plan, result):
             raise ValueError('Missing character binding: ' + key)
     if not path:
         raise ValueError('Save and reopen the shot before recording its identity')
-    digest = hashlib.sha256()
-    with open(path, 'rb') as fp:
-        for block in iter(lambda: fp.read(1024 * 1024), b''):
-            digest.update(block)
-    result.update(character=info, scene_sha256=digest.hexdigest(),
-                  plan_sha256=hashlib.sha256(plan_bytes).hexdigest(),
-                  source_fps=scene.render.fps / scene.render.fps_base)
+    result.update(character=info)
 
 
 if __name__ == '__main__':

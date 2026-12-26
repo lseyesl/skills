@@ -36,7 +36,7 @@
       "directory": "skills/film-directing",
       "requires": [],
       "optional": ["animation-principles", "blender-python-modeling", "continuous-action"],
-      "external": [{"name": "Python 3.9+", "kind": "tool", "when": "仅运行可选的剪辑映射检查时"}]
+      "external": [{"name": "Python 3.9+", "kind": "tool", "when": "运行剪辑映射或整片交接检查时"}]
     },
     "animation-principles": {
       "directory": "skills/animation-principles",

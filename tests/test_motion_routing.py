@@ -15,10 +15,13 @@ class MotionRouting(unittest.TestCase):
 
     def test_primary_result(self):
         cases = {
+            'film-directing.production': ['从分镜开始制作三维动画短片，人物建模到动作生成并渲染 MP4，检查成片'],
+            'shadow-puppet-animation.quality-review': ['皮影动画审查，检查幕面效果'],
             'continuous-action.ajian-motion': [
                 '让已有 GNM 小女孩原地向右看并挥手两次，双脚固定',
                 '让小女孩先看蝴蝶，再抬起右手挥两下', '生成一段4秒的跑步动画，保存为JSON',
                 '双脚固定，先移重心再点头挥手', 'Ajian Motion', '阿笺动作',
+                '只生成走路动作JSON，不做成片', '用现有角色做一段走路动画',
                 '让 NPC 挥手打招呼', '用7个关键姿势重建站定动作', '角色眼球盯着蝴蝶，手抓杯柄',
                 '动作事件时间轴', '已有动作 JSON 转 BVH', '只检查 Ajian Motion 动作诊断',
                 '拿起杯子再放回桌上', 'NPC挥手'],
@@ -28,7 +31,7 @@ class MotionRouting(unittest.TestCase):
             'blender.character-references': ['用 GNM 创建人体基础模型，不做动画'],
             'blender.gnm-triposg': ['TripoSG 生成的外套绑定到已有 GNM 身体'],
             'blender.character-delivery': ['Godot NPC 缺少表情节点，检查眼球和口型'],
-            'animation-principles.motion-review': ['只检查这段挥手动作的节奏和收势，不生成动画'],
+            'animation-principles.motion-review': ['只审动画短片，检查动作是否连贯', '原速审查挥手的预备、节奏和收势','只检查这段挥手动作的节奏和收势，不生成动画'],
             'film-directing.script-to-shot': ['只写小女孩追蝴蝶的分镜，不做动画'],
             'shadow-puppet-animation.motion-direction': ['皮影人物侧身行走，修正袖口遮挡'],
         }

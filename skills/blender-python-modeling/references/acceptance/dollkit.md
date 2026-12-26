@@ -43,3 +43,5 @@ with preview_outfit(manifest, bpy.context.scene.objects, {'Top': 'Coat'}) as sho
 ## 来源与维护
 
 上游 [king78122/dollkit](https://github.com/king78122/dollkit/tree/43263bebbb1e761cf76a42072c9b023ded9eeb26) 1.0.0，见 [MIT](../../scripts/dollkit/LICENSE) 和 [第三方说明](../../scripts/dollkit/NOTICE.md)。保留原 scripts 和 12 篇 references；原 Skill 流程合入本库，不安装第二入口。更新时对比固定提交，复核本地差异（按需加载、后台禁用自动执行、采样与修复保护、说明文档）并重跑独立测试。
+
+Ajian 动作沿用[宿主交接](../character-delivery.md)。先查裸绑定，再查同动作同帧默认装及替换装。指链不全时记录缺失与实际握持代理。sway 链、眼神和道具归属单独验证，不能用源脚滑报告签收目标。

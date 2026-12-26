@@ -25,17 +25,21 @@ PRESETS = {
                 ("toe", "ToeBase"), ("toe_end", "ToeBase_End"))}},
 }
 a = sys.argv[sys.argv.index("--") + 1:]; opt = {a[i]: a[i + 1] for i in range(2, len(a) - 1, 2)}
+spec = opt.get("--map", "auto")
+PRESETS["ajian"] = {"pelvis": "hips", "chest": "chest", "head": "head",
+    **{role+"_"+side[0]: side+suffix for side in ("left","right") for role, suffix in
+       zip(("upperarm","lowerarm","hand","thigh","calf","foot","toe"),
+           ("UpperArm","LowerArm","Hand","UpperLeg","LowerLeg","Foot","Toes"))}}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 ext = os.path.splitext(a[0])[1].lower()
 if ext == ".fbx": bpy.ops.import_scene.fbx(filepath=a[0], automatic_bone_orientation=False)
-elif ext == ".bvh": bpy.ops.import_anim.bvh(filepath=a[0], update_scene_fps=True, update_scene_duration=True)
+elif ext == ".bvh": bpy.ops.import_anim.bvh(filepath=a[0], global_scale=.01 if spec=="ajian" else 1., update_scene_fps=True, update_scene_duration=True)
 else: bpy.ops.import_scene.gltf(filepath=a[0])
 sc = bpy.context.scene; A = next(o for o in bpy.data.objects if o.type == "ARMATURE")
 names = {b.name.lower(): b.name for b in A.data.bones}
-spec = opt.get("--map", "auto")
 if spec in PRESETS: preset = PRESETS[spec]
 elif spec != "auto": preset = json.load(open(spec))
-else: preset = max(PRESETS.values(), key=lambda p: sum(1 for v in p.values() if v.lower() in names))
+else: preset = max((v for k,v in PRESETS.items() if k != "ajian"), key=lambda p: sum(1 for v in p.values() if v.lower() in names))
 MAP = {k: names.get(v.lower()) for k, v in preset.items()}
 miss = [k for k, v in MAP.items() if v is None and not k.startswith("toe_end")]
 if miss:
@@ -50,13 +54,19 @@ toe_r = "toe_end" if MAP.get("toe_end_l") else "toe"
 fwd = (wr(f"{toe_r}_l", toe_r == "toe") - wr("foot_l")); fwd.z = 0; fwd.normalize()
 leg = (wr("thigh_l") - wr("foot_l")).length
 from mathutils import Matrix
-LATV = Vector((0, 0, 1)).cross(fwd).normalized(); C = Matrix((LATV, fwd, Vector((0, 0, 1)))).transposed()   # columns lat, fwd, up
+if spec == "ajian":
+    if ext != ".bvh":
+        raise ValueError("Ajian preset requires a centimetre BVH")
+    fwd = Vector((0,-1,0))
+LATV = Vector((0, 0, 1)).cross(fwd).normalized()
+if spec == "ajian": LATV.negate()
+C = Matrix((LATV, fwd, Vector((0, 0, 1)))).transposed()   # columns lat, fwd, up
 def eul(Rd):
     """rotation delta in CHARACTER axes: x = about lat (+ = lean forward), y = about fwd, z = about up (+ = turn left)"""
     # (lat, fwd, up) is a LEFT-handed frame: conjugating by it flips every rotation sense, hence the minus signs
     # (checked on a capture: spine tilted 10 deg toward the travel direction -> x = +10). Rebuild the world delta with
     # rotation_from_features() below, never by feeding these angles to a right-handed Euler directly.
-    e = (C.transposed() @ Rd @ C).to_euler("ZXY"); return [-math.degrees(e.x), -math.degrees(e.y), -math.degrees(e.z)]
+    e = (C.transposed() @ Rd @ C).to_euler("ZXY"); return [math.copysign(1, C.determinant()) * math.degrees(v) for v in e]
 
 
 def rotation_from_features(xyz, lat, fwd):
@@ -69,6 +79,7 @@ def pitch(v): return math.degrees(math.atan2(-v.z, max(1e-9, v.to_2d().length)))
 rest_fp = {s: pitch(wr(f"toe_{s}") - wr(f"foot_{s}")) for s in "lr"}
 out = {"fps": sc.render.fps / sc.render.fps_base, "frames": [F0, F1], "leg": leg, "forward": list(fwd), "map": MAP, "data": [],
        "rest": {"hips": list(wr("pelvis")), **{f"{k}_{s}": list(wr(f"{r}_{s}")) for s in "lr" for k, r in (("ank", "foot"), ("ball", "toe"))}}}
+if spec == "ajian": out["left"] = list(LATV)
 for f in range(F0, F1 + 1):
     sc.frame_set(f); d = {"f": f, "hips": list(w("pelvis")), "hips_rot": eul(R("pelvis") @ R0("pelvis").inverted()),
                           "chest_rot": eul(R("chest") @ R0("chest").inverted()), "head_rot": eul(R("head") @ R0("head").inverted())}

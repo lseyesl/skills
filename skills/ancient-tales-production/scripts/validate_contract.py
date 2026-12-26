@@ -110,14 +110,25 @@ def preflight(root, route, contract):
     capabilities = contract.get('capabilities', {})
     if not isinstance(capabilities, dict):
         raise ValueError('Capabilities must be an object')
-    for name in route['external']:
+    needed = list(route['external'])
+    if contract['route_id'] == 'humanoid-motion':
+        if contract['motion_mode'] == 'rebuild':
+            needed.append('Node.js')
+        import numpy, scipy
+        from numpy.lib import NumpyVersion
+        for module, low, high in ((numpy, '1.23.5', '3.0.0'), (scipy, '1.10.0', '2.0.0')):
+            if not NumpyVersion(low) <= NumpyVersion(module.__version__) < NumpyVersion(high):
+                raise ValueError('Unsupported Ajian dependency: ' + module.__name__)
+    for name in needed:
         capability = capabilities.get(name, {})
         if not isinstance(capability, dict):
             raise ValueError('Capability must be an object: ' + name)
         kind = capability.get('kind')
-        expected_kind = {'Pillow': 'python-package', 'sprite-gen': 'skill', 'image generation': 'service-evidence'}.get(name, 'executable')
+        expected_kind = {'NumPy': 'python-package', 'SciPy': 'python-package', 'Pillow': 'python-package', 'sprite-gen': 'skill', 'image generation': 'service-evidence'}.get(name, 'executable')
         if kind != expected_kind:
             raise ValueError('Missing capability or incorrect provider kind: ' + name)
+        if name in ('NumPy', 'SciPy') and capability.get('distribution') != name.lower():
+            raise ValueError('Incorrect distribution for ' + name)
         if name == 'Pillow' and capability.get('distribution') != 'Pillow':
             raise ValueError('Incorrect distribution for Pillow capability')
         if kind in {'executable', 'skill'}:
@@ -147,6 +158,62 @@ def preflight(root, route, contract):
         else:
             raise ValueError('Missing capability: ' + name)
 
+
+
+def validate_motion(root, contract):
+    """Bind source diagnostics or baked channel evidence. Never approve a shot."""
+    source = contract['route_id'] == 'humanoid-motion'
+    mode = contract.get('motion_mode')
+    if source and mode not in ('gait', 'template', 'rebuild', 'walking-scene', 'import'):
+        raise ValueError('Select motion_mode')
+    receipt = contract.get('motion_evidence')
+    if receipt is None and 'review' not in contract and 'assets_manifest' not in contract:
+        return  # input preflight
+    if not isinstance(receipt, dict):
+        raise ValueError('Missing motion evidence')
+    data = json.loads(evidence(root, receipt['manifest']).read_text())
+    if not source:
+        for key, field in [('host','host_sha256'), ('features','features_sha256'), ('output','output_sha256')]:
+            evidence(root, receipt[key])
+            if data.get(field) != receipt[key]['sha256']:
+                raise ValueError('Mismatched bake: ' + key)
+        if data.get('targets_sha256'):
+            evidence(root, receipt['targets'])
+            if receipt['targets']['sha256'] != data['targets_sha256']:
+                raise ValueError('Changed IK plan')
+        if data.get('channel_readback') is not True or not data.get('mapping') or data.get('samples',0)<2:
+            raise ValueError('Missing channel readback')
+        return
+    if data.get('schema') != 'ajian-motion-1':
+        raise ValueError('Unknown motion manifest')
+    expected = {'gait': {'walk','coordinated-run','sprint'}, 'template': {'template'},
+                'walking-scene': {'walking-scene'}, 'rebuild': {'6.3'}, 'import': {'import'}}
+    if data.get('controller') not in expected[mode]:
+        raise ValueError('Controller does not match declared mode')
+    bound = {}
+    for name in ('motion.json','source-check.json','features.json'):
+        path = evidence(root, receipt[name])
+        if receipt[name]['sha256'] != data['files'][name]:
+            raise ValueError('Mismatched motion file: '+name)
+        bound[name] = json.loads(path.read_text())
+    motion, check, features = (bound[k] for k in ('motion.json','source-check.json','features.json'))
+    n = len(motion['poses'])
+    if (n < 9 or n != data['samples'] or n != check['frames'] or n != len(features['data'])
+            or features['schema'] != 'ajian-fk-1' or not isinstance(check['found'],list)
+            or len(check['found']) != data['alerts'] or round(motion['duration'], 4) != check['seconds']
+            or motion['duration'] != features['duration'] or motion['duration'] != data['seconds']):
+        raise ValueError('Inconsistent motion samples or checks')
+    for row, sample in zip(motion['poses'], features['data']):
+        if (not isinstance(row, list) or len(row) != 207 or not all(math.isfinite(x) for x in row)
+                or not isinstance(sample, dict) or len(sample.get('local_xyzw',[])) != 51
+                or any(not abs(sum(v*v for v in row[i:i+4])-1)<.011 for i in range(3,207,4))):
+            raise ValueError('Invalid motion rows')
+    if 'review' in contract:
+        review = json.loads(evidence(root, receipt['disposition']).read_text())
+        if (review.get('check_sha256') != receipt['source-check.json']['sha256']
+                or len(review['decisions']) != data['alerts']
+                or any(not isinstance(t,str) or not t.strip() for t in review['decisions'])):
+            raise ValueError('Account for every alert in source order')
 
 
 def validate_samples(spec, result):
@@ -270,6 +337,8 @@ def validate_contract(root, contract, check_environment=False):
     route = routes().get(contract.get('route_id'))
     if route is None or contract.get('asset_unit') != route['asset_unit']:
         raise ValueError('Unknown route or incompatible asset_unit')
+    if contract['route_id'] in ('humanoid-motion','humanoid-bake'):
+        validate_motion(root, contract)
     if 'hidden_region_policies' in route:
         if contract.get('hidden_region_policy') not in route['hidden_region_policies']:
             raise ValueError('Missing/invalid hidden_region_policy')
@@ -371,7 +440,7 @@ def main():
     try:
         contract = json.loads(args.contract.read_text(encoding='utf-8-sig'))
         print(json.dumps(validate_contract(args.project, contract, args.preflight)))
-    except (ValueError, OSError, KeyError, TypeError, ZeroDivisionError, subprocess.CalledProcessError) as exc:
+    except (ImportError, ValueError, OSError, KeyError, TypeError, ZeroDivisionError, subprocess.CalledProcessError) as exc:
         parser.exit(1, 'CONTRACT_INVALID: ' + str(exc) + '\n')
 
 

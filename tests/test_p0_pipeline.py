@@ -76,7 +76,7 @@ class PipelineTests(unittest.TestCase):
     def test_snapshot_and_isolation_command(self):
         with tempfile.TemporaryDirectory() as tmp:
             target=Path(tmp)/'snapshot';target.mkdir()
-            fingerprint=archive_skills(target,'684d31b','blender-styles')
+            fingerprint=archive_skills(target,'HEAD','blender-styles')
             self.assertEqual(len(fingerprint),64)
             self.assertTrue((target/'blender-python-modeling/SKILL.md').exists())
             self.assertFalse((target/'blender-python-modeling/tests').exists())

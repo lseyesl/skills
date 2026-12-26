@@ -208,6 +208,28 @@ class ContractTests(unittest.TestCase):
         contract['review']['timeline'][0]['frames'] = 25
         with self.assertRaisesRegex(ValueError, 'duration'): validator.validate_contract(self.root, contract)
 
+    def test_motion_bound_receipts(self):
+        c = self.contract
+        c.update(route_id='humanoid-motion', asset_unit='editable-motion', motion_mode='gait')
+        validator.validate_contract(self.root, c)
+        samples = [[0,0,0]+[0,0,0,1]*51]*9
+        receipt = {k:self.proof(k,v) for k,v in {
+            'motion.json':dict(duration=77/12, poses=samples),
+            'features.json':dict(schema='ajian-fk-1',duration=77/12,data=[dict(local_xyzw=[[0,0,0,1]]*51)]*9),
+            'source-check.json':dict(frames=9,seconds=6.4167,found=[{'kind':'slide'}])}.items()}
+        receipt['manifest'] = self.proof('manifest.json', dict(
+            schema='ajian-motion-1',controller='walk',samples=9,seconds=77/12,alerts=1,
+            files={k:v['sha256'] for k,v in receipt.items()}))
+        c['motion_evidence'] = receipt
+        self.assertFalse(validator.validate_contract(self.root,c)['approval_granted'])
+        c['motion_mode'] = 'template'
+        with self.assertRaises(ValueError): validator.validate_contract(self.root,c)
+        c['motion_mode'] = 'gait'
+        receipt['source-check.json'] = self.proof('new.json', {})
+        with self.assertRaises(ValueError): validator.validate_contract(self.root,c)
+        c.update(route_id='humanoid-bake',asset_unit='baked-motion')
+        with self.assertRaises((ValueError,KeyError)): validator.validate_contract(self.root,c)
+
     def test_preflight_requires_locked_installed_skill_and_external_capability(self):
         with self.assertRaises((ValueError, OSError)): validator.validate_contract(self.root, self.contract, True)
         runtime = validator.load_module('test_runtime', validator.PIPELINE / 'runtime.py')

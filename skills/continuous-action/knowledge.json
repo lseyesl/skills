@@ -32,6 +32,38 @@
       "status": "experimental"
     },
     {
+      "id": "continuous-action.ajian-motion",
+      "title": "Ajian Motion 人形动作编排、重建与回读",
+      "entry": "references/ajian-motion.md",
+      "kind": "procedure",
+      "tasks": [
+        "animate",
+        "repair"
+      ],
+      "subjects": [
+        "retargeting"
+      ],
+      "aliases": [
+        "阿笺动作",
+        "Ajian Motion",
+        "站定关键姿势重建",
+        "腕指迁移",
+        "动作事件时间轴",
+        "动作告警"
+      ],
+      "applies_when": [
+        "需要可编辑的人形动作、步态或骨骼诊断"
+      ],
+      "exclude_when": [
+        "仅静态角色建模、面部口型或视频动捕"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
       "id": "continuous-action.overview",
       "title": "动作库与序列参考",
       "entry": "SKILL.md",

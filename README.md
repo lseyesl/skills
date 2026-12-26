@@ -117,4 +117,4 @@ Blender 阶段验收现分别记录源拓扑、求值三角形和导出重载，
 
 单独分发 Skill 或复制本库的实质性部分时，请随附完整的 [LICENSE](LICENSE)，保留版权、署名和权利管理信息。
 
-第三方代码、文档和素材沿用各自的许可及权利声明。相关来源包括 [DollKit](skills/blender-python-modeling/scripts/dollkit/LICENSE) 及其[依赖说明](skills/blender-python-modeling/scripts/dollkit/NOTICE.md)、[Animation Principles](skills/animation-principles/LICENSE-upstream)、Kailli 的[建模脚本](skills/blender-python-modeling/LICENSE-Kailli)和[动作脚本](skills/continuous-action/LICENSE-Kailli)，以及[评测参考图](evals/image-to-3d-baseline-v1/ATTRIBUTION.md)。
+第三方代码、文档和素材沿用各自的许可及权利声明。相关来源包括 [Ajian Motion](skills/continuous-action/vendor/ajian-motion/NOTICE.md)（[接入与测试](skills/continuous-action/references/ajian-motion.md)）、 [DollKit](skills/blender-python-modeling/scripts/dollkit/LICENSE) 及其[依赖说明](skills/blender-python-modeling/scripts/dollkit/NOTICE.md)、[Animation Principles](skills/animation-principles/LICENSE-upstream)、Kailli 的[建模脚本](skills/blender-python-modeling/LICENSE-Kailli)和[动作脚本](skills/continuous-action/LICENSE-Kailli)，以及[评测参考图](evals/image-to-3d-baseline-v1/ATTRIBUTION.md)。

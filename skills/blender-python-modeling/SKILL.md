@@ -55,6 +55,8 @@ description: "通过可复现的 Python（`bpy`）脚本创建、检查或修改
 | 已绑定 NPC 的模块化服装、体型适配、遮挡裁面、合并导出、辅助骨骼、动态垂坠或动作穿模 | [GNM 服装与动作检查](references/procedures/characters/gnm-wardrobe.md)，调用 Blender 辅助骨、动作烘焙与 BVH 脚本，可选 Godot 蒙皮检测（实验） |
 | GNM 参数化 NPC、脸型与体型变体 | [整身身份参数](references/procedures/characters/gnm-parameters.md#npc)，在已适配骨架的角色副本上同步网格、形态键和静置骨骼 |
 | 缺少控制视图、需补 A/T 姿势或隐藏结构 | [多视图设计](../concept-multiview-sheet/SKILL.md)，生成的隐藏面标为推定 |
+| 人形动作配方、站定重建、腕指或握点 | 交 [continuous-action](../continuous-action/references/ajian-motion.md)，按[宿主交付](references/character-delivery.md)保留已有骨架。已绑定角色不触发 GNM、DollKit 或 TripoSG 重建，接回后量测实际换装和镜头 |
+
 | 角色步态、转身、坐姿或连续动作 | [动作参考选择](../continuous-action/SKILL.md#motion-source)，内置片段不匹配时可直接参考 Mixamo。多角度检查沿用同一姿势和时刻 |
 
 <a id="core-contract"></a>

@@ -93,7 +93,7 @@ def validate_library(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--group', choices=['lightweight', 'metadata', 'blender', 'dollkit', 'gnm-body', 'isolation', 'gltf'], default='lightweight')
+    parser.add_argument('--group', choices=['lightweight', 'metadata', 'ajian', 'blender', 'dollkit', 'gnm-body', 'isolation', 'gltf'], default='lightweight')
     parser.add_argument('--blender', help='Explicit Blender executable for optional real-engine tests')
     parser.add_argument('--gnm-weights', type=Path, help='Local official Body V4.0 NPZ')
     parser.add_argument('--gnm-python', help='Python with the GNM NumPy backend')
@@ -105,6 +105,12 @@ def main():
     temp = ROOT / '.tmp/tests'
     temp.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, 'PYTHONUTF8': '1', 'PYTHONDONTWRITEBYTECODE': '1', 'SKILLS_TEST_TMP': str(temp), 'TMPDIR': str(temp), 'TMP': str(temp), 'TEMP': str(temp)}
+    if args.group == 'ajian':
+        if not args.blender:
+            parser.error('--group ajian requires --blender')
+        subprocess.run([sys.executable, str(ROOT/'skills/continuous-action/tests/run_ajian.py'),
+                        args.blender], cwd=ROOT, env=env, check=True)
+        return
     if args.group == 'dollkit':
         if not args.blender:
             parser.error('--group dollkit requires --blender with NumPy and SciPy')

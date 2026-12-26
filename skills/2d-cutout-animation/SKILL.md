@@ -100,3 +100,5 @@ python scripts/toolbox.py animate --manifest /path/to/manifest.json --motion-pla
 ## 测试入口
 
 `python -m unittest discover -s tests -v` 检查确定性工具与连续预览。真实角色行为用例见 [evals/evals.json](evals/evals.json)；机械样例不证明皮影美术或动作质量。
+
+用户提供三维人体动作时可选用投影姿势和节拍参考。保持本技能的幕面坐标、部件锚点、远近层、换面与遮挡验收。不要直接套三维骨骼，也不要求安装三维引擎。

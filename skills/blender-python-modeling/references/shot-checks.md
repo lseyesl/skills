@@ -56,3 +56,5 @@ contact_track.py 及合成单测改编自 [Kailli 0b13fe9](https://github.com/re
 - closed 要求内层闭合、定向一致、无自交，逐外层顶点进行多方向奇偶判定。penetration_m 仅用于埋入深度，默认 0，算法数值偏移为 0.0000001 米。汇报超限点数、最深值和示例顶点。先检查网格尺度与拓扑，不能据此证明不存在自交、微小薄层或帧间碰撞。
 - intersection 允许开放内层，只查表面相交，不能排除完全埋入，不接受非零深度阈值。需要体积检查时另建经核对的封闭代理，记录差异。高速动作加密子帧并复看连续输出，核对缓存、驱动、渲染与视口修改器一致性。
 - 计划绑定时报告写入 character、scene_sha256、plan_sha256、source_fps。重复测量用新报告名。建模只交量测，动画复核运动，制作流程按需绑定[镜头证据](../../ancient-tales-production/references/shot-evidence.md#character-checks)。
+
+Ajian 的 source-check.json 在中性比例上发现可疑时刻。按秒映射到工程帧，在相邻帧和半帧复查。以独立地面、杯柄、座椅或移动平台为准。脚跟与前掌分段，接触区间不得为空。报告源动作、控制器、蒙皮和换装各自最差帧，退回对应制作环节。

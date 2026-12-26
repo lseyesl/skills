@@ -46,3 +46,5 @@ description: 中国神话视频的调研、策划、编剧、导演、美术、�
 后端执行以当前项目 docs/backend 和实际脚本为准；不存在的历史脚本不能直接调用。需要技能锁定安装或 HF 资产管理时调用 [ancient-tales-pipeline](../ancient-tales-pipeline/SKILL.md)；安装依赖不表示自动运行它，其字节校验不替代专业审阅或批准。
 
 Skill 库与 Obsidian 的源码及资源均完整保留在各自 Git 中；本技能的 HF 条款仅适用于独立制作仓库。原有 project.json 与 runtime manifest 必须与迁入的历史内容一并核对，发生冲突先审计，不以旧草案覆盖较新的工程事实。
+
+独立人形动作按[技能协作契约](references/技能协作与交付契约.md#humanoid)选择 humanoid-motion 或 humanoid-bake。姿势帧仍走 library-action，最终黏土镜头仍走 clay-shot。

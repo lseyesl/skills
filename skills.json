@@ -78,7 +78,10 @@
       "requires": [],
       "optional": ["animation-principles", "blender-python-modeling"],
       "external": [
-        {"name": "NumPy", "kind": "python-package", "when": "可选程序步态与动作周期拟合"},
+        {"name": "NumPy", "kind": "python-package", "when": "程序步态、周期拟合或 Ajian Motion"},
+        {"name": "SciPy", "kind": "python-package", "when": "Ajian Motion 生成、转换与诊断，使用当前宿主 Python"},
+        {"name": "Node.js", "kind": "tool", "when": "仅 Ajian 站定姿势重建，测试 Node 24"},
+        {"name": "PyTorch", "kind": "python-package", "when": "仅重新训练上游合成模型"},
         {"name": "Mixamo", "kind": "tool", "when": "可选，按需查找角色姿态与动作参考"},
         {"name": "Blender >=4.5", "kind": "tool", "when": "从随附的 A.blend 渲染动作关键帧或使用三维重定向"},
         {"name": "image generation", "kind": "tool", "when": "依据已核验的关键帧参考生成角色动作帧"},

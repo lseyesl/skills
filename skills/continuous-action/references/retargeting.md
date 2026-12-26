@@ -47,3 +47,7 @@ controls.json 示例中的值要换成工程骨名，hip、ankle、pivots 读取
 1. 接收宿主和分件版本、角色尺度、上轴和面向、静止姿势、骨名与父级、约束、根位移策略、事件帧和源帧率。区分控制骨、变形骨、辅助链、表情和道具挂点。DollKit 自建骨架和 GNM 身体都需实查，不能按名称推断相同局部轴。TripoSG 分件随宿主绑定，不单独重定向。
 2. 在副本标明骨映射、缺失通道和身高或腿长比例，先试静置、极限屈肘屈膝、转头和指定接触。检查短臂能否够到道具、大头是否遮手。不可达时改动作或请导演改调度。只转移可靠通道，保留口型、眼神、表情驱动和原控制器。根位移只消费一次。
 3. 先验收裸 rig 的支撑与握持，再装默认件和镜头指定替换件。按依赖顺序重算衣摆、头发和道具，验证落脚、袖口、裙摆和脱换前后。输出事件区间、帧率、映射、根运动、未覆盖部位和最差帧。需要 Blender 量测时使用 [求值后检查](../../blender-python-modeling/references/shot-checks.md)。交 [动作审查](../../animation-principles/references/shot-review.md#character-performance) 复核烘焙回读和最终镜头。
+
+## Ajian 数据
+
+[JSON 入口与绑定](ajian-motion.md)保留全部局部通道。专用 --map ajian 只用于 Ajian 厘米 BVH，固定源朝向和横轴。原 auto、bvh、Mixamo 与 UE 规则不变。控制器路线读取显式 left，与角色自身左髋对照。仅在未映射腕指另有可写链时使用 hand_map。

@@ -35,7 +35,10 @@ a = sys.argv[sys.argv.index("--") + 1:]
 SRC, FEAT, DST = a[0], a[1], a[2]
 opt = {a[i]: a[i + 1] for i in range(3, len(a) - 1, 2)}
 C = json.load(open(opt["--controls"])); FE = json.load(open(FEAT)); D = FE["data"]
-N = int(opt.get("--frames", 120)); FPS = int(opt.get("--fps", 24)); SPEED = float(opt.get("--speed", 1.0))
+FPS = int(opt.get("--fps", 24)); SPEED = float(opt.get("--speed", 1.0))
+N = int(opt.get("--frames", 120))
+if "--frames" not in opt and FE.get("schema") == "ajian-fk-1" and SPEED > 0:
+    N = round(FE["duration"] * FPS / SPEED) + 1 + int(opt.get("--start", 0))
 if N < 2 or FPS < 1 or len(D) < 2 or SPEED <= 0 or not math.isfinite(SPEED):
     raise ValueError("Invalid source, duration, rate or speed")
 LOOP = opt.get("--loop", "0") == "1"; START = int(opt.get("--start", 0))
@@ -52,7 +55,9 @@ if "--preview" in opt:
 bpy.ops.wm.open_mainfile(filepath=os.path.abspath(SRC), use_scripts=False)
 arm = bpy.data.objects[C["armature"]] if C.get("armature") else next(o for o in bpy.data.objects if o.type == "ARMATURE")
 P = arm.pose.bones; B = arm.data.bones; AW = arm.matrix_world; AWi = AW.inverted(); vl = bpy.context.view_layer
-if arm.animation_data: arm.animation_data.action = None
+if arm.animation_data and arm.animation_data.action:
+    arm.animation_data.action.use_fake_user = True
+    arm.animation_data.action = None
 sc = bpy.context.scene; sc.render.fps_base = 1; sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, N
 
 
@@ -77,6 +82,10 @@ K = S.get("k") or LEG / FE["leg"]
 
 # ---------------- source frame ----------------
 sf = Vector(FE["forward"]); su = Vector((0, 0, 1)); sl = su.cross(sf).normalized()
+if "left" in FE:
+    sl = Vector(FE["left"])
+    if abs(sl.length-1) > 1e-5 or abs(sl.dot(sf)) > 1e-5 or abs(sl.z)>1e-5:
+        raise ValueError("Invalid source lateral axis")
 def scomp(v): v = Vector(v); return Vector((v.dot(sl), v.dot(sf), v.dot(su)))
 rest = FE.get("rest", {})
 s_hip0 = scomp(rest["hips"]) if rest else scomp(D[0]["hips"])
@@ -155,6 +164,15 @@ sq = [sum(sq_raw[max(0, i - 1):i + 2]) / len(sq_raw[max(0, i - 1):i + 2]) for i 
 ctrls = [C["root"], C["body"], C.get("head")] + [C["foot"][s] for s in "lr"] + \
         [b for s in "lr" for b in C.get("arms", {}).get(s, [])] + C.get("overlap", [])
 ctrls = [c for c in ctrls if c]
+hands = C.get("hand_map", {})
+if hands:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from ajian_pose import channels, local_rotation
+    if len(set(hands.values())) != len(hands) or set(hands.values()) & set(ctrls):
+        raise ValueError("One writer per wrist or digit")
+    basis = Matrix((-LAT, -FWD, UP)).transposed()
+    hand_slots = channels(arm, FE, hands, basis)
+    ctrls += list(hands.values())
 RP = C.get("roll_prop", "roll")
 
 
@@ -368,6 +386,9 @@ for f in frames:
             Mw = CW(ch[seg]); cur = (CW(ch[seg + 1]).translation - Mw.translation).normalized() if seg + 1 < len(ch) else (Mw.to_3x3() @ Vector((0, 1, 0))).normalized()
             q = cur.rotation_difference(v); pv = Mw.translation
             setw(ch[seg], Matrix.Translation(pv) @ q.to_matrix().to_4x4() @ Matrix.Translation(-pv) @ Mw)
+    if hands:
+        for name, (index, change) in hand_slots.items():
+            P[name].rotation_quaternion = local_rotation(D, index, t, change, LOOP)
     bs_lean.append(Rb); upd()
     for n in ctrls:
         bb = P[n]

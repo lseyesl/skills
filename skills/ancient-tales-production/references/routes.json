@@ -5,6 +5,8 @@
     "shadow-concept": {"skills": ["shadow-puppet-image"], "external": ["image generation"], "asset_unit": "concept-image", "backend_required": false},
     "flat-components": {"skills": ["2d-cutout-animation"], "external": ["Pillow"], "asset_unit": "component-png", "backend_required": false, "hidden_region_policies": ["concept-covered", "inferred-repair"]},
     "static-pose": {"skills": ["2d-cutout-animation"], "external": ["Pillow"], "asset_unit": "whole-pose-png", "backend_required": false},
+    "humanoid-motion": {"skills": ["continuous-action"], "external": ["NumPy", "SciPy"], "asset_unit": "editable-motion", "backend_required": false},
+    "humanoid-bake": {"skills": ["continuous-action", "blender-python-modeling"], "external": ["Blender >=4.5"], "asset_unit": "baked-motion", "backend_required": false},
     "library-action": {"skills": ["continuous-action"], "external": ["Blender >=4.5", "image generation"], "asset_unit": "pose-mapped-frames", "backend_required": false},
     "sprite-action": {"skills": [], "external": ["sprite-gen"], "asset_unit": "sprite-sequence", "backend_required": false},
     "blender-model": {"skills": ["blender-python-modeling"], "external": ["Blender >=4.5"], "asset_unit": "editable-3d", "backend_required": false},

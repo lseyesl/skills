@@ -204,6 +204,110 @@
       "verification": [],
       "conditions": {},
       "status": "experimental"
+    },
+    {
+      "id": "continuous-action.screen-motion",
+      "title": "画面间距与位移检查",
+      "entry": "references/screen-motion.md",
+      "kind": "procedure",
+      "tasks": [
+        "inspect",
+        "animate",
+        "repair",
+        "query"
+      ],
+      "subjects": [],
+      "aliases": [
+        "道具投影间距",
+        "相机出框",
+        "无骨架网格",
+        "画面横向位移",
+        "只测遮挡"
+      ],
+      "applies_when": [
+        "需要指定机位的网格投影量测"
+      ],
+      "exclude_when": [
+        "有意接触或仅需审阅节奏"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "continuous-action.wave-fit",
+      "title": "站定挥手角色校准",
+      "entry": "references/wave-fit.md",
+      "kind": "procedure",
+      "tasks": [
+        "inspect",
+        "animate",
+        "repair",
+        "query"
+      ],
+      "subjects": [],
+      "aliases": [
+        "短臂挥手修正",
+        "挥手遮脸",
+        "手脸间距",
+        "站定挥手脚滑"
+      ],
+      "applies_when": [
+        "已有站定挥手需要修正且有可写 FK 链"
+      ],
+      "exclude_when": [
+        "只生成源动作、行走或持物"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "exclude_phrases": [
+        "只审片",
+        "只评节奏",
+        "不改动作"
+      ]
+    },
+    {
+      "id": "continuous-action.performance-layers",
+      "title": "表情与次级动作",
+      "entry": "references/performance-layers.md",
+      "kind": "procedure",
+      "tasks": [
+        "inspect",
+        "animate",
+        "repair",
+        "query"
+      ],
+      "subjects": [],
+      "aliases": [
+        "眨眼形态键",
+        "衣摆跟随",
+        "发束延迟",
+        "表情节拍",
+        "饰品回落"
+      ],
+      "applies_when": [
+        "已有动作叠加表情、跟随或眼神"
+      ],
+      "exclude_when": [
+        "需要创建缺失通道或模拟布料"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental",
+      "exclude_phrases": [
+        "缺少表情节点",
+        "没有表情节点",
+        "缺少眼骨",
+        "缺少形态键",
+        "创建表情节点"
+      ]
     }
   ],
   "excluded_paths": {}

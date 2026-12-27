@@ -1,20 +1,14 @@
 """Append stage evidence for a 3D character shot and revalidate before delivery."""
 
 import argparse
-import hashlib
+import sys
 import json
-import math
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from take_evidence import check_take, sha
+
 STAGES = ("board", "host", "motion", "take", "review")
-
-
-def sha(path):
-    h = hashlib.sha256()
-    with path.open("rb") as stream:
-        for part in iter(lambda: stream.read(1048576), b""):
-            h.update(part)
-    return h.hexdigest()
 
 
 def file(root, name):
@@ -22,93 +16,6 @@ def file(root, name):
     if Path(name).is_absolute() or not p.is_relative_to(root) or not p.is_file() or not p.stat().st_size:
         raise ValueError("Need nonempty project file: " + name)
     return p
-
-
-def check_take(files, frames, wave):
-    scene = sha(files["scene"])
-    plan, report = [json.loads(files[k].read_text()) for k in ("plan", "report")]
-    if (
-        report.get("scene_sha256") != scene
-        or report.get("plan_sha256") != sha(files["plan"])
-        or report.get("status") != "PASS"
-        or not plan["checks"]
-    ):
-        raise ValueError("Missing, failed or stale measurements")
-    ids = [spec["id"] for spec in plan["checks"]]
-    if len(ids) != len(set(ids)) or set(ids) != set(report["checks"]):
-        raise ValueError("Unexpected measurement set")
-    for spec in plan["checks"]:
-        row = report["checks"][spec["id"]]
-        if row["status"] != "PASS":
-            raise ValueError("Failed measurement")
-        a, b = spec["frames"]
-        sub = spec.get("substeps", 1)
-        if (
-            any(type(n) is not int for n in (a, b, sub))
-            or not 1 <= sub <= 64
-            or not frames[0] <= a <= b <= frames[1]
-        ):
-            raise ValueError("Invalid measurement coverage")
-        kind, mode = spec.get("kind"), spec.get("mode")
-        start, end = a * sub, b * sub
-        samples = row.get("measures")
-        if kind == "control" and mode in ("lock", "step", "match") and a < b:
-            start = end if mode == "match" else start + 1
-        elif kind == "contact":
-            samples = row["evaluated_samples"]
-            if row["findings"] or row["missing"]:
-                raise ValueError("Unverified contact")
-        elif kind != "layers" or mode not in ("closed", "intersection") or row["mode"] != mode:
-            raise ValueError("Unsupported measurement")
-        if not isinstance(samples, list) or len(samples) != end - start + 1:
-            raise ValueError("Incomplete sample window")
-        for i, item in enumerate(samples, start):
-            if item["frame"] != i / sub:
-                raise ValueError("Wrong sample frame")
-            if kind == "contact":
-                if item["contact_id"] != spec["id"] or "min_clearance_m" not in item:
-                    raise ValueError("Wrong contact")
-            elif item["failed"] is not False:
-                raise ValueError("Failed sample")
-            if kind == "control" and (
-                not 0 <= item["distance_m"] <= spec["distance_m"]
-                or not 0 <= item["degrees"] <= spec["degrees"]
-            ):
-                raise ValueError("Control outside tolerance")
-            if kind == "layers" and (item["intersections"] or (mode == "closed" and item["buried"])):
-                raise ValueError("Layer collision")
-    if not wave:
-        return
-    camera = json.loads(files["camera"].read_text())
-    recipe = json.loads(files["fit"].read_text())
-    _, first, last, _ = recipe["wave"]
-    samples = camera["samples"]
-    if (
-        camera["status"] != "PASS"
-        or camera["scene_sha256"] != scene
-        or camera["plan_sha256"] != sha(files["fit"])
-        or not frames[0] <= first < last <= frames[1]
-        or [r["frame"] for r in samples] != list(range(first, last + 1))
-        or not all(
-            not r["clipped"]
-            and math.isfinite(r["palm_x"])
-            and math.isfinite(r["gap_px"])
-            and r["gap_px"] >= recipe["gap_px"] > 0
-            for r in samples
-        )
-        or not max(r["palm_x"] for r in samples) - min(r["palm_x"] for r in samples) >= recipe["span_px"] > 0
-    ):
-        raise ValueError("Missing or failed camera check")
-    feet = {recipe.get("mapping", {}).get(k, k) for k in ("LeftFoot", "RightFoot")}
-    for spec in plan["checks"]:
-        if (
-            spec.get("mode") == "lock"
-            and spec.get("armature") == recipe["armature"]
-            and spec["frames"] == frames
-        ):
-            feet.discard(spec["bone"])
-    if feet:
-        raise ValueError("Missing full-shot foot checks")
 
 
 def validate(root, log):
@@ -121,6 +28,7 @@ def validate(root, log):
         or not all(type(v) is int for v in frames)
         or frames[0] >= frames[1]
         or type(log["wave"]) is not bool
+        or type(log.get("screen", False)) is not bool
         or not log["shot"].strip()
     ):
         raise ValueError("Invalid shot or range")
@@ -135,7 +43,7 @@ def validate(root, log):
         if "artifact" not in paths:
             raise ValueError("Missing stage output")
         if step["stage"] == "take":
-            check_take(paths, frames, log["wave"])
+            check_take(paths, frames, log["wave"], log.get("screen", False))
             scene = paths["scene"]
         if step["stage"] == "review":
             review = json.loads(paths["artifact"].read_text())
@@ -164,7 +72,9 @@ def main():
     p.add_argument("ledger", type=Path)
     p.add_argument("--shot")
     p.add_argument("--frames", nargs=2, type=int)
-    p.add_argument("--wave", action="store_true")
+    profile = p.add_mutually_exclusive_group()
+    profile.add_argument("--screen", action="store_true", help="Require a screen-space measurement")
+    profile.add_argument("--wave", action="store_true", help="Stationary wave including both foot locks")
     p.add_argument("--stage", choices=STAGES)
     p.add_argument("--owner", default="")
     p.add_argument("--note", default="")
@@ -175,10 +85,10 @@ def main():
         p.error("Use a .json ledger")
     if a.ledger.exists():
         log = json.loads(a.ledger.read_text())
-        if a.shot or a.frames or a.wave:
+        if a.shot or a.frames or a.wave or a.screen:
             p.error("Set shot identity only when creating the ledger")
     elif a.shot and a.frames:
-        log = dict(shot=a.shot, frames=a.frames, wave=a.wave, steps=[])
+        log = dict(shot=a.shot, frames=a.frames, wave=a.wave, screen=a.screen, steps=[])
     else:
         p.error("New shot needs --shot and --frames")
     if a.stage:

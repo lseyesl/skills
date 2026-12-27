@@ -101,6 +101,31 @@ class TestHandoff(unittest.TestCase):
         self.take["camera"] = self.save("camera", self.cam)
         self.reject()
 
+    def test_screen_does_not_require_stance(self):
+        self.log.update(wave=False, screen=True)
+        plan = json.loads((self.root/"plan").read_text())
+        for spec in plan["checks"]:
+            spec["mode"] = "step"
+        self.take["plan"] = self.save("plan", plan)
+        self.tech["plan_sha256"] = self.take["plan"]["sha256"]
+        self.take["report"] = self.save("report", self.tech)
+        self.take["fit"] = self.save("fit", dict(frames=[2,4],axis="y",span_px=5,gap_px=2))
+        self.cam["plan_sha256"] = self.take["fit"]["sha256"]
+        for sample in self.cam["samples"]:
+            sample["center_px"] = sample.pop("palm_x")
+        self.take["camera"] = self.save("camera", self.cam)
+        self.assertTrue(gate.validate(self.root,self.log))
+        del self.take["camera"]
+        self.reject()
+
+    def test_wave_still_requires_both_feet(self):
+        plan = json.loads((self.root/"plan").read_text())
+        plan["checks"][0]["mode"]="step"
+        self.take["plan"] = self.save("plan", plan)
+        self.tech["plan_sha256"] = self.take["plan"]["sha256"]
+        self.take["report"] = self.save("report",self.tech)
+        self.reject()
+
     def test_visual_pending(self):
         self.visual["normal_speed"] = False
         self.review["artifact"] = self.save("review", self.visual)

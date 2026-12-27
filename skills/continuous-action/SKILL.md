@@ -7,7 +7,17 @@ description: "编排、重建、迁移和修复角色动作。支持原地挥手
 
 # 连续角色动作
 
-先确认交付物、已有角色和动作、允许及禁止的来源。只写分镜交导演，只评节奏交动画审查，只修眼球节点或蒙皮交建模，皮影和二维分件沿用对应制作流程。上述任务到对应交付物为止。单独交动作数据不要求角色或镜头。
+先看用户要改变什么。已有角色保持原骨架、衣层和可写通道。只交数据不要求模型，只有制作镜头才进入全片交接。
+
+| 当前任务 | 从这里开始 |
+|---|---|
+| 新编、导入、重建、迁移或转换动作 | [选择来源](#motion-source) |
+| 只测画面位移、间距或出框 | [只读量测](references/screen-motion.md)，不改动作 |
+| 修正站定挥手的手臂与脚位 | [限定条件与校准](references/wave-fit.md) |
+| 已有动作只加眼神、眨眼或跟随 | [表演层](references/performance-layers.md)，保留身体动作 |
+| 渲染项目关键帧、制作精灵图 | [项目阶段表](references/pose-references.md#render) |
+
+完整短片由导演统筹。只评表演交[动画审查](../animation-principles/SKILL.md)，缺眼骨、表情键或蒙皮交[建模](../blender-python-modeling/SKILL.md)。皮影和二维分件沿用专项。
 
 <a id="motion-source"></a>
 
@@ -28,11 +38,9 @@ description: "编排、重建、迁移和修复角色动作。支持原地挥手
 
 ## 按交付物停在对应阶段
 
-整片中的三维动作必须在实际角色上重开回读，按[角色校准与复验](references/motion-delivery.md#fit)检查脚锁、手掌轮廓、眼神和次级运动，输出对应镜头的检查报告。动作源单独交付时只报告源级结论。
-
 1. **源动作**。记录来源和版本、时间、事件、根位移、告警及复看结论。模板注明复用。单独交 JSON/BVH 到此结束，注明格式损失。
-2. **角色动作**。写入前先看[现有宿主](references/retargeting.md#character-host)，锁定 GNM、DollKit 或混合角色的骨架、服装和表情。已有控制器优先用项目约束调整眼轴、握点和片段衔接。选用 Ajian 时按需做[视线、握持与拼接](references/ajian-motion.md#targets)，头转不代表眼睛对焦。按[回读与交付](references/motion-delivery.md)检查实际文件、换装、循环或游戏导出。
-3. **镜头**。在最终机位原速复看动作可读性、遮挡和切点。技术通过不能代替镜头签收。只修失败阶段及受影响的下游结果。
+2. **角色动作**。写入前先看[现有宿主](references/retargeting.md#character-host)，锁定 GNM、DollKit 或混合角色的骨架、服装和表情。已有控制器优先用项目约束调整眼轴、握点和片段衔接。选用 Ajian 时按需做[视线、握持与拼接](references/ajian-motion.md#targets)，头转不代表眼睛对焦。重开最终角色，按[交付要求](references/motion-delivery.md)验证换装、循环或游戏导出。
+3. **镜头**。按[镜头风险](references/motion-delivery.md#fit)提交量测，再在最终机位原速复看动作可读性、遮挡和切点。技术通过不能代替镜头签收。只修失败阶段及受影响的下游结果。
 
 <a id="commands"></a>
 <a id="image-generation-contract"></a>

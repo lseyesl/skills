@@ -15,7 +15,10 @@ class MotionRouting(unittest.TestCase):
 
     def test_primary_result(self):
         cases = {
-            'film-directing.production': ['从分镜开始制作三维动画短片，人物建模到动作生成并渲染 MP4，检查成片'],
+            'continuous-action.screen-motion': ['只测无骨架道具的画面横向位移和相机出框'],
+            'continuous-action.wave-fit': ['修正短臂角色站定挥手遮脸和脚滑'],
+            'continuous-action.performance-layers': ['给已有角色加眨眼和衣摆跟随'],
+            'film-directing.production': ['做一个黏土小女孩追蝴蝶的视频', '从分镜开始制作三维动画短片，人物建模到动作生成并渲染 MP4，检查成片'],
             'shadow-puppet-animation.quality-review': ['皮影动画审查，检查幕面效果'],
             'continuous-action.ajian-motion': [
                 '让已有 GNM 小女孩原地向右看并挥手两次，双脚固定',
@@ -30,8 +33,8 @@ class MotionRouting(unittest.TestCase):
             'blender.dollkit': ['根据正侧背三视图用 DollKit 做一个可换装角色'],
             'blender.character-references': ['用 GNM 创建人体基础模型，不做动画'],
             'blender.gnm-triposg': ['TripoSG 生成的外套绑定到已有 GNM 身体'],
-            'blender.character-delivery': ['Godot NPC 缺少表情节点，检查眼球和口型'],
-            'animation-principles.motion-review': ['只审动画短片，检查动作是否连贯', '原速审查挥手的预备、节奏和收势','只检查这段挥手动作的节奏和收势，不生成动画'],
+            'blender.character-delivery': ['角色眨眼，缺少表情节点', 'Godot NPC 缺少表情节点，检查眼球和口型'],
+            'animation-principles.motion-review': ['检查已有的视频', '只审动画短片，检查动作是否连贯', '原速审查挥手的预备、节奏和收势','只检查这段挥手动作的节奏和收势，不生成动画'],
             'film-directing.script-to-shot': ['只写小女孩追蝴蝶的分镜，不做动画'],
             'shadow-puppet-animation.motion-direction': ['皮影人物侧身行走，修正袖口遮挡'],
         }

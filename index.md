@@ -47,7 +47,7 @@
 | 技能 | 适用场景与交付 |
 |---|---|
 | [animation-principles](skills/animation-principles/SKILL.md) | 审查关键姿势、节奏、轨迹与跟随动作，按帧定位偏差并复核调整结果。 |
-| [continuous-action](skills/continuous-action/SKILL.md) | 按交付物选择项目动作、控制器步态、重定向或 Ajian Motion。支持动作诊断、握持与视线、项目参考帧和精灵序列。 |
+| [continuous-action](skills/continuous-action/SKILL.md) | 按交付物选择项目动作、控制器步态、重定向或 Ajian Motion。支持动作诊断、握持与视线、项目参考帧和精灵序列。可独立检查画面位移，按需加载表情、跟随与站定挥手校准。 |
 
 这些能力可独立使用，也可按制作契约协作。工具技术通过只作为验收证据，不直接推进影片 Gate 或批准资产。
 

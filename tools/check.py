@@ -147,6 +147,7 @@ def main():
                      'continuous-action/tests/blender_gait.py',
                      'continuous-action/tests/blender_layers.py',
                      'continuous-action/tests/blender_fit.py',
+                     'continuous-action/tests/blender_screen.py',
                      'continuous-action/tests/blender_pose_reference.py',
                      'continuous-action/tests/blender_transfer.py'):
             subprocess.run([args.blender, '-b', '--factory-startup', '--disable-autoexec',

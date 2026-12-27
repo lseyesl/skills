@@ -7,11 +7,7 @@ description: 完整动画短片、从分镜到角色建模、动作生成和成�
 
 **先确定终点。** 要求制作完整动画、从故事做到视频或跨阶段返修时，导演持续负责[制作交接与验收](references/production.md)。先写镜头意图、事件帧和可见证据，再下发单步任务，逐段复核实际输出。角色名字、技术名或某个动作不能替代整片任务。已有项目契约沿用原编号与审批。
 
-只写分镜在镜头表停止。只改模型、只生成动作数据、只审现有片段时直接进对应专业入口，无需启动整片流程。
-
-只交文字时只标出动作意图、起止时刻与可见证据。需要实际表演时将节拍、禁用来源和已有资产交给 [continuous-action](../continuous-action/SKILL.md#motion-source)，按[动画审查](../animation-principles/SKILL.md)复看。只编排分镜时不要加载运动引擎。
-
-分镜将用于三维表演时，按[角色覆盖](references/staging-and-coverage.md#character-coverage)写出必须看见的动作与换装连续性。只交文字时在分镜止步。
+只做文字分镜时标明意图、时间与[可见证据](references/staging-and-coverage.md#character-coverage)，到镜头表停止。需要实际表演时将节拍、禁用来源和已有资产交给[动作制作](../continuous-action/SKILL.md)，再交[动画审查](../animation-principles/SKILL.md)。单项任务无需启动整片流程。
 
 已有剪辑、变速或重放时，按[剪辑时间与事件复核](references/edit-timeline.md)检查计划时窗，再看正式画面的可见性和原速可读性。纯文字分镜不依赖脚本。
 

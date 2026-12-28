@@ -17,7 +17,8 @@
       "aliases": [
         "角色建模方案选择",
         "混合宿主建模",
-        "GNM 与 DollKit 分工"
+        "GNM 与 DollKit 分工",
+        "角色后端选择与实际调用"
       ],
       "applies_when": [
         "按比例、结构或指定来源选择人物方案"
@@ -52,16 +53,19 @@
       "aliases": [
         "DollKit",
         "dollkit 建模",
+        "非椭圆截面与分片衣装",
         "角色三视图做可换装模型",
         "Q 版分件角色",
         "手捏黏土女孩多视图",
         "模块化换装人偶",
         "dress-up avatar",
         "正侧背三视图",
-        "可换装角色"
+        "可换装角色",
+        "多视图风格化分件角色",
+        "正侧轮廓截面放样"
       ],
       "applies_when": [
-        "指定 DollKit，或需要程序化还原夸张分件角色"
+        "指定 DollKit，或多视图风格化分件、夸张造型及换装主导，按截面生成实际部件"
       ],
       "exclude_when": [
         "纯二维、仅编辑 GNM 参数或仅推理独立图生网格"
@@ -1007,11 +1011,41 @@
         "Blender",
         "建模",
         "场景",
-        "局部返修预览",
-        "专业资源触发表"
+        "局部返修预览"
       ],
       "applies_when": [
         "使用 bpy 创建、检查、修复或导出 Blender 场景与三维资产"
+      ],
+      "exclude_when": [
+        "纯二维生成或 Blender 本体安装故障"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "blender.task-directory",
+      "title": "建模专项资料与完整执行约定",
+      "entry": "references/task-directory.md",
+      "kind": "overview",
+      "tasks": [
+        "create",
+        "inspect",
+        "repair",
+        "optimize",
+        "animate",
+        "export"
+      ],
+      "subjects": [],
+      "aliases": [
+        "专业资源触发表",
+        "完整执行约定",
+        "建模专项资料"
+      ],
+      "applies_when": [
+        "按任务查阅建模资源、修复与交付约定"
       ],
       "exclude_when": [
         "纯二维生成或 Blender 本体安装故障"
@@ -2076,6 +2110,11 @@
       ],
       "subjects": [],
       "aliases": [
+        "局部遮挡与部件投影 part_projection",
+        "衣层顺序、射线遮挡和动作穿插 layer_feedback",
+        "构建与复测 modeling_pipeline",
+        "正交轮廓投影与定向返修",
+        "连通件接触和原生几何基线",
         "AI Reference Image Analysis",
         "reference image analysis",
         "遮挡误判",

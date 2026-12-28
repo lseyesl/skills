@@ -39,7 +39,7 @@
 
 | 技能 | 适用场景与交付 |
 |---|---|
-| [blender-python-modeling](skills/blender-python-modeling/SKILL.md) | 按[文字原创、图片还原或三维参考](skills/blender-python-modeling/references/modeling-inputs.md)建模，支持纯提示词直接构造、按 GLB / OBJ / FBX 截面拟合已有资产，参考图按需提取整体构图与五官、机械或曲面的几何关系，单图预览限定可见范围，正式整模补齐多视图，再建模、固定镜头对比、局部与整体精修，按特征拟合并验收类人五官白模；另支持 [GNM VR 手部与衣袖](skills/blender-python-modeling/references/procedures/characters/gnm-vr-hands.md)、GNM Body 纸模衣饰与逐帧接触检查（实验）、参考校准、材质、场景、绑定、动画、求值后接触与控制器检查、渲染和导出；交付可复现脚本、场景与验证证据，不用于仅需二维图片的任务。 |
+| [blender-python-modeling](skills/blender-python-modeling/SKILL.md) | 先按[现有资产与角色部件](skills/blender-python-modeling/references/procedures/characters/character-method-selection.md)选择实际构造方法，再按[文字原创、图片还原或三维参考](skills/blender-python-modeling/references/modeling-inputs.md)建模，支持纯提示词直接构造、按 GLB / OBJ / FBX 截面拟合已有资产，参考图按需提取整体构图与五官、机械或曲面的几何关系，单图预览限定可见范围，正式整模补齐多视图，再建模、固定镜头对比、局部与整体精修，按特征拟合并验收类人五官白模；另支持 [GNM VR 手部与衣袖](skills/blender-python-modeling/references/procedures/characters/gnm-vr-hands.md)、GNM Body 纸模衣饰与逐帧接触检查（实验）、参考校准、材质、场景、绑定、动画、求值后接触与控制器检查、渲染和导出；交付可复现脚本、场景与验证证据，不用于仅需二维图片的任务。 |
 | [blender-styles](skills/blender-styles/SKILL.md) | 选择柔和低多边形黏土、稚拙手捏橡皮泥、折面纸塑与立体纸景等 Blender 风格，提供造型、材质、灯光与节奏规则；通用建模依赖 blender-python-modeling，风格验证状态见技能内索引。 |
 
 ### 动作参考与序列生成

@@ -4,7 +4,7 @@
 
 用 [知识索引](../knowledge.json) 或本 Skill scripts/knowledge_catalog.py 按任务、对象与症状查询；检索结果是候选，不是操作授权。读取正文，核对 applies_when/exclude_when 和 required_facts；有冲突排除，无证据先诊断。无对应方法时明确缺口，先做可回滚局部实验，禁止声称已验证通用方法。
 
-角色按[宿主和部件](procedures/characters/character-method-selection.md)选型。夸张比例、风格化分件和换装可选 [DollKit](procedures/characters/dollkit.md)，不改变已指定的 GNM 或 TripoSG 路线。
+角色按[宿主和部件](procedures/characters/character-method-selection.md)选型。多视图风格化分件、夸张比例和换装优先用 [DollKit 生成真实部件](procedures/characters/dollkit.md#first-part)，不改变已指定的 GNM 或 TripoSG 路线。
 
 整身选型、姿态与权重见 [GNM Body](procedures/characters/character-references.md)，按比例、连续拓扑与动作需要判断适用性。
 

@@ -7,7 +7,7 @@
 - 根据[文字设计、已审图片或对齐的三维参考](../../modeling-inputs.md)检查头身比、关节位置、掌指数量和体块连接。写实、半写实及保留人体结构的纸模、低模优先使用 [GNM Body Preview](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/README_BODY.md)。原生头、眼、口腔、双手与身体在同一模型内。无需另接头或追加手部。
 - 用户指定的身体优先。已有角色局部返修保留原身体、权重、驱动器和表情，先做副本。独立头像、换头对照走 [GNM Head](gnm-parameters.md)。Body 与 Head 的身份向量不可互抄。
 - 需要精确曲面分件时见 [DollKit](dollkit.md)。沿用已有身体和绑定，选择程序化分件不改变原生头身手能力。
-- 夸张大头、贴片脸、手捏分件、机械关节或比例明显偏离人体的部分可按设计直接建模。Q 版角色仍保留人体关节且需要复用动作时，可先试 Body 骨长与关节范围，独立卡通头模、发型和外衣见 [GNM 与 TripoSG 分件流程](gnm-triposg.md)。无合适权重或依赖时说明缺口，沿用用户提供的可用来源或按设计自建。用户明确要求 Body 时不把替代物当作 Body 交付。
+- 夸张比例和风格化分件按[角色选型](character-method-selection.md)先试 DollKit。贴片脸、机械关节等局部可按设计直接建模。Q 版角色仍保留人体关节且需要复用动作时，可先试 Body 骨长与关节范围，独立卡通头模、发型和外衣见 [GNM 与 TripoSG 分件流程](gnm-triposg.md)。无合适权重或依赖时说明缺口，沿用用户提供的可用来源或按设计自建。用户明确要求 Body 时不把替代物当作 Body 交付。
 - 完整人体先保存未经风格化的初始身体，后续工作使用副本。在计划中将 full_body_module 指向身体模块，method 取 reuse，source_snapshot 写入真实的原始身体文件路径，包括自建完整身体的冻结版本。分件练习偶等例外见[粗模要求](../../acceptance/blockout.md#covered-limbs)。
 
 ## 生成与调整

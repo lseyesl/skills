@@ -194,3 +194,106 @@ uv run --project /absolute/path/to/blender-python-modeling \
 对于每一个不确定的区域，保持竞争性的解释、能够区分它们的证据、所选的表示方式，以及stop/uncertaintycondition. 生成的front A可以组织约束条件；但它不能替代原始参考作为观察到的身份的权威。在展开视图之前，先验证source → A，然后再验证模型→原始来源。当现有的校准参考已经足够时，不要强制使用这种生成方式。
 
 将构建和验收证据区分开来。使用相同手工绘制的掩模来构建模型时，IoU指标可以衡量实现的一致性。原始来源的保真度需要单独检查原始region/view；记录评审员、projection/occlusion不确定性以及材料限制。较高的实现IoU并不能证明恢复的深度或整个模型的准确性。
+
+<a id="projection-feedback"></a>
+
+## 三视图量测和定向返修（实验）
+
+对纯色背景、正交、同姿态的并列多视图，取技能目录下 scripts 的绝对路径为 S。在工作副本使用以下命令。外部 Python 需 Pillow 与 NumPy，Blender 在 PATH。首次量测后固定 target，检查 bbox、sections（原图 y、左、右像素）和三个遮罩，保留来源。缺依赖或不适用时记录理由，改用手工可见锚点。单张透视图先匹配相机，不能当正交。
+
+```bash
+python "$S/reference_feedback.py" prepare reference.png target
+python "$S/reference_feedback.py" check target v1/model.blend v1/fit
+python "$S/reference_feedback.py" check target v2/model.blend v2/fit --previous v1/fit/feedback.json
+```
+
+默认 front、left（人物面朝画面左，沿 −X 看）、back。可用 --views 指定顺序，--cuts 500 1000 覆盖自动分界，--threshold 调背景容差。遮罩触边、影子、衣物与背景混色需人工核实或另备带透明度的遮罩。默认 Z 向上、正面朝 −Y。投影按各视图全高等比归一、水平包围盒对中。所有可见几何按实心计，隐藏集合、透明件、实例和非网格效果须预先检查并在副本中转换。--objects 可指定分件名，须配套同一部件的独立参考，分件独立对中不能评估整体位置。
+
+首版查看 fit 下的图和 feedback.json。青色缺量，橙色超出，灰色重合。priority 给出至多三个相隔的高偏差行，y_pct 自顶向下，delta_lr_pct 是模型左、右边界减参考，正数表示在右侧，单位为全高百分比。断行计 100%，双方均空跳过。先核对机位、遮挡与语义，再将偏差定位到脚本参数，记录原值、预期和改动。复测查看 change_pct_points（负数改善）、worse（局部退步）与多视图 IoU。若其他部件退步，保留首版并单独修复。轮廓无法评价内部细节、姿态自然性或材质，必须同时审阅渲染图。
+
+有可见关键点时再传 --marks marks.json，格式如
+`[{"name":"扣件中心","view":"front","pixel":[271,480],"world":[0,-0.2,1.1],"source":"observed"}]`。
+pixel 是原图位置，world 取当前帧成品世界坐标。每次重取，不得由目标坐标反推。仅 observed 参与误差，推断点另存。全身定位用整体几何；不得用外轮廓截面当作被遮挡部件的宽度。
+
+### 几何诊断
+
+```bash
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$S/geometry_diagnostics.py" -- --input model.blend --output contacts.json --frames 1 25 --view front
+```
+
+可选 --baseline native.blend --baseline-frame 1。分别核实同连通件、跨连通件、跨对象的候选位置和帧，结合渲染或局部剖面区分设计搭接、遮挡和可见穿出。仅在拓扑对应时比较原生、持续、新增、消失候选。抽查视线和候选数量不直接判定缺陷，不从历史分数扣除原生计数。
+
+<a id="revision-loop"></a>
+
+## 构建与复测
+
+在宿主 Python 运行，设置 S 为技能 scripts 目录。限同姿、正交、可可靠分割的多视图。先看缓存中的各视图遮罩和裁切框，切断、粘连时按上节调节 --cuts、--threshold 或 --views，保持各版参数一致。首次运行保留原图和缓存目录。
+
+```bash
+flow() { python "$S/modeling_pipeline.py" "$@" --reference ref.png --cache calibration; }
+flow prepare
+flow build --script build1.py --output v1
+# 看 v1/fit/session.json、叠图和正式渲染，再改脚本
+flow build --script build2.py --output v2 --previous v1 --actions actions.json
+```
+
+build 在新版本目录内启动 Blender，脚本在当前目录写 model.blend。已有工程或另有构建器时，在构建成功后立即用同参数的 check --blend v1/model.blend --output v1 代替 build 及 --script。只运行可信脚本。保存每版独立目录，禁止覆盖已引用的版本。
+
+检查 fit/session.json 的 state 为 ready 且 blend 摘要匹配。将首版 issues 中每个 issue_id 写成 actions.json 的键，值为具体改动、所依据的视图或拒改理由。复测看 recheck 与 regressions，并回看动作、接缝和身份特征。可用同一 check 命令恢复中断，校准、帧、工具或目标变更时从首版重新测量。未提交动作记录只算量测。无法校准时保留原因并用手工对照，不报告闭环通过。
+
+<a id="registered-parts"></a>
+
+## 部件投影与局部返修
+
+固定可见且具有辨识度的部件与原图多边形，写入 parts-config.json。每版 build 或 check 追加 --parts parts-config.json，查 fit/local 的叠图。先核对映射和遮挡，再根据偏移与去平移误差区分摆放和造型。也可独立量测。
+
+从仓库根执行 `python skills/blender-python-modeling/scripts/part_projection.py model.blend parts-config.json output`。宿主需 NumPy、Pillow 和 SciPy，PATH 中需有 Blender。最小配置如下。
+
+```json
+{"views":["front","side","back"],"resolution":256,"frame":1,"parts":[
+  {"id":"badge","objects":["Badge.L","Badge.R"],"targets":{"front":[[-5,20],[5,20],[5,30],[-5,30]]}},
+  {"id":"trim","prefixes":["Trim."],"materials":["Brass"],"attributes":{"part_id":7}}
+]}
+```
+
+选择器取并集。合并网格用材质名或 FACE 域标量属性。多个对象合成一个掩码，需独立报缺的子件分别设 id。正面从 −Y 看，侧面 side/left 从 +X 看，背面从 +Y 看。每个视图使用当前全身求值网格包围盒的水平中心和最高点为原点，向右、向下为正，单位为身高百分比。每个目标为该视图可见区域的单个多边形。所有部件共用此变换。
+
+`output/parts.json` 按 id 输出三角面数、命中对象及各视图叠图（青色可见、紫色遮挡、黄色目标）。按有目标且可见的视图等权平均，error_pct 为双向轮廓最近距离均值，center_pct 为质心间距，shape_pct 为移除整数像素平移后的轮廓误差，iou 为交并比。无匹配几何 missing，完全遮挡 occluded，未采到像素 unresolved，未提供目标 no_target，跨视图状态不一 partial。无可比项时分数为 null。ok 仅表示可量测。遮挡按不透明几何首命中，忽略材质透明度。多状态可调用 `part_projection.analyze_many(blend, [(config, out), ...])`，用 frame 切换帧或用 exclude 精确排除指定对象。每次状态重算全身边界。
+
+<a id="layer-feedback"></a>
+
+## 衣层可见性与极姿复测（实验）
+
+同姿三视图还原分层角色时，先在参考中圈定必须遮住内衣的位置，避开原有开口、垂挂物和未展示的区域。用对象或材质区分内外层，记录允许的遮挡比例和姿势。配置锁定后每版给 modeling_pipeline.py build 或 check 追加 --layers layers-config.json。首项 frames 要与 --frame 相同。输出在 fit/layers.json 和 fit/layers.png。单独复测也可以用下列命令。
+
+```bash
+python "$S/layer_feedback.py" model.blend ref.png layers-config.json audit
+blender -b --factory-startup --disable-autoexec model.blend --python-exit-code 1 -P "$S/layer_verify.py" -- layers-config.json audit/layers.json audit/bvh.json
+```
+
+快速模式需要 Linux、cc、Blender、宿主 Python 3.11+、NumPy、SciPy、Pillow，会在临时目录编译随附的 C 内核。仅使用可信脚本。第二条可选，用 Blender BVH 复查采样点附近的三角面。缺依赖时保留现有投影和人工复核，明确哪些项目未测。
+
+### 登记层序
+
+下例为单个胸口区域。用 prepare 输出的原图像素框替换 boxes，左上、右下四值。视角 0 为正面，40 为从 +X 一侧斜看，180 为背面。固定静姿包围盒，区域坐标为相对身高的比例，原点在顶部水平中心，向右、向下为正。背面要按该视图重新确定左右。
+
+```json
+{
+  "profile":"ordered", "frames":[1,13,25,37,49], "peak":25,
+  "resolution":224, "views":{"front":0,"angle":40,"back":180},
+  "boxes":{"front":[40,13,537,1010],"back":[998,13,1495,1010]},
+  "outer":{"pattern":"^(Chest|Armor)"}, "inner":{"pattern":"^(Tunic|Shirt)"},
+  "regions":{"chest":[-0.06,0.32,0.06,0.42]},
+  "limits":{"front/chest":0.12}
+}
+```
+
+pattern 匹配“对象名/材质名”，忽略大小写。也可指定 hsv 数组，每行四项分别为色相下界、上界（度）、最低饱和度和最低明度。可用 colors 指定多组 RGB 上下界。匹配任一条件即选中，外层优先。使用 Principled 基色常量或漫反射常量，线性值近似按 1/2.2 次幂转换，不解析纹理、透明、置换或复杂节点。优先显式命名并核对命中。不同部位同色、手臂横过胸前都可能误报。
+
+ordered 对指定视区逐帧取内层露在外层前方的像素占外层独立投影的比例，选最大者与 limits 比较。开口处不应强求覆盖。随附的 [肩甲配置](../scripts/layer_profiles/pauldron.json) 和 [披肩配置](../scripts/layer_profiles/cape.json) 是两个特定三视图的标定示例，仅用于画面右臂抬起动作，使用 front、angle、back 和 shoulder、chest、wrist 区。迁移时重新标定原图摘要 reference_sha256、框、选件、区域、帧和阈值。未经本题验证时使用 ordered。肩甲检查极姿近距离遮挡、静姿背甲、肩甲面积及可见度突变。披肩检查抬臂区间袖面峰值、相对静姿增量和极姿正面覆盖。手臂区空白单列为动作风险。
+
+### 定位与返修
+
+1. 先核对 layers.json 的 panels 顺序和四列图。依次为基色、层序、首命中相对深度和相机坐标法线。橙色表示内层在前，玫红表示邻近层序切换。屏幕外和不透明面后的真实形状不能从原图恢复。
+2. 读 checks、events 的视角、帧、对象、求值三角面序号、世界坐标和深度差。射线保留全场、内层和外层各自首命中，不推算封闭体厚度。BVH 的 pairs 只是局部相交候选，允许的搭接、边界接触须回看动作。没有候选也不能排除采样区外穿插。
+3. 先返修严重层序或动作失效，再处理局部比例。静态问题查层间距与外壳，动态问题查肩轴、权重和披肩开口。用同一配置复测，检查首末版每条告警的 observed、limit、status 和新增风险。quality_index 仅供同参考同配置排序，按参考边缘遗漏和动作风险扣减，不能代替美术分。保留拒改原因。

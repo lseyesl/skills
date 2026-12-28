@@ -11,7 +11,7 @@ import numpy as np
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
-from dollkit_adapter import KIT, attach_part, audit, preview_outfit
+from dollkit_adapter import KIT, measured_loft, attach_part, audit, preview_outfit
 sys.path.insert(0, str(KIT))
 out = Path(os.environ.get('SKILLS_TEST_TMP', tempfile.gettempdir())) / ('dk-' + uuid.uuid4().hex)
 out.mkdir(parents=True)
@@ -75,6 +75,24 @@ assert obj.find_armature() == host and len(obj.data.uv_layers)==1
 assert np.allclose(obj.data.vertices[0].co, d._b(mesh.V[0]))
 assert tuple(host.data.bones.keys()) == before and host.animation_data.nla_tracks
 assert len([o for o in bpy.data.objects if o.type=='ARMATURE']) == 1
+# Real front/side reconstruction, including a mirrored side view.
+rows = [(40, 5, 15, 16, 24), (20, 4, 16, 17, 23)]
+expect_failure(lambda: measured_loft(v, rows[::-1], 'Paint'))
+expect_failure(lambda: measured_loft(v, rows, 'Paint', segments=3))
+expect_failure(lambda: measured_loft(v, [(40, 5, 5, 16, 24), rows[1]], 'Paint'))
+for side in ('left', 'right'):
+    source = views.Views(10, 20, 30, 50, side_faces=side)
+    panel = measured_loft(source, rows, 'Paint', segments=12, caps=True)
+    assert np.allclose(np.ptp(panel.V, axis=0), [12, 20, 8])
+    item = attach_part(host, 'Panel-' + side, panel, {mat: d.objs['Cap'].data.materials[0]},
+                       np.ones((len(panel.V), 1)), ['Hips'], scale=.002)
+    assert item.find_armature() == host and len(item.data.polygons) == 36
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(item.data)
+    assert all(e.is_manifold and e.is_contiguous for e in bm.edges)
+    assert bm.calc_volume(signed=True) > 0
+    bm.free()
 bpy.ops.wm.open_mainfile(filepath=str(out/'Probe.blend'), use_scripts=False)
 with preview_outfit(manifest, bpy.context.scene.objects, {'Hat': 'Spare'}):
     assert not bpy.data.objects['Spare'].hide_render

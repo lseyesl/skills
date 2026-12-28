@@ -13,6 +13,36 @@ import sys
 KIT = Path(__file__).resolve().parent / "dollkit"
 
 
+def measured_loft(views, rows, material, *, segments=32, caps=False):
+    """Build a DollKit mesh from aligned front and side silhouettes.
+
+    Each row is (image_y, front_left, front_right, side_left, side_right),
+    in pixels, ordered from hem to collar. No scene changes or rig reset.
+    """
+    import numpy as np
+    from dollkit import geom
+
+    data = np.asarray(rows, dtype=float)
+    if (data.ndim != 2 or data.shape[1] != 5 or len(data) < 2
+            or not np.isfinite(data).all() or np.any(np.diff(data[:, 0]) >= 0)
+            or np.any(data[:, 1] >= data[:, 2]) or np.any(data[:, 3] >= data[:, 4])):
+        raise ValueError("Expected finite, positive-width sections in decreasing image y")
+    if type(segments) is not int or segments < 4:
+        raise ValueError("Expected at least four samples per ring")
+
+    # Traverse each ring in the same direction for either side-view orientation.
+    angle = np.arange(segments) * (2 * math.pi / segments)
+    rings = []
+    for y, left, right, a, b in data:
+        x = (left + right) / 2 - views.cx + (right - left) / 2 * np.cos(angle)
+        side = (a + b) / 2 + views.sf * (b - a) / 2 * np.sin(angle)
+        rings.append([views.fs(dx, px, y) for dx, px in zip(x, side)])
+    if not np.isfinite(rings).all():
+        raise ValueError("Invalid projection, check the view calibration")
+    cap = "flat" if caps else None
+    return geom.loft(rings, material, cap, cap)
+
+
 def attach_part(rig, name, mesh, materials, weights, bone_names, *, scale, origin=(0, 0, 0)):
     """Add a rest-space DollKit Mesh. Columns name *target* deform bones explicitly.
 

@@ -17,6 +17,20 @@ class KnowledgeTests(unittest.TestCase):
     def test_catalog_and_retrieval(self):
         self.assertGreater(validate_catalog(ROOT)['entries'],12)
         for split in ('dev','test'):self.assertTrue(retrieval(ROOT,split)['passed'])
+    def test_directing_transition_routes(self):
+        entries = load_catalog(ROOT / 'skills')
+        folder = ROOT / 'skills/film-directing/evals'
+        validate_suite(json.loads((folder / 'task-suite.json').read_text(encoding='utf-8')))
+        routes = (folder / 'transition-routes.tsv').read_text(encoding='utf-8').splitlines()
+        self.assertEqual(len(routes), 18)
+        for line in routes:
+            topic, query = line.split('\t')
+            with self.subTest(query=query):
+                ids = [item['id'] for item in search(entries, query)]
+                # Two existing examples compete with the general procedure.
+                limit = 2 if topic in {'staging-and-coverage', 'worked-example'} else 1
+                self.assertIn('film-directing.' + topic, ids[:limit])
+
     def test_retrieval_top1_is_opt_in(self):
         from unittest.mock import patch
         case = dict(id='rank', split='dev', query='q', expected=['target'])

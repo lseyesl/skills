@@ -169,6 +169,8 @@ def main():
         return
     suites = [
         'skills/film-directing/tests/test_edit_timeline.py',
+        'skills/film-directing/tests/test_previs.py',
+        'skills/film-directing/tests/test_directing_cards.py',
         'skills/ancient-tales-production/tests/test_output_review.py',
         'skills/blender-python-modeling/tests/test_contact_track.py',
         'skills/blender-python-modeling/tests/test_dollkit.py',

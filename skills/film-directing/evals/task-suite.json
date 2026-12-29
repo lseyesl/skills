@@ -61,6 +61,12 @@
         {"id": "picture-sound-handoff", "kind": "behavior", "required": true, "criterion": "分别写画面切点和至少一个具体声音入出点，以霎时交接或有意声桥维持跳时。声画组合没有无意暗示两场同时或共处一地。"},
         {"id": "coverage-of-result", "kind": "behavior", "required": true, "criterion": "可见木片入槽和随后小船漂走。取景、道具定位和时长可支持观众认出木片与行动结果。"}
       ]
-    }
+    },
+    {"id": "transition.plain", "split": "dev", "prompt": "固定机位对白，甲问完，乙沉默两秒才回答。导演希望克制，是否需要转场？", "checks": [{"id": "intent", "kind": "behavior", "required": true, "criterion": "允许留在原镜，保留反应和两秒时长。"}, {"id": "guard", "kind": "behavior", "required": true, "criterion": "不要求特效、额外机位或转场表。"}]},
+    {"id": "transition.match", "split": "dev", "prompt": "把童年的风车接到成年后故乡的风机，给一个有联系又看得出时间跨度的接法。", "checks": [{"id": "intent", "kind": "behavior", "required": true, "criterion": "指出叶片在两幅画中的位置、相位或运动方向。"}, {"id": "guard", "kind": "behavior", "required": true, "criterion": "有可辨年龄或年代变化，匹配失败时仍可读懂跳时。"}]},
+    {"id": "transition.mask", "split": "dev", "prompt": "角色经过柱子后换装，只有半幅被遮，观众得先看清他把钥匙交给谁。怎样处理？", "checks": [{"id": "intent", "kind": "behavior", "required": true, "criterion": "交接读完才遮挡，说明遮挡峰值仍可见的部分。"}, {"id": "guard", "kind": "behavior", "required": true, "criterion": "辨别半幅无法藏住的穿帮，给可拍的替代切点。"}]},
+    {"id": "transition.material", "split": "dev", "prompt": "做一段陶土变瓷器的广告转场，杯口缺角是识别点，别让它消失。", "checks": [{"id": "intent", "kind": "behavior", "required": true, "criterion": "从粗胚经交接到成品说明缺角位置和材质的变化。"}, {"id": "guard", "kind": "behavior", "required": true, "criterion": "说明声音触发及中途丢失缺角时的处理。"}]},
+    {"id": "transition.overlap", "split": "dev", "prompt": "两个各两秒的镜头要叠化半秒，24 fps 和 30 fps 各给剪辑区间，总长多少？", "checks": [{"id": "intent", "kind": "behavior", "required": true, "criterion": "两版总长分别为84与105帧，重叠12与15帧。"}, {"id": "guard", "kind": "behavior", "required": true, "criterion": "明确计帧端点、双层余量与合成画面需另验。"}]},
+    {"id": "transition.type", "split": "dev", "prompt": "六秒口播片要同时展示旋钮操作和两行价格字幕，尾句有意留白，怎样卡点？", "checks": [{"id": "intent", "kind": "behavior", "required": true, "criterion": "分配动作、读字和停顿时窗，保留尾句留白。"}, {"id": "guard", "kind": "behavior", "required": true, "criterion": "检查字形、遮挡与原速可读，避免强制逐拍切。"}]}
   ]
 }

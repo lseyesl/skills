@@ -89,13 +89,13 @@
     },
     {
       "id": "film-directing.script-to-shot",
-      "title": "短剧本改编为可拍可剪的分镜",
+      "title": "开放式导演创意与剧本分镜",
       "entry": "SKILL.md",
       "kind": "procedure",
       "tasks": ["produce"],
       "subjects": ["storyboard", "directing", "shot-planning"],
-      "aliases": ["关键事件同框", "景别对照", "跨镜交接道具", "视线衔接", "跨镜空间方向", "遮挡与揭示", "时间省略", "剧本转分镜", "短剧本改编", "镜头拆解", "镜头表", "机位与调度", "镜头怎么拍", "剪接点", "对照试剪", "镜头怎么衔接", "script to storyboard", "分镜", "文字分镜", "只写分镜", "只做分镜", "分镜脚本"],
-      "applies_when": ["已有短剧本或场景，需确定场景转折、叙事节拍、镜头拍法或镜间衔接"],
+      "aliases": ["镜头创意", "关键事件同框", "景别对照", "跨镜交接道具", "视线衔接", "跨镜空间方向", "遮挡与揭示", "时间省略", "剧本转分镜", "短剧本改编", "镜头拆解", "镜头表", "机位与调度", "镜头拍法", "剪接点", "对照试剪", "镜头衔接", "script to storyboard", "分镜", "文字分镜", "只写分镜", "只做分镜", "分镜脚本"],
+      "applies_when": ["从题意探索不同拍法，或将已有剧本、场景落实为分镜与接点"],
       "exclude_when": ["仅制作静态资产、实现渲染后端或办理制作阶段审批"],
       "required_facts": [],
       "requires": [],
@@ -114,7 +114,7 @@
       "applies_when": ["需要参考同场焦点切换、可执行接点或跨场跳时的完整分镜"],
       "exclude_when": ["需要已拍摄的媒体或正式项目批准记录"],
       "required_facts": [],
-      "requires": ["film-directing.script-to-shot"],
+      "requires": [],
       "verification": [],
       "conditions": {},
       "status": "experimental"
@@ -137,12 +137,12 @@
     },
     {
       "id": "film-directing.staging-and-coverage",
-      "title": "场面调度、三人视线轴与最少机位覆盖",
+      "title": "场面调度、对话轴线与机位覆盖",
       "entry": "references/staging-and-coverage.md",
       "kind": "procedure",
       "tasks": ["produce", "inspect"],
       "subjects": ["shot-planning", "blocking"],
-      "aliases": ["三维角色分镜覆盖", "三人视线轴", "镜内调度", "两机位覆盖", "一镜到底还是分切", "拍摄设置", "舞台走位", "staging and coverage"],
+      "aliases": ["双人对话", "对话机位", "视线轴线", "跨轴", "三维角色分镜覆盖", "三人视线轴", "镜内调度", "两机位覆盖", "一镜到底还是分切", "拍摄设置", "舞台走位", "staging and coverage"],
       "applies_when": ["需要决定人物走位、相机位置、连续镜头与分切，或将镜号换算成拍摄设置"],
       "exclude_when": ["只需要故事改写或底层渲染实现"],
       "required_facts": [],
@@ -178,7 +178,200 @@
       "applies_when": ["希望参考一镜与有限分切的取舍及拍摄覆盖示例"],
       "exclude_when": ["需要已拍摄的试片"],
       "required_facts": [],
-      "requires": ["film-directing.staging-and-coverage", "film-directing.editing-and-sound"],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.transitions",
+      "title": "转场设计与换场选择",
+      "entry": "references/transitions.md",
+      "kind": "procedure",
+      "tasks": ["produce", "inspect"],
+      "subjects": ["editing", "directing", "storyboard"],
+      "aliases": ["创意转场", "硬切", "叠化", "淡入淡出", "前景遮挡", "遮挡转场", "材质变化", "产品广告", "镜内特效", "场景过渡"],
+      "applies_when": ["需要决定两场之间的交接方式、触发点与备用切法"],
+      "exclude_when": ["只需普通对白顺接或特效代码"],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.visual-continuity",
+      "title": "视觉锚点与跨镜匹配",
+      "entry": "references/visual-continuity.md",
+      "kind": "procedure",
+      "tasks": ["produce", "inspect"],
+      "subjects": ["editing", "directing", "storyboard"],
+      "aliases": ["图形匹配", "形状匹配", "动作匹配", "匹配剪辑", "甩镜", "运动方向", "运动速度", "转场中间帧", "中间态", "主体消失", "遮挡藏切", "match", "cut"],
+      "applies_when": ["核对变化过程中主体可辨性、构图和运动连续性"],
+      "exclude_when": ["仅核对事件时窗或静态造型"],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.visual-rhythm",
+      "title": "视觉节奏与阅读时间",
+      "entry": "references/visual-rhythm.md",
+      "kind": "procedure",
+      "tasks": ["produce", "inspect"],
+      "subjects": ["editing", "directing", "storyboard"],
+      "aliases": ["开头两秒", "口播", "动态字幕", "画面留白", "卡点", "快慢节奏", "短片节奏", "每拍切镜", "阅读时长"],
+      "applies_when": ["安排视觉变化、声音重音、停顿与字幕阅读"],
+      "exclude_when": ["只做音频处理或字幕文件转码"],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.transition-examples",
+      "title": "转场分镜案例与镜头交接示例",
+      "entry": "references/transition-examples.md",
+      "kind": "knowledge",
+      "tasks": ["produce", "inspect"],
+      "subjects": ["editing", "directing", "storyboard"],
+      "aliases": ["水墨转场", "遮挡转场示例", "动态标题入场", "转场案例", "接点示例"],
+      "applies_when": ["需要参考具体转场或镜内动效的分镜写法"],
+      "exclude_when": ["要求实际合成预览"],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.previs",
+      "title": "Blender 灰模动画与多机位动态预演",
+      "entry": "references/previs.md",
+      "kind": "procedure",
+      "tasks": ["produce", "inspect", "animate"],
+      "subjects": ["directing", "storyboard", "editing"],
+      "aliases": ["导演预演", "三维预演", "比较运镜", "机位对照", "灰模动画", "镜头效果预览", "俯视机位图", "代理场景", "镜头遮挡检测", "previs", "animatic"],
+      "applies_when": ["用统一代理场景预览走位、镜头、硬切和关键道具可见性"],
+      "exclude_when": ["仅写文字分镜或交付正式角色、动作及成片"],
+      "exclude_phrases": ["只写分镜", "只做文字分镜", "不要预演", "不做预演"],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.previs-feedback",
+      "title": "导演关键拍、局部遮挡与预演返修回退",
+      "entry": "references/previs-feedback.md",
+      "kind": "procedure",
+      "tasks": ["inspect", "repair", "produce"],
+      "subjects": ["directing", "editing"],
+      "aliases": ["预演返修", "举手遮脸", "峰值机位", "动作可读性", "导演意图核对", "返修后回退"],
+      "applies_when": ["需要按事件测量代理预演、检查关键局部与比较前后镜头"],
+      "exclude_when": ["仅需制作资产或文字剧本"],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.creative-choice",
+      "title": "创意取舍与候选方案比较",
+      "entry": "references/creative-choice.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "directing",
+        "storyboard"
+      ],
+      "aliases": [
+        "创意取舍",
+        "候选选案",
+        "比较创意方案",
+        "创意筛选"
+      ],
+      "applies_when": [
+        "已有多个构想，需比较知情顺序、情绪与实现条件"
+      ],
+      "exclude_when": [
+        "只需生成独立资产或改动渲染后端"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.failure-pairs",
+      "title": "分镜失败对照与修正案例",
+      "entry": "references/failure-pairs.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "directing",
+        "storyboard"
+      ],
+      "aliases": [
+        "失败对照",
+        "分镜反例",
+        "剪辑误读案例",
+        "正反例对照"
+      ],
+      "applies_when": [
+        "想看同一场戏的失败和修正版本"
+      ],
+      "exclude_when": [
+        "只需生成独立资产或改动渲染后端"
+      ],
+      "required_facts": [],
+      "requires": [],
+      "verification": [],
+      "conditions": {},
+      "status": "experimental"
+    },
+    {
+      "id": "film-directing.targeted-diagnosis",
+      "title": "局部可读性与针对性诊断",
+      "entry": "references/targeted-diagnosis.md",
+      "kind": "knowledge",
+      "tasks": [
+        "produce",
+        "inspect",
+        "repair"
+      ],
+      "subjects": [
+        "directing",
+        "storyboard"
+      ],
+      "aliases": [
+        "针对性诊断",
+        "射线命中仍然看不清",
+        "局部遮挡诊断",
+        "提前泄露排查"
+      ],
+      "applies_when": [
+        "预演与导演意图不符，需要定位具体损失"
+      ],
+      "exclude_when": [
+        "只需生成独立资产或改动渲染后端"
+      ],
+      "required_facts": [],
+      "requires": [],
       "verification": [],
       "conditions": {},
       "status": "experimental"

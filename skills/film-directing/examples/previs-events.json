@@ -1,0 +1,30 @@
+[
+  {
+    "id": "grip",
+    "focus": "contact",
+    "target": "parcel",
+    "start": 33,
+    "end": 54,
+    "peak": 39,
+    "purpose": "看清谁拿稳后松开。",
+    "other": "A.handR",
+    "rules": [
+      {
+        "metric": "visible",
+        "op": "min",
+        "value": 0.01,
+        "level": "hard"
+      }
+    ]
+  },
+  {
+    "id": "receive",
+    "focus": "contact",
+    "target": "B.handL",
+    "start": 35,
+    "end": 49,
+    "peak": 40,
+    "purpose": "接收手与包裹接触靠复看。",
+    "other": "parcel"
+  }
+]

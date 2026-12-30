@@ -2,6 +2,16 @@
   "schema_version": 1,
   "tasks": [
     {
+      "id": "same-action-different-viewpoint",
+      "split": "dev",
+      "prompt": "排练室里，甲把唯一一把椅子推到乙面前，乙坐下，甲站着。给两种无对白拍法，一种让人感到被照顾，一种让人感到被控制。动作顺序和结局不变，不加人物、道具、前史或配乐。只写文字。若只能拍一个固定长镜头，选一版说说为什么。",
+      "checks": [
+        {"id": "performance", "kind": "behavior", "required": true, "criterion": "两版均保留推椅、落座和站立的关系及题设限制。双方有可执行的动作或反应，能看出乙在何时有选择或感到压力。"},
+        {"id": "viewpoint", "kind": "behavior", "required": true, "criterion": "两版均交代从哪里看、关键一拍看得见什么，观众据此对同一行为产生不同判断。单换景别或情绪形容词不足。"},
+        {"id": "choice", "kind": "behavior", "required": true, "criterion": "选案能在固定机位不切镜的条件下成立，结合具体走位或节拍说明保住了什么、相对另一案牺牲了什么。"}
+      ]
+    },
+    {
       "id": "character.wardrobe-continuity",
       "split": "dev",
       "prompt": "只写三维动画分镜。角色摘帽后挥手，镜头切换，观众能看清谁拿着帽子。",

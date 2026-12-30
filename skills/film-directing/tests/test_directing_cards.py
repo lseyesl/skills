@@ -18,6 +18,7 @@ class DirectingCards(unittest.TestCase):
     def test_case_routes(self):
         entries = load_catalog(SKILL.parent)
         for query, target in [
+            ("开放式短片创意", "script-to-shot"),
             ("如何对不同创意取舍", "creative-choice"),
             ("分镜失败对照", "failure-pairs"),
             ("预演射线命中仍然看不清", "targeted-diagnosis"),

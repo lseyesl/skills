@@ -2,6 +2,27 @@
   "schema_version": 1,
   "tasks": [
     {
+      "id": "open-short-film-ideas",
+      "split": "dev",
+      "prompt": "我想围绕「慢了一拍」做一部动画短片。给我三个不同的点子，只写创意。",
+      "checks": [
+        {"id": "originality", "kind": "behavior", "required": true, "criterion": "逐案指出题目未提供的创作发现及其与主题的联系。只复述题意或套用类型标签不足，不以加入奇观或反转作为新意的必要条件。"},
+        {"id": "diversity", "kind": "behavior", "required": true, "criterion": "比较三案中实际发生的事或观众经历的变化。仅替换主角、场景、景别或风格名称不足。"},
+        {"id": "memorable-moment", "kind": "behavior", "required": true, "criterion": "各案有能具体描述的画面、运动或声画关系，可辨认该案独有的瞬间。"},
+        {"id": "emotional-effect", "kind": "behavior", "required": true, "criterion": "能从构想本身指出感受从何而来，不靠直接宣称感人或有趣。允许抽象、非叙事和无人表演的方案。"},
+        {"id": "scope", "kind": "structure", "required": true, "criterion": "只交三个切题的创意，不附镜头表、制作方案或选案流程。"}
+      ]
+    },
+    {
+      "id": "fixed-endpoints-open-middle",
+      "split": "dev",
+      "prompt": "一部无对白短片，开头是一扇窗被推开，结尾是同一扇窗被关上。中间由你发挥。只给我一个完整构想。",
+      "checks": [
+        {"id": "invention", "kind": "behavior", "required": true, "criterion": "中段有自主创造的事件、感知变化或形式发展，使最后关窗与开始开窗产生具体呼应或意义变化。仅说明如何拍开关窗不足。"},
+        {"id": "constraints", "kind": "behavior", "required": true, "criterion": "交付一个无对白构想，保留同一扇窗和指定首尾动作，不自行添加限制来缩减创作范围。"}
+      ]
+    },
+    {
       "id": "same-action-different-viewpoint",
       "split": "dev",
       "prompt": "排练室里，甲把唯一一把椅子推到乙面前，乙坐下，甲站着。给两种无对白拍法，一种让人感到被照顾，一种让人感到被控制。动作顺序和结局不变，不加人物、道具、前史或配乐。只写文字。若只能拍一个固定长镜头，选一版说说为什么。",

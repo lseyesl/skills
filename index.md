@@ -15,7 +15,7 @@
 | 技能 | 适用场景与交付 |
 |---|---|
 | [ancient-tales-production](skills/ancient-tales-production/SKILL.md) | 神话视频从调研、策划、编剧、导演到素材、音频、本地化与成片交付。可按[镜头画风手册](skills/ancient-tales-production/references/visual-style-atlas.md)选择 13 种关键帧与动画方向。定义专业分工、五个 Gate 和交付契约，提供交接校验与能力环境检查；按项目配置调用通用 Skill 和后端。支持镜头证据绑定和输出解码。 |
-| [film-directing](skills/film-directing/SKILL.md) | 剧本解读、导演构思与选案、表演调度、视听设计、分镜审改与转场。可用内置 Blender 基础模型预演对比机位、走位与遮挡，独立于建模技能。支持源帧复核与完整动画制作交接。 |
+| [film-directing](skills/film-directing/SKILL.md) | 开放式短片创意、选案、剧本解读、表演调度、视听设计、分镜审改与转场。可用内置 Blender 基础模型预演对比机位、走位与遮挡，独立于建模技能。支持源帧复核与完整动画制作交接。 |
 
 导演负责镜头决策与专业复审，制片／总控负责阶段推进，项目后端负责装配与渲染。调用关系与边界见[技能协作与交付契约](skills/ancient-tales-production/references/技能协作与交付契约.md)；制作状态与批准记录由具体项目拥有。
 

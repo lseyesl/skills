@@ -14,7 +14,7 @@
 
 | 技能 | 适用场景与交付 |
 |---|---|
-| [film-directing](skills/film-directing/SKILL.md) | 开放式短片创意、选案、[13 种镜头画风对照](skills/film-directing/references/visual-style-atlas.md)、剧本解读、表演调度、视听设计、转场、分镜审查与迭代复验。可用内置 Blender 基础模型预演对比机位、走位与遮挡，独立于建模技能。支持源帧复核与完整动画制作交接。 |
+| [film-directing](skills/film-directing/SKILL.md) | 开放式短片创意、选案、[13 种镜头画风与参考图](skills/film-directing/references/visual-style-atlas.md)、剧本解读、表演调度、视听设计、转场、分镜审查与迭代复验。可用内置 Blender 基础模型预演对比机位、走位与遮挡，独立于建模技能。支持源帧复核与完整动画制作交接。 |
 
 完整动画的镜头交接与复测见[导演制作说明](skills/film-directing/references/production.md)。
 

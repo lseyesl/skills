@@ -1,6 +1,6 @@
 # 技能索引
 
-按任务选择入口，再读取对应 `SKILL.md` 的执行流程与依赖。整片神话视频制作从制作流程进入；短剧本转分镜、独立图片、拆件、建模、文档或知识任务直接选择通用能力。项目基础设施按需使用。
+按任务选择入口，再读取对应的 `SKILL.md`。制作项目自行管理阶段与审批。
 
 ## 问题排查与修复
 
@@ -14,10 +14,9 @@
 
 | 技能 | 适用场景与交付 |
 |---|---|
-| [ancient-tales-production](skills/ancient-tales-production/SKILL.md) | 神话视频从调研、策划、编剧、导演到素材、音频、本地化与成片交付。可按[镜头画风手册](skills/ancient-tales-production/references/visual-style-atlas.md)选择 13 种关键帧与动画方向。定义专业分工、五个 Gate 和交付契约，提供交接校验与能力环境检查；按项目配置调用通用 Skill 和后端。支持镜头证据绑定和输出解码。 |
-| [film-directing](skills/film-directing/SKILL.md) | 开放式短片创意、选案、剧本解读、表演调度、视听设计、转场、分镜审查与迭代复验。可用内置 Blender 基础模型预演对比机位、走位与遮挡，独立于建模技能。支持源帧复核与完整动画制作交接。 |
+| [film-directing](skills/film-directing/SKILL.md) | 开放式短片创意、选案、[13 种镜头画风对照](skills/film-directing/references/visual-style-atlas.md)、剧本解读、表演调度、视听设计、转场、分镜审查与迭代复验。可用内置 Blender 基础模型预演对比机位、走位与遮挡，独立于建模技能。支持源帧复核与完整动画制作交接。 |
 
-导演负责镜头决策与专业复审，制片／总控负责阶段推进，项目后端负责装配与渲染。调用关系与边界见[技能协作与交付契约](skills/ancient-tales-production/references/技能协作与交付契约.md)；制作状态与批准记录由具体项目拥有。
+完整动画的镜头交接与复测见[导演制作说明](skills/film-directing/references/production.md)。
 
 ## 通用视觉能力
 
@@ -67,19 +66,11 @@
 | [query-obsidian](skills/query-obsidian/SKILL.md) | 检索已有 Obsidian / ai-wiki 知识库，基于笔记回答并提供来源；普通查询保持只读。 |
 | [distill-to-obsidian](skills/distill-to-obsidian/SKILL.md) | 将代码、文章、文档或讨论蒸馏为可复用知识并整合进 Obsidian；不用于临时摘要或逐字归档。 |
 
-## 项目基础设施
-
-| 技能 | 适用场景与交付 |
-|---|---|
-| [ancient-tales-pipeline](skills/ancient-tales-pipeline/SKILL.md) | 锁定、安装与检查共享 Skill；在明确启用的制作项目中索引、上传、恢复 HF 资产，校验身份、文件完整性和批准回执。不承担创作、阶段调度或资产批准。 |
-
-技能库与 Obsidian 的源码、参考图片和项目动作由各自 Git 管理；HF 资产操作仅适用于明确配置的独立制作项目。
-
 ## 依赖、安装与验证
 
 必需本库依赖、可选协作 Skill 与外部工具统一声明在 [skills.json](skills.json)。安装器只自动补齐必需项，不自动安装可选能力或外部工具。安装方式、固定版本消费与旧锁升级见 [README](README.md)。
 
-仓库校验入口为 `python tools/check.py`；制作项目的交接与环境检查见[交接校验与环境检查](skills/ancient-tales-production/references/交接校验与环境检查.md)。
+仓库校验入口为 `python tools/check.py`。
 
 ## 索引维护
 

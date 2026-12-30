@@ -21,7 +21,7 @@ description: 基于参考片制作和审阅中国皮影风格的二维／2.5D动
 
 - 新角色概念调用 [shadow-puppet-image](../shadow-puppet-image/SKILL.md)；独立部件、坐标、绑定和活动范围调用 [2d-cutout-animation](../2d-cutout-animation/SKILL.md)。涉及头身错时转向、外衣换面或侧视走跑跳时，由拆件入口按[多视角分层纸偶](../2d-cutout-animation/references/multiview-cutout.md)回组与试动，本入口复核镜头内的支撑、视线和皮影风格。不重复实现其工具或改写原生 manifest。
 - Blender 场景、相机与渲染按需调用 [blender-python-modeling](../blender-python-modeling/SKILL.md)；其他后端先核对实际支持的层序、锚点、约束和导出能力。不可用时明确停在哪个阶段。
-- 正式神话制作项目沿用 [ancient-tales-production](../ancient-tales-production/SKILL.md) 的上游、隐藏区策略与批准事实；独立镜头不额外制造 Gate。项目后端承担整片装配。
+- 正式项目沿用已确定的上游素材、隐藏区策略与批准记录。独立镜头不追加审批。整片装配由项目后端承担。
 - 可选协作不自动安装。执行前确认选中能力可用；库动作只有匹配角色、接触和事件要求才使用，不能把普通走路套成挑担、推车或挥棒。
 - 新媒体和制作记录放在当前任务／项目输出目录。本技能内的参考证据只供分析，不直接作为新片生产资产；不把用户素材上传公共服务。
 

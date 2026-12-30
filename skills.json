@@ -16,22 +16,6 @@
       "optional": [],
       "external": []
     },
-    "ancient-tales-production": {
-      "directory": "skills/ancient-tales-production",
-      "requires": ["ancient-tales-pipeline"],
-      "optional": ["film-directing", "animation-principles", "blender-python-modeling", "blender-styles", "shadow-puppet-animation", "shadow-puppet-image", "2d-cutout-animation", "continuous-action", "concept-multiview-sheet", "query-obsidian"],
-      "external": [
-        {"name": "sprite-gen", "kind": "skill", "when": "选择精灵图生成或后处理方案时使用；现有集成按 2.1.0 编写，使用前核查已安装版本的接口"},
-        {"name": "image generation", "kind": "tool", "when": "生成分镜、视觉概念图或角色帧"},
-        {"name": "FFmpeg", "kind": "tool", "when": "项目后端拼接或检查音视频时，解码检查同时需 ffprobe"}
-      ]
-    },
-    "ancient-tales-pipeline": {
-      "directory": "skills/ancient-tales-pipeline",
-      "requires": [],
-      "optional": [],
-      "external": [{"name": "hf", "kind": "tool", "when": "仅用于明确启用 HF 传输的制作仓库"}]
-    },
     "film-directing": {
       "directory": "skills/film-directing",
       "requires": [],
@@ -40,7 +24,7 @@
         {"name": "Python 3.9+", "kind": "tool", "when": "运行剪辑映射、预演或整片交接检查时"},
         {"name": "Blender", "kind": "tool", "when": "仅三维代理预演，实测 4.3.2 Workbench"},
         {"name": "Pillow >=10.1", "kind": "python-package", "when": "生成预演俯视图和同步对照时"},
-        {"name": "FFmpeg + ffprobe", "kind": "tool", "when": "编码和回读预演视频，需要 libx264"}
+        {"name": "FFmpeg + ffprobe", "kind": "tool", "when": "预演编码需 libx264，预演与成片回读需 FFmpeg 和 ffprobe"}
       ]
     },
     "animation-principles": {
@@ -52,7 +36,7 @@
     "blender-python-modeling": {
       "directory": "skills/blender-python-modeling",
       "requires": [],
-      "optional": ["animation-principles", "concept-multiview-sheet", "blender-styles", "continuous-action", "ancient-tales-production"],
+      "optional": ["animation-principles", "concept-multiview-sheet", "blender-styles", "continuous-action"],
       "external": [
         {"name": "Blender >=4.5", "kind": "tool", "when": "操作或渲染 Blender 场景"},
         {"name": "mcp-for-blender", "kind": "tool", "when": "建模流程需要实时控制 Blender 时"},
@@ -96,7 +80,7 @@
     "shadow-puppet-animation": {
       "directory": "skills/shadow-puppet-animation",
       "requires": [],
-      "optional": ["animation-principles", "shadow-puppet-image", "2d-cutout-animation", "blender-python-modeling", "ancient-tales-production"],
+      "optional": ["animation-principles", "shadow-puppet-image", "2d-cutout-animation", "blender-python-modeling"],
       "external": [
         {"name": "image generation", "kind": "tool", "when": "生成或编辑角色、场景、道具及不同状态的概念图"},
         {"name": "FFmpeg", "kind": "tool", "when": "提取参考帧，检查媒体或进行编码"},

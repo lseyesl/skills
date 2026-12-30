@@ -10,27 +10,27 @@
 
 ## 制作流程与通用能力
 
-`ancient-tales-production` 定义专业流程、Gate 和交接，`ancient-tales-pipeline` 提供技能安装及资产索引／传输工具。制作任务从项目配置选择通用 Skill 与后端；独立建模、拆件或图片任务可直接调用对应 Skill。具体调用与返回字段见[技能协作与交付契约](skills/ancient-tales-production/references/技能协作与交付契约.md)。
+[导演与分镜](skills/film-directing/SKILL.md) 负责创作、镜头决策和专业复审。独立建模、拆件或图片任务直接选择对应 Skill。
 
 二维角色拆件、分层纸偶绑定和多视角动作使用 [2d-cutout-animation](skills/2d-cutout-animation/SKILL.md)。旧版 `shadow-puppet-part-splitter` 已更名。升级时将安装清单、脚本路径、显式调用和知识 ID 前缀改为 `2d-cutout-animation`，按项目流程重新同步。已有 manifest 和动作数据可继续使用。
 
 皮影动画的资产、运动、镜头和参考品质对照使用 [shadow-puppet-animation](skills/shadow-puppet-animation/SKILL.md)，复用角色概念与拆件能力，正式项目仍遵守既有制作契约。
 
-导演负责镜头决策和专业复审，制片／总控负责阶段推进，项目后端负责装配与渲染。当前提供工作流规范、能力工具及[交接契约校验与环境检查](skills/ancient-tales-production/references/交接校验与环境检查.md)，不会自动调度导演或授予批准。资产基础检查使用 `assets verify`，严格身份／回执检查使用 `assets validate`；旧清单迁移见[资产校验契约](skills/ancient-tales-pipeline/references/资产校验契约.md)。
+完整动画见[镜头交接与复测](skills/film-directing/references/production.md)。项目自行管理阶段、审批、资产存储和渲染。
 
-皮影制作优先跑通“必要素材 → 动作装配 → 连续预览 → 局部返修”，再扩展镜头；不要求先完成全角色拆件或逐层审批。二维预览使用 [toolbox animate](skills/2d-cutout-animation/references/tools.md)，正式影片仍沿用既有 Gate。
+皮影制作优先跑通“必要素材 → 动作装配 → 连续预览 → 局部返修”，再扩展镜头；不要求先完成全角色拆件或逐层审批。二维预览使用 [toolbox animate](skills/2d-cutout-animation/references/tools.md)，正式影片沿用项目审批流程。
 
 ## 安装到项目
 
-以下命令适用于固定版本安装。使用浮动检出的项目（例如 Ancient Tales Blender）按项目自己的 `AGENTS.md` 和 `tools/manage.py skills setup/check` 接入。
+以下命令适用于固定版本安装。浮动检出遵循消费项目自己的接入方式。
 
 需要 Python 3.10+ 和 Git。先把本库克隆到独立的源码目录，而不是把整个仓库嵌套进某个客户端的单个 Skill 目录：
 
 ```powershell
 git clone https://github.com/lseyesl/skills.git ./skills
-python ./skills/skills/ancient-tales-pipeline/scripts/runtime.py skills update --project ./my-project --source ./skills --skill blender-styles
-python ./skills/skills/ancient-tales-pipeline/scripts/runtime.py skills install --project ./my-project --source ./skills
-python ./skills/skills/ancient-tales-pipeline/scripts/runtime.py skills check --project ./my-project
+python ./skills/tools/skill_runtime.py skills update --project ./my-project --source ./skills --skill blender-styles
+python ./skills/tools/skill_runtime.py skills install --project ./my-project --source ./skills
+python ./skills/tools/skill_runtime.py skills check --project ./my-project
 ```
 
 macOS/Linux 使用相应路径和 `python3`。`--skill` 可重复；更新现有锁时可省略，沿用 `requested_skills`。上例自动补齐必需的 `blender-python-modeling`，可选协作 Skill 和外部工具不会自动安装或调用。
@@ -48,11 +48,12 @@ macOS/Linux 使用相应路径和 `python3`。`--skill` 可重复；更新现有
 - 未提交开发快照需要 `update --allow-working-tree`，锁会标为 `working-tree`；此类锁只能从完全匹配的本地工作区恢复，不能声称可从远端 Git 恢复。
 - 老锁仍按原工作区字节校验；运行一次新版 `update` 升级到 schema 2，再安装即可获得跨平台、固定 commit 和依赖闭包支持。工具不会自动改写其他项目的锁。
 
-## HF 资产工具
+## 旧版制作项目迁移
 
-仅当制作项目已配置 `assets.config.json` 时，才使用 [ancient-tales-pipeline](skills/ancient-tales-pipeline/SKILL.md)。`assets index` 发现原索引文件缺失会报错；先 `pull` 恢复，不把本地缺失解释为删除。
+从 `626fae9` 之后的本次迁移起，`ancient-tales-production` 和 `ancient-tales-pipeline` 退出技能目录。固定安装改用上方工具，保留 `skills update/install/check` 子命令。旧知识项 `ancient-tales-production.shot-evidence` 迁至 `film-directing.shot-evidence`，见[镜头复测与输出核验](skills/film-directing/references/shot-evidence.md)。原 `ancient-tales-production.visual-style-atlas` 迁至 `film-directing.visual-style-atlas`，保留[原有 13 种画风及编号](skills/film-directing/references/visual-style-atlas.md)。其余旧条目不再注册。
 
-需要移除引用时显式使用 `assets forget --path <relative-path>`，已批准记录另加 `--allow-locked`。随后 `push` 验证并晋升待提交清单；远端对象和本地文件均不自动删除。不得在本 Skill 库或 Obsidian 上启用 HF 同步。
+- 固定提交锁可在 Git 对象仍可用时按原提交安装。锁中包含已退役入口时，先保留旧锁和工程，在新版本执行 `update` 时用重复的 `--skill` 明确列出全部仍需的根技能。检查锁差异再安装，未修改的过期受管副本会被清理。旧工作区快照仍需原始匹配内容。
+- 旧项目审批、HF 资产子命令和 `git-check` 不再随库提供。仍依赖旧约定的项目可独立检出 `626fae9`。升级工具不会迁移或删除远端资产。不要在本库或 Obsidian 启用 HF 同步。
 
 ## 检查与测试
 

@@ -12,10 +12,9 @@ from urllib.parse import unquote
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'skills/ancient-tales-pipeline/scripts'))
-import skill_dependencies as dependencies
 import json
 sys.path.insert(0, str(ROOT / "tools"))
+import skill_dependencies as dependencies
 from knowledge import validate_catalog
 
 
@@ -31,9 +30,6 @@ def markdown_anchors(path):
 def validate_library(root):
     root = Path(root).resolve()
     catalog = dependencies.validate_registry(json.loads((root / 'skills.json').read_text(encoding='utf-8')))
-    route_file = root / 'skills/ancient-tales-production/references/routes.json'
-    if route_file.is_file():
-        dependencies.validate_routes(json.loads(route_file.read_text(encoding='utf-8')), catalog)
     actual = {p.parent.name for p in (root / 'skills').glob('*/SKILL.md')}
     if actual != set(catalog):
         raise ValueError('skills.json differs from actual Skill entries')
@@ -57,14 +53,12 @@ def validate_library(root):
     anchor_cache = {}
     for p in documents:
         text = p.read_text(encoding='utf-8-sig')
-        if p.is_relative_to(root / 'skills/ancient-tales-production/references') and 'projects/中国神话视频/' in text:
-            raise ValueError('Active production reference uses a retired Vault output path: ' + str(p))
         for target in re.findall(r'\]\(([^)\n]+)\)', text):
             if '://' in target or target.startswith('<'):
-                if p.is_relative_to(root / 'skills/ancient-tales-production') and re.match(r'https?://github\.com/lseyesl/skills/(blob|tree)/', target):
+                if p.is_relative_to(root / 'skills') and re.match(r'https?://github\.com/lseyesl/skills/(blob|tree)/', target):
                     raise ValueError('Use a locked relative Skill/tool link, not a remote library route: ' + str(p))
-                if p.is_relative_to(root / 'skills/ancient-tales-production') and ('/legacy-vault/' in target or '/docs/archive/' in target):
-                    raise ValueError('Active production reference routes into retired backend docs: ' + str(p))
+                if p.is_relative_to(root / 'skills') and ('/legacy-vault/' in target or '/docs/archive/' in target):
+                    raise ValueError('Active Skill reference routes into retired backend docs: ' + str(p))
                 continue
             rel, _, fragment = target.partition('#')
             rel = unquote(rel)
@@ -171,7 +165,6 @@ def main():
         'skills/film-directing/tests/test_edit_timeline.py',
         'skills/film-directing/tests/test_previs.py',
         'skills/film-directing/tests/test_directing_cards.py',
-        'skills/ancient-tales-production/tests/test_output_review.py',
         'skills/blender-python-modeling/tests/test_contact_track.py',
         'skills/blender-python-modeling/tests/test_dollkit.py',
         'skills/continuous-action/tests/test_gait.py',
@@ -186,11 +179,10 @@ def main():
         'skills/blender-python-modeling/tests/test_gnm_body.py',
         'skills/blender-python-modeling/tests/test_multiscale_differences.py',
         'skills/blender-python-modeling/tests/test_reference_preparation.py',
-        'skills/ancient-tales-pipeline/tests/test_runtime.py',
+        'tests/test_skill_runtime.py',
         'tests/test_library_checks.py',
         'tests/test_motion_routing.py',
         'tests/test_shot_handoff.py',
-        'skills/ancient-tales-production/tests/test_contract.py',
         'skills/continuous-action/tests/test_runtime_paths.py',
         'skills/epub-xhtml-to-markdown/tests/test_converter.py',
         'skills/2d-cutout-animation/tests/test_puppet.py',

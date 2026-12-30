@@ -3,7 +3,6 @@
   "groups": {
     "game-design": ["level-design"],
     "production": [
-      "ancient-tales-production",
       "film-directing"
     ],
     "visual-design": [
@@ -28,9 +27,6 @@
       "issue-resolution",
       "query-obsidian",
       "distill-to-obsidian"
-    ],
-    "infrastructure": [
-      "ancient-tales-pipeline"
     ]
   }
 }

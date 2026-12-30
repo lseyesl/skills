@@ -87,42 +87,20 @@ class LibraryChecks(unittest.TestCase):
         self.save()
         with self.assertRaises(ValueError): check.validate_library(self.root)
 
-    def production_fixture(self):
-        folder = self.root / 'skills/ancient-tales-production'
-        (folder / 'references').mkdir(parents=True)
-        (folder / 'SKILL.md').write_text('---\nname: ancient-tales-production\ndescription: production\n---\n', encoding='utf-8')
-        with (self.root / 'index.md').open('a', encoding='utf-8') as f: f.write('[Production](skills/ancient-tales-production/SKILL.md)\n')
-        self.registry['skills']['ancient-tales-production'] = {'directory': 'skills/ancient-tales-production', 'requires': []}
-        self.save()
+    def reference_fixture(self):
+        folder = self.root / 'skills/example'
+        (folder / 'references').mkdir()
         return folder
 
-    def test_active_production_cannot_route_to_retired_backend(self):
-        folder = self.production_fixture()
+    def test_active_skill_cannot_route_to_retired_backend(self):
+        folder = self.reference_fixture()
         (folder / 'references/route.md').write_text('[backend](https://github.com/example/repo/blob/main/docs/backend/legacy-vault/old.md)', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'retired backend'): check.validate_library(self.root)
 
-    def test_retired_output_path_is_rejected_even_inside_code_examples(self):
-        folder = self.production_fixture()
-        (folder / 'references/output.md').write_text('Output: `projects/中国神话视频/项目/<主题>/`', encoding='utf-8')
-        with self.assertRaisesRegex(ValueError, 'retired Vault output'): check.validate_library(self.root)
-
-    def test_production_library_route_cannot_escape_installed_version(self):
-        folder = self.production_fixture()
+    def test_library_route_cannot_escape_installed_version(self):
+        folder = self.reference_fixture()
         (folder / 'references/route.md').write_text('[tool](https://github.com/lseyesl/skills/blob/main/skills/example/SKILL.md)', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'locked relative'): check.validate_library(self.root)
-
-    def test_route_registry_rejects_undeclared_provider_and_external_capability(self):
-        self.production_fixture()
-        p = self.root / 'skills/ancient-tales-production/references/routes.json'
-        route = {'skills': [], 'external': [], 'asset_unit': 'whole-pose-png', 'backend_required': False}
-        p.write_text(json.dumps({'schema_version': 1, 'routes': {'static-pose': route}}))
-        check.validate_library(self.root)
-        route['skills'] = ['example']
-        p.write_text(json.dumps({'schema_version': 1, 'routes': {'static-pose': route}}))
-        with self.assertRaisesRegex(ValueError, 'not declared'): check.validate_library(self.root)
-        route['skills'] = []; route['external'] = ['missing-tool']
-        p.write_text(json.dumps({'schema_version': 1, 'routes': {'static-pose': route}}))
-        with self.assertRaisesRegex(ValueError, 'Undeclared'): check.validate_library(self.root)
 
     def test_optional_cycle_is_allowed(self):
         other = self.root / 'skills/other'; other.mkdir()

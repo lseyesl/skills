@@ -1,5 +1,6 @@
 """Keep optional directing examples discoverable independently."""
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -14,6 +15,16 @@ class DirectingCards(unittest.TestCase):
         entries = json.loads((SKILL / "knowledge.json").read_text(encoding="utf-8"))["entries"]
         for entry in entries:
             self.assertFalse(entry["requires"], entry["id"])
+
+    def test_style_atlas_routes(self):
+        entries = load_catalog(SKILL.parent)
+        target = "film-directing.visual-style-atlas"
+        atlas = (SKILL / entries[target]["entry"]).read_text(encoding="utf-8")
+        styles = re.findall(r"^\| (\d{2}) ([^|]+?) \|", atlas, re.MULTILINE)
+        self.assertEqual([n for n, _ in styles], [f"{n:02}" for n in range(1, 14)])
+        for number, name in styles:
+            with self.subTest(number=number, name=name):
+                self.assertEqual(search(entries, name, task="create")[0]["id"], target)
 
     def test_case_routes(self):
         entries = load_catalog(SKILL.parent)

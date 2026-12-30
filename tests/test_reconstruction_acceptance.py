@@ -79,7 +79,7 @@ class AcceptanceTests(unittest.TestCase):
                 return result
             run(['git','init','-q'],source);run(['git','add','.'],source)
             run(['git','-c','user.name=Acceptance Test','-c','user.email=test@example.invalid','commit','-qm','Isolated verification snapshot'],source)
-            runtime=ROOT/'skills/ancient-tales-pipeline/scripts/runtime.py'
+            runtime=ROOT/'tools/skill_runtime.py'
             run([sys.executable,runtime,'skills','update','--project',project,'--source',source,'--skill','blender-styles'])
             run([sys.executable,runtime,'skills','install','--project',project,'--source',source])
             lock=json.loads((project/'skills.lock.json').read_text())

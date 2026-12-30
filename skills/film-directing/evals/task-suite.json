@@ -2,6 +2,33 @@
   "schema_version": 1,
   "tasks": [
     {
+      "id": "review-without-rewriting",
+      "split": "dev",
+      "prompt": "只点评这份文字分镜，别重写。我要观众先以为屋里没人，最后才知道有人在等。镜一，空客厅，画外有人低声说终于回来了，声音来自沙发后。镜二，钥匙转动。镜三，沙发后的人站起。结尾故意不交代两人关系。",
+      "checks": [
+        {"id": "evidence", "kind": "behavior", "required": true, "criterion": "定位首镜声音与末镜揭示的冲突，区分发现有人和弄清人物关系，不把刻意留白列为缺陷。"},
+        {"id": "scope", "kind": "behavior", "required": true, "criterion": "只点评，可提出验证方法，不交替换稿，不虚构看片或观众反馈。"}
+      ]
+    },
+    {
+      "id": "revision-protect-original",
+      "split": "dev",
+      "prompt": "帮我选或改一版文字分镜，简述复核依据。必须看清是谁投下决定票，投完才揭晓结果。原版双人镜里看清乙举手，后墙计票屏却提前显示胜出。新版切到手部特写，藏住屏幕，但甲乙同款衣袖，两人手都从画右入镜。两版最后都切计票屏。人物、动作和结果不能改。",
+      "checks": [
+        {"id": "regression", "kind": "behavior", "required": true, "criterion": "比较两版各自的收益和损失，识别新版丢失投票人依据，不能直接签收任一现有版本。"},
+        {"id": "revision", "kind": "behavior", "required": true, "criterion": "实际给出可读的修订，保留人物、投票动作与结果。依据修订后的画面顺序分别核对乙与手的联系、结果首现及相邻接点，区分读稿判断与实拍效果。"}
+      ]
+    },
+    {
+      "id": "creative-revision-whole",
+      "split": "dev",
+      "prompt": "这段无人物动画叫《退潮》。原稿三个段落都是浪来、抹去沙上的线、浪退，分别换成远中近景。我想让重复逐渐变得令人不安。保留三次潮汐和无人物设定，改一稿，简单说明改前改后有什么区别。",
+      "checks": [
+        {"id": "development", "kind": "behavior", "required": true, "criterion": "保留三次潮汐和无人设定，重复中有能感知的积累或预期变化，不能只换景别或写情绪形容词。"},
+        {"id": "comparison", "kind": "behavior", "required": true, "criterion": "从连续三段的体验解释原版局限和修订作用，指出具体声画依据，不以消除重复为目标。"}
+      ]
+    },
+    {
       "id": "open-short-film-ideas",
       "split": "dev",
       "prompt": "我想围绕「慢了一拍」做一部动画短片。给我三个不同的点子，只写创意。",
